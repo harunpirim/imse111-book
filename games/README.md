@@ -22,6 +22,8 @@ games/
   route-rush/             Week 9: delivery routes, heuristics vs. the optimum
   corner-hunter/          Week 10: two-product linear programming on a graph
   open-counters/          Week 10: staffing a queue, Erlang C vs. simulation
+  data-sense/             Week 11: guess the correlation r, find the outliers
+  draw-the-boundary/      Week 15: decision boundaries, training vs. test error, overfitting
 ```
 
 Quarto copies everything under `games/` to the site (`resources: games/**` in
