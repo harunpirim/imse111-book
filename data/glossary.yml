@@ -263,10 +263,65 @@ linear-programming:
   category: Modeling
   definition: An optimization method in which the objective and all constraints are linear functions of the decision variables.
 
+decision-variable:
+  term: Decision variable
+  category: Modeling
+  definition: A quantity the decision maker controls in a model, such as how many units of each product to make.
+
+objective-function:
+  term: Objective function
+  category: Modeling
+  definition: The quantity an optimization model maximizes or minimizes, such as profit or cost, written in terms of the decision variables.
+
+constraint:
+  term: Constraint
+  category: Modeling
+  definition: A limit that a solution must respect, such as available machine hours, material, or demand.
+
+feasible-region:
+  term: Feasible region
+  category: Modeling
+  definition: The set of all solutions that satisfy every constraint of an optimization problem.
+
+corner-point:
+  term: Corner point
+  category: Modeling
+  definition: A point where boundary lines of the feasible region meet. In linear programming an optimal solution can always be found at a corner point.
+
+binding-constraint:
+  term: Binding constraint
+  category: Modeling
+  definition: A constraint that is satisfied exactly at the chosen solution, so its resource is completely used.
+
+slack:
+  term: Slack
+  category: Modeling
+  definition: The amount of a resource left unused by a solution. A constraint with slack is not binding.
+
+heuristic:
+  term: Heuristic
+  category: Modeling
+  definition: A rule of thumb that finds a good answer quickly without checking every possibility, with no guarantee that the answer is the best one.
+
 simulation:
   term: Simulation
   category: Modeling
   definition: Imitating the operation of a real system over time with a computer model to evaluate designs and policies without disrupting the real system.
+
+queueing-theory:
+  term: Queueing theory
+  category: Modeling
+  definition: The mathematical study of waiting lines, used to predict waiting times and line lengths from arrival rates and service rates.
+
+arrival-rate:
+  term: Arrival rate
+  category: Operations
+  definition: The average number of customers or jobs that arrive per unit of time.
+
+service-rate:
+  term: Service rate
+  category: Operations
+  definition: The average number of customers or jobs one server can finish per unit of time while it is busy.
 
 digital-twin:
   term: Digital twin
@@ -282,6 +337,16 @@ logistics:
   term: Logistics
   category: Supply Chain
   definition: Planning and controlling the movement and storage of goods, services, and information from origin to consumption.
+
+traveling-salesperson-problem:
+  term: Traveling salesperson problem
+  category: Supply Chain
+  definition: The problem of finding the shortest round trip that visits every location exactly once and returns to the start.
+
+vehicle-routing-problem:
+  term: Vehicle routing problem
+  category: Supply Chain
+  definition: The problem of planning routes for a fleet of vehicles from a depot so that every customer is served, no vehicle is overloaded, and the total distance or cost is as low as possible.
 
 inventory:
   term: Inventory
@@ -363,6 +428,51 @@ data-analytics:
   category: Data
   definition: Examining data to find patterns, draw conclusions, and support decisions.
 
+scatter-plot:
+  term: Scatter plot
+  category: Data
+  definition: A chart that shows pairs of measurements as points, with one measurement on each axis, so you can see how the two move together.
+
+correlation-coefficient:
+  term: Correlation coefficient
+  category: Data
+  definition: A number r between -1 and +1 that measures how closely two measurements follow a straight line. It shows association, not cause and effect.
+
+outlier:
+  term: Outlier
+  category: Data
+  definition: A data point that lies far from the rest. It may be an error or a real rare event, so it should be investigated before it is removed.
+
+interquartile-range:
+  term: Interquartile range
+  category: Data
+  definition: The width of the middle half of a dataset, found as the third quartile minus the first quartile. Points more than 1.5 times this width beyond the quartiles are often flagged as outliers.
+
+machine-learning:
+  term: Machine learning
+  category: Data
+  definition: Methods that let a computer learn a rule from example data instead of being given the rule by a programmer.
+
+decision-boundary:
+  term: Decision boundary
+  category: Data
+  definition: The line or curve that a classification model uses to separate one class from another, such as machines predicted to fail from machines predicted to stay healthy.
+
+training-error:
+  term: Training error
+  category: Data
+  definition: The share of mistakes a model makes on the data it was built from. It always looks better than the model's performance on new data.
+
+test-error:
+  term: Test error
+  category: Data
+  definition: The share of mistakes a model makes on held-out data it never saw while it was being built. It estimates how the model will do on new cases.
+
+overfitting:
+  term: Overfitting
+  category: Data
+  definition: Fitting a model so closely to its training data that it learns the noise, which gives a low training error but a high test error.
+
 descriptive-statistics:
   term: Descriptive statistics
   category: Data
@@ -398,8 +508,8 @@ internal-rate-of-return:
   category: Profession
   definition: The interest rate at which a project's net present value equals zero. Often abbreviated IRR.
 
-slack:
-  term: Slack
+activity-slack:
+  term: Activity slack
   category: Project Management
   definition: The time an activity can be delayed without delaying the whole project; activities on the critical path have zero slack. Also called float.
 
