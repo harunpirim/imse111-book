@@ -7,6 +7,11 @@
 //   for the Revised NIOSH Lifting Equation. DHHS (NIOSH) Publication No. 94-110.
 //   Equation and metric multipliers: p. 13. Table 5 (frequency): p. 26.
 //   Table 7 (coupling): p. 31. Lifting Index: pp. 33-35.
+// CDC lists that edition as superseded by the 2021 revision, DHHS (NIOSH)
+// Publication No. 94-110 (Revised 9/2021), https://doi.org/10.26616/NIOSHPUB94110revised092021.
+// The revision corrects typographical errors and one recovery-time correction
+// factor; the equation, multipliers, and limits used here are unchanged. Page
+// numbers above refer to the 1994 edition.
 //
 // Vocabulary
 //   job      { load (kg), H, V, Vdest (cm), A (degrees), F (lifts/min), duration, coupling }
@@ -447,11 +452,33 @@ export function describeJob(level) {
 }
 
 /**
+ * Where the equation, tables, and limits come from, oldest first. Both editions
+ * are cited: the game was checked against the 1994 manual, and CDC lists the
+ * 2021 revision as superseding it with the lifting equation itself unchanged.
+ */
+export const SOURCES = [
+  {
+    year: 1994,
+    authors: "Waters, Putz-Anderson, and Garg",
+    title: "Applications Manual for the Revised NIOSH Lifting Equation",
+    publication: "DHHS (NIOSH) Publication No. 94-110",
+    url: "https://stacks.cdc.gov/view/cdc/5434",
+  },
+  {
+    year: 2021,
+    authors: "Waters, Putz-Anderson, and Garg",
+    title: "Applications Manual for the Revised NIOSH Lifting Equation",
+    publication: "DHHS (NIOSH) Publication No. 94-110 (Revised 9/2021)",
+    url: "https://doi.org/10.26616/NIOSHPUB94110revised092021",
+  },
+];
+
+/**
  * The model's simplifying assumptions, shown on the intro and results screens.
  * Numbers come from the constants above so the text can't drift from the code.
  */
 export const ASSUMPTIONS = [
-  `Uses the revised NIOSH lifting equation (1991) with a load constant of ${LC} kg.`,
+  `Uses the revised NIOSH lifting equation (1991) with a load constant of ${LC} kg, from the 1994 NIOSH applications manual. Its 2021 revision, which supersedes the 1994 edition, leaves the lifting equation unchanged.`,
   "Lifting and lowering only, with two hands, standing, in an unrestricted posture. No carrying, pushing, pulling, holding, one-handed, seated or kneeling lifts.",
   "Smooth lifts, not jerky. A moderate-width load (75 cm or less), good footing and grip friction, and a comfortable environment.",
   "Inputs are the six multipliers: horizontal distance, vertical height, travel distance, asymmetry, frequency (with work duration) and coupling. Only one task is analyzed at a time; there is no composite index across tasks.",

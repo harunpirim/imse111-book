@@ -28,11 +28,10 @@ import {
   evaluate,
   starsFor,
   describeJob,
+  SOURCES,
   rateText,
   usd,
 } from "./logic.js";
-
-const MANUAL_URL = "https://stacks.cdc.gov/view/cdc/5434";
 
 const f2 = (x) => fmt(x, 2);
 const kg = (x) => `${fmt(x, 1)} kg`;
@@ -548,7 +547,7 @@ function debrief(level, mine, before, best) {
       title: "Reading the Lifting Index",
       body: `<p>${lesson}</p>
         <p><b>LI of ${LI_LIMIT} or less:</b> the goal for every lifting job. <b>Above ${LI_LIMIT}:</b> an increased risk of lifting-related low back pain for some workers, growing as the index grows. <b>Above ${LI_HIGH}:</b> nearly all workers are at increased risk. Your job went from ${liText(b.li)} to ${liText(a.li)}; the cheapest fix reaches ${liText(best.analysis.li)} for ${usd(best.cost)}.</p>
-        <p class="ll-source">Source for the equation, tables, and limits: Waters, Putz-Anderson, and Garg (1994), <a href="${MANUAL_URL}" target="_blank" rel="noopener"><i>Applications Manual for the Revised NIOSH Lifting Equation</i></a>, DHHS (NIOSH) Publication No. 94-110. The redesign options and prices are invented for this game.</p>`,
+        <p class="ll-source">Sources for the equation, tables, and limits: ${SOURCES.map((s) => `${s.authors} (${s.year}), <a href="${s.url}" target="_blank" rel="noopener"><i>${s.title}</i></a>, ${s.publication}`).join("; and its revision, ")}. The 2021 revision supersedes the 1994 edition; it fixes typos and one recovery-time factor, and the lifting equation itself is unchanged. The redesign options and prices are invented for this game.</p>`,
     },
   ];
 }

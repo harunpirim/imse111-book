@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createRng } from "../shared/rng.js";
 import {
   ASSUMPTIONS,
+  SOURCES,
   LEVELS,
   LC,
   LI_LIMIT,
@@ -249,4 +250,14 @@ test("the listed assumptions match the model", () => {
       }
     }
   }
+});
+
+test("cites the 1994 manual and the 2021 revision that supersedes it", () => {
+  assert.deepEqual(SOURCES.map((s) => s.year), [1994, 2021]);
+  SOURCES.forEach((s) => {
+    assert.ok(s.publication.startsWith("DHHS (NIOSH) Publication No. 94-110"));
+    assert.match(s.url, /^https:\/\//);
+  });
+  assert.ok(SOURCES[1].publication.includes("Revised 9/2021"));
+  assert.ok(ASSUMPTIONS.some((a) => a.includes("1994") && a.includes("2021") && a.includes("unchanged")));
 });

@@ -41,7 +41,7 @@ A bottle-filling line streams live samples. At a hidden moment the process jumps
 
 **You will learn to** read the six multipliers of the [NIOSH lifting equation]{.term}, find the one that hurts a lifting job most, and bring the job's [Lifting Index]{.term} to 1 or less for the least money.
 
-A worker lifts boxes from a pallet to a shelf, and the job is unsafe. Bring the load closer, change the heights, remove the twist, slow the pace, or improve the grip, and watch the [recommended weight limit]{.term} change as you go. Every change costs money. The results screen shows the cheapest redesign that works. The equation and its tables come from the NIOSH applications manual [@waters1994niosh].
+A worker lifts boxes from a pallet to a shelf, and the job is unsafe. Bring the load closer, change the heights, remove the twist, slow the pace, or improve the grip, and watch the [recommended weight limit]{.term} change as you go. Every change costs money. The results screen shows the cheapest redesign that works. The equation and its tables come from the NIOSH applications manual [@waters1994niosh]. Its 2021 revision supersedes that edition but leaves the lifting equation unchanged [@niosh2021rnle].
 
 [Play Lift Lab](games/lift-lab/index.html){.btn .btn-primary} [Read Week 6](chapters/week-06.qmd){.btn .btn-outline-secondary}
 
