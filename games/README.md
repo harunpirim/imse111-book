@@ -15,13 +15,21 @@ games/
     dom.js                h() / svg() element helpers, fmt(), pct()
     rng.js                seeded random numbers (createRng, randomSeed)
     config.test.js  rng.test.js
+  build-for-uptime/       Week 4: series and parallel reliability, redundancy
   line-balancer/          Game 1 (Week 5): assembly line balancing
     index.html  main.js  style.css  logic.js  logic.test.js
+  lift-lab/               Week 6: NIOSH lifting equation and the Lifting Index
   spot-the-shift/         Game 2 (Week 7): control charts and run rules
     index.html  main.js  style.css  logic.js  logic.test.js
-  lift-lab/               Week 6: NIOSH lifting equation and the Lifting Index
-  build-for-uptime/       Week 4: series and parallel reliability, redundancy
+  route-rush/             Week 9: delivery routes, heuristics vs. the optimum
   order-chain/            Week 9: four-stage supply chain and the bullwhip effect
+  corner-hunter/          Week 10: two-product linear programming on a graph
+  open-counters/          Week 10: staffing a queue, Erlang C vs. simulation
+  pay-for-info/           Week 10: expected value and the value of information
+  data-sense/             Week 11: guess the correlation r, find the outliers
+  crash-the-project/      Week 13: critical path, crashing, time-cost trade-off
+  draw-the-boundary/      Week 15: decision boundaries, training vs. test error, overfitting
+  invest-or-wait/         Week 15: engineering economics (NPV vs. payback, MARR)
 ```
 
 Quarto copies everything under `games/` to the site (`resources: games/**` in

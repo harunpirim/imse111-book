@@ -263,10 +263,65 @@ linear-programming:
   category: Modeling
   definition: An optimization method in which the objective and all constraints are linear functions of the decision variables.
 
+decision-variable:
+  term: Decision variable
+  category: Modeling
+  definition: A quantity the decision maker controls in a model, such as how many units of each product to make.
+
+objective-function:
+  term: Objective function
+  category: Modeling
+  definition: The quantity an optimization model maximizes or minimizes, such as profit or cost, written in terms of the decision variables.
+
+constraint:
+  term: Constraint
+  category: Modeling
+  definition: A limit that a solution must respect, such as available machine hours, material, or demand.
+
+feasible-region:
+  term: Feasible region
+  category: Modeling
+  definition: The set of all solutions that satisfy every constraint of an optimization problem.
+
+corner-point:
+  term: Corner point
+  category: Modeling
+  definition: A point where boundary lines of the feasible region meet. In linear programming an optimal solution can always be found at a corner point.
+
+binding-constraint:
+  term: Binding constraint
+  category: Modeling
+  definition: A constraint that is satisfied exactly at the chosen solution, so its resource is completely used.
+
+slack:
+  term: Slack
+  category: Modeling
+  definition: The amount of a resource left unused by a solution. A constraint with slack is not binding.
+
+heuristic:
+  term: Heuristic
+  category: Modeling
+  definition: A rule of thumb that finds a good answer quickly without checking every possibility, with no guarantee that the answer is the best one.
+
 simulation:
   term: Simulation
   category: Modeling
   definition: Imitating the operation of a real system over time with a computer model to evaluate designs and policies without disrupting the real system.
+
+queueing-theory:
+  term: Queueing theory
+  category: Modeling
+  definition: The mathematical study of waiting lines, used to predict waiting times and line lengths from arrival rates and service rates.
+
+arrival-rate:
+  term: Arrival rate
+  category: Operations
+  definition: The average number of customers or jobs that arrive per unit of time.
+
+service-rate:
+  term: Service rate
+  category: Operations
+  definition: The average number of customers or jobs one server can finish per unit of time while it is busy.
 
 digital-twin:
   term: Digital twin
@@ -282,6 +337,16 @@ logistics:
   term: Logistics
   category: Supply Chain
   definition: Planning and controlling the movement and storage of goods, services, and information from origin to consumption.
+
+traveling-salesperson-problem:
+  term: Traveling salesperson problem
+  category: Supply Chain
+  definition: The problem of finding the shortest round trip that visits every location exactly once and returns to the start.
+
+vehicle-routing-problem:
+  term: Vehicle routing problem
+  category: Supply Chain
+  definition: The problem of planning routes for a fleet of vehicles from a depot so that every customer is served, no vehicle is overloaded, and the total distance or cost is as low as possible.
 
 inventory:
   term: Inventory
@@ -363,6 +428,51 @@ data-analytics:
   category: Data
   definition: Examining data to find patterns, draw conclusions, and support decisions.
 
+scatter-plot:
+  term: Scatter plot
+  category: Data
+  definition: A chart that shows pairs of measurements as points, with one measurement on each axis, so you can see how the two move together.
+
+correlation-coefficient:
+  term: Correlation coefficient
+  category: Data
+  definition: A number r between -1 and +1 that measures how closely two measurements follow a straight line. It shows association, not cause and effect.
+
+outlier:
+  term: Outlier
+  category: Data
+  definition: A data point that lies far from the rest. It may be an error or a real rare event, so it should be investigated before it is removed.
+
+interquartile-range:
+  term: Interquartile range
+  category: Data
+  definition: The width of the middle half of a dataset, found as the third quartile minus the first quartile. Points more than 1.5 times this width beyond the quartiles are often flagged as outliers.
+
+machine-learning:
+  term: Machine learning
+  category: Data
+  definition: Methods that let a computer learn a rule from example data instead of being given the rule by a programmer.
+
+decision-boundary:
+  term: Decision boundary
+  category: Data
+  definition: The line or curve that a classification model uses to separate one class from another, such as machines predicted to fail from machines predicted to stay healthy.
+
+training-error:
+  term: Training error
+  category: Data
+  definition: The share of mistakes a model makes on the data it was built from. It always looks better than the model's performance on new data.
+
+test-error:
+  term: Test error
+  category: Data
+  definition: The share of mistakes a model makes on held-out data it never saw while it was being built. It estimates how the model will do on new cases.
+
+overfitting:
+  term: Overfitting
+  category: Data
+  definition: Fitting a model so closely to its training data that it learns the noise, which gives a low training error but a high test error.
+
 descriptive-statistics:
   term: Descriptive statistics
   category: Data
@@ -422,3 +532,73 @@ base-stock-policy:
   term: Base-stock policy
   category: Supply Chain
   definition: An ordering rule that, each period, orders enough to bring stock on hand plus stock on order back up to a fixed target level. Also called an order-up-to policy.
+
+time-value-of-money:
+  term: Time value of money
+  category: Profession
+  definition: The idea that a dollar today is worth more than a dollar received later, because today's dollar can be invested and earn interest.
+
+cash-flow-diagram:
+  term: Cash flow diagram
+  category: Profession
+  definition: A timeline of a project's money, with arrows pointing down for costs and up for savings or revenues at the end of each period.
+
+net-present-value:
+  term: Net present value
+  category: Profession
+  definition: The sum of all of a project's cash flows after each one is discounted back to today at a chosen interest rate; a positive value means the project beats leaving the money invested at that rate. Often abbreviated NPV.
+
+payback-period:
+  term: Payback period
+  category: Profession
+  definition: The time a project needs for its savings to add up to its first cost. It is easy to compute but ignores the time value of money and every cash flow after payback.
+
+minimum-attractive-rate-of-return:
+  term: Minimum attractive rate of return
+  category: Profession
+  definition: The lowest interest rate a company will accept on an investment, usually what its money could earn elsewhere at similar risk. Often abbreviated MARR.
+
+internal-rate-of-return:
+  term: Internal rate of return
+  category: Profession
+  definition: The interest rate at which a project's net present value equals zero. Often abbreviated IRR.
+
+activity-slack:
+  term: Activity slack
+  category: Project Management
+  definition: The time an activity can be delayed without delaying the whole project; activities on the critical path have zero slack. Also called float.
+
+crashing:
+  term: Crashing
+  category: Project Management
+  definition: Shortening a project by paying extra, for example for overtime or more equipment, to speed up activities on the critical path.
+
+time-cost-trade-off:
+  term: Time-cost trade-off
+  category: Project Management
+  definition: The balance between the extra direct cost of finishing activities sooner and the indirect cost saved by a shorter project.
+
+indirect-cost:
+  term: Indirect cost
+  category: Project Management
+  definition: A cost that depends on how long a project or operation runs rather than on any single activity, such as supervision, rent, and equipment rental.
+
+payoff-table:
+  term: Payoff table
+  category: Modeling
+  definition: A table that lists the result, usually profit or cost, of every possible action under every possible state of nature.
+
+expected-monetary-value:
+  term: Expected monetary value
+  category: Modeling
+  definition: The probability-weighted average payoff of an action, which is what it would earn on average if the same decision were repeated many times. Often abbreviated EMV.
+
+expected-value-of-perfect-information:
+  term: Expected value of perfect information
+  category: Modeling
+  definition: The gain in expected payoff from knowing the state of nature before deciding. It is the most any forecast can be worth and is often abbreviated EVPI.
+
+bayes-rule:
+  term: Bayes' rule
+  category: Modeling
+  definition: A formula for updating the probability of an event after new evidence arrives, using how likely that evidence is when the event is true and when it is false.

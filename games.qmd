@@ -15,6 +15,16 @@ Some ideas only click when you try them yourself. Each game here takes 10 to 20 
 The results screen shows a **seed** number. Add `?level=2&seed=12345` to a game's address and everyone gets exactly the same round, so a whole class can compete on one puzzle and then compare answers.
 :::
 
+## Build for Uptime
+
+[Reliability]{.pill} [10 to 15 min]{.pill} [Week 4](chapters/week-04.qmd)
+
+**You will learn to** compute the [reliability]{.term} of parts in a [series system]{.term} and a [parallel system]{.term}, decide where [redundancy]{.term} is worth its cost, and check a calculation against simulated missions.
+
+Build an irrigation system from a shelf of parts. Each part has a reliability and a price, and you can add spares in parallel. Stay within budget, then run 200 missions (a [Monte Carlo simulation]{.term}) and count the failures. The results screen shows the most reliable design the budget allows.
+
+[Play Build for Uptime](games/build-for-uptime/index.html){.btn .btn-primary} [Read Week 4](chapters/week-04.qmd){.btn .btn-outline-secondary}
+
 ## Line Balancer
 
 [Production]{.pill} [10 to 15 min]{.pill} [Week 5](chapters/week-05.qmd)
@@ -24,16 +34,6 @@ The results screen shows a **seed** number. Add `?level=2&seed=12345` to a game'
 Drag tasks onto stations (or tap a task, then a station) until every station fits within the takt time. When you submit, you'll see your line next to the largest-candidate rule, the ranked positional weight method, and the exact optimum.
 
 [Play Line Balancer](games/line-balancer/index.html){.btn .btn-primary} [Read Week 5](chapters/week-05.qmd){.btn .btn-outline-secondary}
-
-## Spot the Shift
-
-[Quality control]{.pill} [10 to 15 min]{.pill} [Week 7](chapters/week-07.qmd)
-
-**You will learn to** read an X-bar and R [control chart]{.term}, use [control limits]{.term key="control-limits"} and the [Western Electric rules]{.term} to spot a process change, and weigh a [Type I error]{.term} (false alarm) against a [Type II error]{.term} (late detection).
-
-A bottle-filling line streams live samples. At a hidden moment the process jumps, spreads out, or drifts. Stop the line too early and you pay for a false alarm. Stop too late and you pay for scrap. Afterwards you'll see exactly when each rule would have fired and learn about [average run length]{.term}.
-
-[Play Spot the Shift](games/spot-the-shift/index.html){.btn .btn-primary} [Read Week 7](chapters/week-07.qmd){.btn .btn-outline-secondary}
 
 ## Lift Lab
 
@@ -45,15 +45,25 @@ A worker lifts boxes from a pallet to a shelf, and the job is unsafe. Bring the 
 
 [Play Lift Lab](games/lift-lab/index.html){.btn .btn-primary} [Read Week 6](chapters/week-06.qmd){.btn .btn-outline-secondary}
 
-## Build for Uptime
+## Spot the Shift
 
-[Reliability]{.pill} [10 to 15 min]{.pill} [Week 4](chapters/week-04.qmd)
+[Quality control]{.pill} [10 to 15 min]{.pill} [Week 7](chapters/week-07.qmd)
 
-**You will learn to** compute the [reliability]{.term} of parts in a [series system]{.term} and a [parallel system]{.term}, decide where [redundancy]{.term} is worth its cost, and check a calculation against simulated missions.
+**You will learn to** read an X-bar and R [control chart]{.term}, use [control limits]{.term key="control-limits"} and the [Western Electric rules]{.term} to spot a process change, and weigh a [Type I error]{.term} (false alarm) against a [Type II error]{.term} (late detection).
 
-Build an irrigation system from a shelf of parts. Each part has a reliability and a price, and you can add spares in parallel. Stay within budget, then run 200 missions (a [Monte Carlo simulation]{.term}) and count the failures. The results screen shows the most reliable design the budget allows.
+A bottle-filling line streams live samples. At a hidden moment the process jumps, spreads out, or drifts. Stop the line too early and you pay for a false alarm. Stop too late and you pay for scrap. Afterwards you'll see exactly when each rule would have fired and learn about [average run length]{.term}.
 
-[Play Build for Uptime](games/build-for-uptime/index.html){.btn .btn-primary} [Read Week 4](chapters/week-04.qmd){.btn .btn-outline-secondary}
+[Play Spot the Shift](games/spot-the-shift/index.html){.btn .btn-primary} [Read Week 7](chapters/week-07.qmd){.btn .btn-outline-secondary}
+
+## Route Rush
+
+[Routing]{.pill} [10 to 15 min]{.pill} [Week 9](chapters/week-09.qmd)
+
+**You will learn to** build delivery routes that visit every customer and respect truck capacity, and explain why a quick [heuristic]{.term} can miss the shortest route.
+
+Tap customers in the order a truck should visit them. Early levels are a single round trip (the [traveling salesperson problem]{.term}). Later levels add more trucks and a load limit (the [vehicle routing problem]{.term}). When you submit, you'll see your plan next to the nearest-neighbor rule, a 2-opt improvement of it, and the shortest possible plan.
+
+[Play Route Rush](games/route-rush/index.html){.btn .btn-primary} [Read Week 9](chapters/week-09.qmd){.btn .btn-outline-secondary}
 
 ## Order Chain
 
@@ -64,6 +74,76 @@ Build an irrigation system from a shelf of parts. Each part has a reliability an
 Run one stage of a four-stage bicycle helmet [supply chain]{.term}: retailer, wholesaler, distributor, or factory. Place one order a week while automated players run the other three stages, or pass one device around a team of four. Afterwards you'll see everyone's orders, [inventory]{.term}, and every [backorder]{.term}, next to the same weeks played with a [base-stock policy]{.term} and shared demand information.
 
 [Play Order Chain](games/order-chain/index.html){.btn .btn-primary} [Read Week 9](chapters/week-09.qmd){.btn .btn-outline-secondary}
+
+## Corner Hunter
+
+[Linear programming]{.pill} [10 to 15 min]{.pill} [Week 10](chapters/week-10.qmd)
+
+**You will learn to** read the [feasible region]{.term} of a two-product [linear programming]{.term} problem, tell a [binding constraint]{.term} from one with [slack]{.term}, and explain why the best plan sits at a [corner point]{.term}.
+
+A small shop makes two products with limited hours and material. Drag a point around the graph to choose a production plan and watch the profit and every [constraint]{.term} update live. Turn on the iso-profit line to see which way "better" lies. Afterwards you'll see the profit at every corner, including a level where two corners tie.
+
+[Play Corner Hunter](games/corner-hunter/index.html){.btn .btn-primary} [Read Week 10](chapters/week-10.qmd){.btn .btn-outline-secondary}
+
+## Open Counters
+
+[Queueing]{.pill} [10 to 20 min]{.pill} [Week 10](chapters/week-10.qmd)
+
+**You will learn to** relate [utilization]{.term} to waiting time, explain why waits grow so fast near 100% utilization, and balance the cost of staff against the cost of waiting.
+
+Decide how many counters a service desk opens each hour, then watch a simulated day as customers arrive, line up, and get served. Afterwards your plan is compared with the staffing that [queueing theory]{.term} recommends from the [arrival rate]{.term} and [service rate]{.term}, both on the day you watched and averaged over 200 simulated days.
+
+[Play Open Counters](games/open-counters/index.html){.btn .btn-primary} [Read Week 10](chapters/week-10.qmd){.btn .btn-outline-secondary}
+
+## Pay for Info?
+
+[Decision analysis]{.pill} [10 to 15 min]{.pill} [Week 10](chapters/week-10.qmd)
+
+**You will learn to** choose the action with the highest [expected monetary value]{.term} from a [payoff table]{.term}, work out what a forecast is worth before you buy it, and explain why the [expected value of perfect information]{.term} is the ceiling.
+
+A company must choose how big to go before it knows demand. A forecast is for sale: name the most you would pay, see the seller's price, then plan what to do for each thing the forecast might say. The game replays your decision 2,000 times and compares your long-run average with the best policy. One level's forecast is worth nothing at all, and the debrief shows why with [Bayes' rule]{.term key="bayes-rule"}.
+
+[Play Pay for Info?](games/pay-for-info/index.html){.btn .btn-primary} [Read Week 10](chapters/week-10.qmd){.btn .btn-outline-secondary}
+
+## Data Sense
+
+[Data analysis]{.pill} [10 to 15 min]{.pill} [Week 11](chapters/week-11.qmd)
+
+**You will learn to** estimate the [correlation coefficient]{.term} r from a [scatter plot]{.term}, flag an [outlier]{.term} with the 1.5 × [interquartile range]{.term} rule and the 3-sigma rule, and explain why a strong r is not proof of cause and effect.
+
+The game has two modes, chosen with the level. In **Guess r** you slide to your guess for r and see how close you were, with traps along the way: a clear curve with r near 0, one point that creates or hides a correlation, and a sample that is too narrow. In **Find the Outlier** you tap the points you think a rule will flag, then watch what removing them does to the mean, the median, and r.
+
+[Play Data Sense](games/data-sense/index.html){.btn .btn-primary} [Read Week 11](chapters/week-11.qmd){.btn .btn-outline-secondary}
+
+## Crash the Project
+
+[Project management]{.pill} [10 to 15 min]{.pill} [Week 13](chapters/week-13.qmd)
+
+**You will learn to** find the [critical path]{.term} and [slack]{.term key="activity-slack"} of a project network, shorten the project by [crashing]{.term} the cheapest critical activities first, and stop when another day costs more than it saves.
+
+A project network shows each activity's normal time, crash limit, and cost per day. Every project day costs overhead, and later levels add a deadline with a late penalty. Buy days off activities and watch the critical path move. Afterwards you'll see the lowest-cost schedule and the whole [time-cost trade-off]{.term} curve.
+
+[Play Crash the Project](games/crash-the-project/index.html){.btn .btn-primary} [Read Week 13](chapters/week-13.qmd){.btn .btn-outline-secondary}
+
+## Draw the Boundary
+
+[Machine learning]{.pill} [10 to 20 min]{.pill} [Week 15](chapters/week-15.qmd)
+
+**You will learn to** tell [training error]{.term} from [test error]{.term}, spot [overfitting]{.term}, and explain why a [machine learning]{.term} model is judged on data it has never seen.
+
+Each point is a machine, placed by its vibration and bearing temperature, that either stayed healthy or failed. Draw the [decision boundary]{.term} between the two groups and watch your training error fall. Then the hidden test machines appear. On the last level the computer fits the model and you choose how complex it should be, which traces out the U-shaped test error curve.
+
+[Play Draw the Boundary](games/draw-the-boundary/index.html){.btn .btn-primary} [Read Week 15](chapters/week-15.qmd){.btn .btn-outline-secondary}
+
+## Invest or Wait
+
+[Engineering economics]{.pill} [10 to 15 min]{.pill} [Week 15](chapters/week-15.qmd)
+
+**You will learn to** read a [cash flow diagram]{.term}, judge a project by its [net present value]{.term} at the [MARR]{.term key="minimum-attractive-rate-of-return"}, and explain why the [payback period]{.term} alone can pick the wrong project.
+
+You manage a plant's capital budget. Each decision shows projects with a first cost, yearly savings, salvage value, and life. Your analyst can calculate payback, NPV, or [IRR]{.term key="internal-rate-of-return"}, but only for a few projects, so you have to think about the [time value of money]{.term} yourself. Five levels: accept or reject, pick one of three, a tight budget, unequal lives, and a risky bet. Afterwards you'll see the best NPV choice next to what payback-only thinking would have picked.
+
+[Play Invest or Wait](games/invest-or-wait/index.html){.btn .btn-primary} [Read Week 15](chapters/week-15.qmd){.btn .btn-outline-secondary}
 
 ## About the games
 
