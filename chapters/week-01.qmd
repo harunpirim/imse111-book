@@ -15,7 +15,7 @@ image: ../images/week01/banner.jpg
 By the end of this week you should be able to:
 
 1. Define industrial engineering and manufacturing engineering in your own words.
-2. Describe at least three industries where IMEs work and what they do there.
+2. Describe at least three industries where IMSEs work and what they do there.
 3. Explain the terms throughput, cycle time, bottleneck, and utilization.
 4. Find the bottleneck of a simple process and estimate its maximum throughput.
 :::
@@ -49,9 +49,9 @@ The key word is [system]{.term}. A hospital emergency department, an Amazon fulf
 
 : Two closely related fields. The comparison is the authors' summary; for fuller treatments see @turner1993 for industrial engineering and @groover2019 for manufacturing. {#tbl-ie-vs-me .striped}
 
-## Where IMEs work
+## Where IMSEs work
 
-Because every organization runs on processes, IMEs work almost everywhere:
+Because every organization runs on processes, IMSEs work almost everywhere:
 
 - **Manufacturing.** Agricultural equipment, aerospace, electronics, food processing, and medical devices.
 - **Healthcare.** Reducing patient wait times, scheduling operating rooms, and preventing medication errors.
@@ -64,9 +64,9 @@ Manufacturing is still the largest employer. Transportation equipment makers acc
 According to the U.S. Bureau of Labor Statistics, industrial engineers held about **365,100 jobs** in 2025 and earned a **median annual wage of \$102,440**. Employment is projected to grow **12 percent from 2025 to 2035**, much faster than the average for all occupations [@bls2026ie].
 :::
 
-## How IMEs think: measure, model, improve
+## How IMSEs think: measure, model, improve
 
-When an IME looks at a process, a few questions come first:
+When an IMSE looks at a process, a few questions come first:
 
 - How much does the system produce per hour? This is its [throughput]{.term}.
 - How long does each step take? This is its [cycle time]{.term}.
@@ -139,7 +139,7 @@ Be ready to share your process map with the class.
 ## Key takeaways
 
 - Industrial engineering designs and improves **integrated systems** of people, materials, information, equipment, and energy. Manufacturing engineering focuses on **how products are made**.
-- IMEs work in nearly every sector: manufacturing, healthcare, logistics, service, and government.
+- IMSEs work in nearly every sector: manufacturing, healthcare, logistics, service, and government.
 - A system's throughput is limited by its **bottleneck**. Improving any other step won't increase output.
 - Takt time connects the system to **customer demand**.
 

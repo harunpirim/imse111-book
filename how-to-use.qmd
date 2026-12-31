@@ -24,7 +24,7 @@ Look around the room. Name one **input**, one **process**, and one **output** of
 
 ## Career spotlights
 
-::: {.career title="Where IMEs work"}
+::: {.career title="Where IMSEs work"}
 Career boxes profile real roles, employers, and pathways, from plant floors to hospitals to distribution centers.
 :::
 

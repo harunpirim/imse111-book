@@ -11,7 +11,7 @@ description: "Week 3 lecture notes (planned)."
 ::: {.callout-important title="Learning objectives (tentative)" icon="false"}
 By the end of this week you should be able to:
 
-1. Describe typical IME roles and work environments.
+1. Describe typical IMSE roles and work environments.
 2. Plan your first steps toward an internship or co-op.
 :::
 
@@ -21,9 +21,9 @@ These lecture notes will be written from the instructor's Week 3 draft. The topi
 
 ## Planned topics
 
-- What IMEs do day to day in manufacturing, healthcare, logistics, and service
+- What IMSEs do day to day in manufacturing, healthcare, logistics, and service
 - Professional societies (IISE, SME) and student chapters
-- Internships, co-ops, and the NDSU IME curriculum
+- Internships, co-ops, and the NDSU IMSE curriculum
 - Licensure, the FE exam, and professional development
 
 ::: keyterms
@@ -35,5 +35,5 @@ These are the sources the Week 3 notes will draw on.
 
 - **Jobs, pay, and outlook.** The Occupational Outlook Handbook gives current employment, pay, and ten-year projections [@bls2026ie].
 - **What the profession covers.** The IISE Body of Knowledge lists the field's knowledge areas [@iise-definition]. Two handbooks survey the practice of the field [@salvendy2001; @bidanda2022].
-- **Your degree.** ABET's program criteria say what every accredited industrial engineering curriculum must include [@abet2026criteria]. The NDSU catalog describes the IMSE courses [@ndsu-catalog-ime].
+- **Your degree.** ABET's program criteria say what every accredited industrial engineering curriculum must include [@abet2026criteria]. The NDSU catalog describes the IMSE courses [@ndsu-catalog-imse].
 - **Licensure.** The FE Industrial and Systems exam specification lists the topics on the first licensing exam [@ncees2020fe]. The NSPE Code of Ethics sets out a licensed engineer's duties [@nspe2019code].

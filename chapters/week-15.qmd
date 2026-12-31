@@ -2,7 +2,7 @@
 description: "Week 15 lecture notes (planned)."
 ---
 
-# Ethics, Sustainability, and the Future of IME {#sec-week-15}
+# Ethics, Sustainability, and the Future of IMSE {#sec-week-15}
 
 ::: chapter-meta
 [Week 15]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -12,7 +12,7 @@ description: "Week 15 lecture notes (planned)."
 By the end of this week you should be able to:
 
 1. Analyze an engineering decision using an ethics framework.
-2. Describe trends that will shape IME careers.
+2. Describe trends that will shape IMSE careers.
 :::
 
 ::: {.callout-note title="Coming soon"}
