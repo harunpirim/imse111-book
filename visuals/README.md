@@ -64,6 +64,6 @@ All figures share `figures/style.py`.
 
 ## Sources
 
-Sources that `references.bib` did not have when the library was added are in
-[`visuals.bib`](visuals.bib), which `_quarto.yml` loads next to `references.bib`. The note at the top
-of that file says how to fold it into `references.bib`.
+New sources go in `references.bib`, like every other source in the book.
+[`visuals.bib`](visuals.bib) is a temporary second bibliography. The note at the top of that file
+says when to delete it.

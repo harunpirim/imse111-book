@@ -524,7 +524,7 @@ topics:
         title: The time value of money
         caption: >-
           \$1,000 invested at 10% a year. With compound interest, each year's interest also earns
-          interest, so the balance after $n$ years is $F = P(1+i)^n$ [@blank2024].
+          interest, so the balance after $n$ years is $F = P(1+i)^n$ [@newnan2020].
         alt: >-
           A line chart of balance against years from 0 to 10. The simple interest line rises
           steadily from 1,000 to 2,000 dollars. The compound interest line curves upward from 1,000
@@ -541,7 +541,7 @@ topics:
         caption: >-
           A cash flow diagram for a machine that costs \$10,000, saves \$3,000 a year for 5 years, and
           is then sold for \$2,000. At 10% interest its net present value is
-          $-10{,}000 + 3{,}000(3.7908) + 2{,}000(0.6209) \approx \$2{,}614$ [@blank2024].
+          $-10{,}000 + 3{,}000(3.7908) + 2{,}000(0.6209) \approx \$2{,}614$ [@newnan2020].
         alt: >-
           A horizontal time line marked with years 0 to 5. A long red arrow points down at year 0,
           labeled 10,000 dollars, pay for the machine today. Green arrows point up at years 1 to 5,
@@ -558,7 +558,7 @@ topics:
         caption: >-
           The six basic interest factors. $P$ is a present amount, $F$ is a future amount, and $A$
           is an equal payment at the end of each period. The Value column uses $i = 10\%$ and
-          $n = 5$. In the spreadsheet formulas, `i` is a decimal such as 0.10 [@blank2024].
+          $n = 5$. In the spreadsheet formulas, `i` is a decimal such as 0.10 [@newnan2020].
         attrs: 'tbl-colwidths="[15,15,14,22,10,24]"'
         notice: >-
           Read the factor $(F/P, i, n)$ as "find $F$ given $P$". The rows come in pairs, and each
@@ -571,7 +571,7 @@ topics:
         caption: >-
           Break-even analysis for a product with \$20,000 of fixed cost, \$15 of variable cost per
           unit, and a price of \$25. Break-even volume is
-          $20{,}000 / (25 - 15) = 2{,}000$ units [@blank2024].
+          $20{,}000 / (25 - 15) = 2{,}000$ units [@newnan2020].
         alt: >-
           A chart of dollars against units made and sold. A flat dashed line shows fixed cost of
           20,000 dollars. The total cost line starts at 20,000 dollars and rises by 15 dollars a
