@@ -67,7 +67,7 @@ The book grows out of the IMSE 111 lecture notes at North Dakota State Universit
 
 **Part I · Discovering IMSE**
 
-1. What Is Industrial & Manufacturing Engineering? *(sample chapter)*
+1. What Is Industrial & Manufacturing Systems Engineering? *(sample chapter)*
 2. From Scientific Management to Smart Factories
 3. Careers and Work Environments
 4. Engineering Problem Solving and Systems Thinking
@@ -93,7 +93,7 @@ The book grows out of the IMSE 111 lecture notes at North Dakota State Universit
 
 ## 7. Sample chapters
 
-- Chapter 1, *What Is Industrial & Manufacturing Engineering?* (see `chapters/week-01.qmd` or the web edition).
+- Chapter 1, *What Is Industrial & Manufacturing Systems Engineering?* (see `chapters/week-01.qmd` or the web edition).
 - **[TO DO: choose a second sample chapter once drafted.]**
 
 ## 8. Format and specifications

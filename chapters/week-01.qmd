@@ -1,9 +1,9 @@
 ---
-description: "What industrial and manufacturing engineers do, where they work, and how they think about systems."
+description: "What industrial and manufacturing systems engineers do, where they work, and how they think about systems."
 image: ../images/week01/banner.jpg
 ---
 
-# What Is Industrial & Manufacturing Engineering? {#sec-week-01}
+# What Is Industrial & Manufacturing Systems Engineering? {#sec-week-01}
 
 ::: chapter-meta
 [Week 1]{.pill} [Sample draft — replace with instructor draft]{.pill .pill-draft} [≈ 25 min read]{.pill}

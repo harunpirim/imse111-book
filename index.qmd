@@ -56,7 +56,7 @@ That gives the book two threads. **The profession** covers what IMSEs do, where 
 
 | Week | Topic | Status |
 |:----:|:------|:-------|
-| 1 | [What Is Industrial & Manufacturing Engineering?](chapters/week-01.qmd) | [Sample draft]{.pill .pill-draft} |
+| 1 | [What Is Industrial & Manufacturing Systems Engineering?](chapters/week-01.qmd) | [Sample draft]{.pill .pill-draft} |
 | 2 | [From Scientific Management to Smart Factories](chapters/week-02.qmd) | [Planned]{.pill .pill-planned} |
 | 3 | [Careers and Work Environments](chapters/week-03.qmd) | [Planned]{.pill .pill-planned} |
 | 4 | [Engineering Problem Solving and Systems Thinking](chapters/week-04.qmd) | [Planned]{.pill .pill-planned} |
