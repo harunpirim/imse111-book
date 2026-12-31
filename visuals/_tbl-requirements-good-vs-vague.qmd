@@ -7,4 +7,4 @@
 | Bikes should be easy to use. | The answer depends on who you ask. | Nine of ten first-time riders shall start a ride in under 2 minutes without help. | Timed trial with new riders |
 | The system should be reliable. | There is no measure and no time period. | At least 95% of bikes shall be ready to rent at 8 a.m. on weekdays. | Daily availability report |
 
-: Turning vague wishes into requirements that can be checked. The numbers are examples [@incose2023]. {#tbl-requirements-good-vs-vague .striped .responsive}
+: Turning vague wishes into requirements that can be checked. The numbers are examples [@incose2023handbook]. {#tbl-requirements-good-vs-vague .striped .responsive}

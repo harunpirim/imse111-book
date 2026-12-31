@@ -9,4 +9,4 @@
 | **Support** | How do we keep it working? | Repairs, battery swaps, software updates |
 | **Retirement** | How do we shut it down responsibly? | Recycle worn-out bikes and remove the docks |
 
-: The six life cycle stages of a system, with a campus bike-share as the example [@incose2023; @iso15288]. {#tbl-system-life-cycle .striped .responsive}
+: The six life cycle stages of a system, with a campus bike-share as the example [@incose2023handbook; @iso15288]. {#tbl-system-life-cycle .striped .responsive}

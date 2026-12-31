@@ -64,5 +64,6 @@ All figures share `figures/style.py`.
 
 ## Sources
 
-Sources cited only by visuals are in [`visuals.bib`](visuals.bib), which `_quarto.yml` loads next to
-`references.bib`. Its keys don't overlap with `references.bib`, so the two files can be merged later.
+Sources that `references.bib` did not have when the library was added are in
+[`visuals.bib`](visuals.bib), which `_quarto.yml` loads next to `references.bib`. The note at the top
+of that file says how to fold it into `references.bib`.

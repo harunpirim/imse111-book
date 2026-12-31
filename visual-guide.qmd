@@ -280,7 +280,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | **M**otion | Extra movement by people | Reaching, bending, searching for tools | Digging through a backpack for a calculator |
 | **E**xtra processing | Doing more than the customer values | Polishing a surface nobody sees | Reformatting a report three times |
 
-: The eight wastes, remembered with the word DOWNTIME. Ohno listed seven, and the waste of unused talent was added later [@ohno1988; @liker2004]. {.striped .responsive}
+: The eight wastes, remembered with the word DOWNTIME. Ohno listed seven, and the waste of unused talent was added later [@ohno1988; @liker2021]. {.striped .responsive}
 
 **What to notice.** Waste is anything the customer would not pay for. Find one example of each from your own week before you look for them in a factory.
 
@@ -294,7 +294,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | **Standardize** | Seiketsu | Make the first three steps a routine | A photo of how the desk should look |
 | **Sustain** | Shitsuke | Keep it up with regular checks | A five-minute reset every Sunday |
 
-: The five steps of [5S]{.term key="five-s"} workplace organization [@liker2004]. {.striped .responsive}
+: The five steps of [5S]{.term key="five-s"} workplace organization [@liker2021]. {.striped .responsive}
 
 **What to notice.** The first three steps can be done in an afternoon. The last two are the hard part, because they never end.
 
@@ -306,13 +306,13 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 
 ### Why lean lowers the water {.unnumbered .unlisted}
 
-![The river and rocks picture used in lean. Inventory is the water. Lowering it shows the problems that were there all along [@ohno1988; @liker2004].](/images/figures/inventory-hides-problems.png "Why lean lowers the water"){fig-alt="Two side-by-side scenes of a sailboat on water above four rocks labeled scrap, late suppliers, long setups, and breakdowns. On the left the water is high and the boat sails over all the rocks. On the right the water is lower, two rocks stick out and are colored red, and the boat is stuck against one of them."}
+![The river and rocks picture used in lean. Inventory is the water. Lowering it shows the problems that were there all along [@ohno1988; @liker2021].](/images/figures/inventory-hides-problems.png "Why lean lowers the water"){fig-alt="Two side-by-side scenes of a sailboat on water above four rocks labeled scrap, late suppliers, long setups, and breakdowns. On the left the water is high and the boat sails over all the rocks. On the right the water is lower, two rocks stick out and are colored red, and the boat is stuck against one of them."}
 
 **What to notice.** The rocks are the same in both pictures. Lean does not lower inventory to save storage space. It lowers inventory to find out what to fix next.
 
 ### The house of the Toyota Production System {.unnumbered .unlisted}
 
-![The Toyota Production System drawn as a house. The roof is the goal, the two pillars are just-in-time and jidoka, and people are at the center [@liker2004].](/images/figures/tps-house.png "The house of the Toyota Production System"){fig-alt="A diagram shaped like a house. The roof reads the goal, best quality, lowest cost, shortest lead time. Two pillars are labeled just-in-time and jidoka. Between them is a box labeled people and teamwork, continuous improvement. The foundation reads leveled production, standardized work, visual management, and below it, stability."}
+![The Toyota Production System drawn as a house. The roof is the goal, the two pillars are just-in-time and jidoka, and people are at the center [@liker2021].](/images/figures/tps-house.png "The house of the Toyota Production System"){fig-alt="A diagram shaped like a house. The roof reads the goal, best quality, lowest cost, shortest lead time. Two pillars are labeled just-in-time and jidoka. Between them is a box labeled people and teamwork, continuous improvement. The foundation reads leveled production, standardized work, visual management, and below it, stability."}
 
 **What to notice.** A house needs every part. Companies that copy only one pillar, such as kanban cards, find that it does not stand up.
 
@@ -360,13 +360,13 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 
 ### The time value of money {.unnumbered .unlisted}
 
-![\$1,000 invested at 10% a year. With compound interest, each year's interest also earns interest, so the balance after $n$ years is $F = P(1+i)^n$ [@blank2018].](/images/figures/compound-interest.png "The time value of money"){fig-alt="A line chart of balance against years from 0 to 10. The simple interest line rises steadily from 1,000 to 2,000 dollars. The compound interest line curves upward from 1,000 to 2,594 dollars, passing 1,331 dollars in year 3. The gap between the lines is shaded and labeled interest earned on interest."}
+![\$1,000 invested at 10% a year. With compound interest, each year's interest also earns interest, so the balance after $n$ years is $F = P(1+i)^n$ [@blank2024].](/images/figures/compound-interest.png "The time value of money"){fig-alt="A line chart of balance against years from 0 to 10. The simple interest line rises steadily from 1,000 to 2,000 dollars. The compound interest line curves upward from 1,000 to 2,594 dollars, passing 1,331 dollars in year 3. The gap between the lines is shaded and labeled interest earned on interest."}
 
 **What to notice.** The two lines are almost the same for three years. The gap opens later, which is why time matters as much as the interest rate.
 
 ### Drawing a cash flow diagram {.unnumbered .unlisted}
 
-![A cash flow diagram for a machine that costs \$10,000, saves \$3,000 a year for 5 years, and is then sold for \$2,000. At 10% interest its net present value is $-10{,}000 + 3{,}000(3.7908) + 2{,}000(0.6209) \approx \$2{,}614$ [@blank2018].](/images/figures/cash-flow-diagram.png "Drawing a cash flow diagram"){fig-alt="A horizontal time line marked with years 0 to 5. A long red arrow points down at year 0, labeled 10,000 dollars, pay for the machine today. Green arrows point up at years 1 to 5, labeled 3,000 dollars saved at the end of every year. A gold arrow on top of the year 5 arrow is labeled plus 2,000 dollars resale value."}
+![A cash flow diagram for a machine that costs \$10,000, saves \$3,000 a year for 5 years, and is then sold for \$2,000. At 10% interest its net present value is $-10{,}000 + 3{,}000(3.7908) + 2{,}000(0.6209) \approx \$2{,}614$ [@blank2024].](/images/figures/cash-flow-diagram.png "Drawing a cash flow diagram"){fig-alt="A horizontal time line marked with years 0 to 5. A long red arrow points down at year 0, labeled 10,000 dollars, pay for the machine today. Green arrows point up at years 1 to 5, labeled 3,000 dollars saved at the end of every year. A gold arrow on top of the year 5 arrow is labeled plus 2,000 dollars resale value."}
 
 **What to notice.** The savings add up to \$15,000, and they still cannot be compared with \$10,000 today until each one is moved back to year 0. That is what the factors in the next table do.
 
@@ -381,13 +381,13 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | $A$ each period | $P$ now | $(P/A, i, n)$ | $\dfrac{(1+i)^n - 1}{i(1+i)^n}$ | 3.7908 | `=PV(i, n, -A)` |
 | $P$ now | $A$ each period | $(A/P, i, n)$ | $\dfrac{i(1+i)^n}{(1+i)^n - 1}$ | 0.2638 | `=PMT(i, n, -P)` |
 
-: The six basic interest factors. $P$ is a present amount, $F$ is a future amount, and $A$ is an equal payment at the end of each period. The Value column uses $i = 10\%$ and $n = 5$. In the spreadsheet formulas, `i` is a decimal such as 0.10 [@blank2018]. {.striped .responsive tbl-colwidths="[15,15,14,22,10,24]"}
+: The six basic interest factors. $P$ is a present amount, $F$ is a future amount, and $A$ is an equal payment at the end of each period. The Value column uses $i = 10\%$ and $n = 5$. In the spreadsheet formulas, `i` is a decimal such as 0.10 [@blank2024]. {.striped .responsive tbl-colwidths="[15,15,14,22,10,24]"}
 
 **What to notice.** Read the factor $(F/P, i, n)$ as "find $F$ given $P$". The rows come in pairs, and each pair multiplies to 1.
 
 ### Break-even analysis {.unnumbered .unlisted}
 
-![Break-even analysis for a product with \$20,000 of fixed cost, \$15 of variable cost per unit, and a price of \$25. Break-even volume is $20{,}000 / (25 - 15) = 2{,}000$ units [@blank2018].](/images/figures/break-even-chart.png "Break-even analysis"){fig-alt="A chart of dollars against units made and sold. A flat dashed line shows fixed cost of 20,000 dollars. The total cost line starts at 20,000 dollars and rises by 15 dollars a unit. The revenue line starts at zero and rises by 25 dollars a unit. They cross at the break-even point, 2,000 units and 50,000 dollars. The region to the left is labeled loss and the region to the right is labeled profit."}
+![Break-even analysis for a product with \$20,000 of fixed cost, \$15 of variable cost per unit, and a price of \$25. Break-even volume is $20{,}000 / (25 - 15) = 2{,}000$ units [@blank2024].](/images/figures/break-even-chart.png "Break-even analysis"){fig-alt="A chart of dollars against units made and sold. A flat dashed line shows fixed cost of 20,000 dollars. The total cost line starts at 20,000 dollars and rises by 15 dollars a unit. The revenue line starts at zero and rises by 25 dollars a unit. They cross at the break-even point, 2,000 units and 50,000 dollars. The region to the left is labeled loss and the region to the right is labeled profit."}
 
 **What to notice.** Each unit sold adds \$10 toward the fixed cost. A lower fixed cost or a bigger margin per unit moves the break-even point to the left.
 
@@ -427,7 +427,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 
 ### The Vee model {.unnumbered .unlisted}
 
-![The Vee model of systems engineering. The left side defines the system from the top down, the right side tests it from the bottom up, and each test checks the work at the same level on the left [@incose2023].](/images/figures/vee-model.png "The Vee model"){fig-alt="A V-shaped diagram. Down the left side are customer needs, system requirements, system design, and detailed design. At the bottom is build the parts. Up the right side are unit tests, integration tests, system tests, and try it with users. Dashed arrows connect each right-hand box to the left-hand box at the same height, with the questions does each part work, do the parts work together, does it meet the requirements, and did we build the right system."}
+![The Vee model of systems engineering. The left side defines the system from the top down, the right side tests it from the bottom up, and each test checks the work at the same level on the left [@incose2023handbook].](/images/figures/vee-model.png "The Vee model"){fig-alt="A V-shaped diagram. Down the left side are customer needs, system requirements, system design, and detailed design. At the bottom is build the parts. Up the right side are unit tests, integration tests, system tests, and try it with users. Dashed arrows connect each right-hand box to the left-hand box at the same height, with the questions does each part work, do the parts work together, does it meet the requirements, and did we build the right system."}
 
 **What to notice.** Each test on the right is planned when the matching box on the left is written. If you cannot say how you will test a requirement, it is not finished.
 
@@ -442,7 +442,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | **Support** | How do we keep it working? | Repairs, battery swaps, software updates |
 | **Retirement** | How do we shut it down responsibly? | Recycle worn-out bikes and remove the docks |
 
-: The six life cycle stages of a system, with a campus bike-share as the example [@incose2023; @iso15288]. {.striped .responsive}
+: The six life cycle stages of a system, with a campus bike-share as the example [@incose2023handbook; @iso15288]. {.striped .responsive}
 
 **What to notice.** A system spends most of its life in the last three rows. Good systems engineers plan for them from the start.
 
@@ -455,7 +455,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | Bikes should be easy to use. | The answer depends on who you ask. | Nine of ten first-time riders shall start a ride in under 2 minutes without help. | Timed trial with new riders |
 | The system should be reliable. | There is no measure and no time period. | At least 95% of bikes shall be ready to rent at 8 a.m. on weekdays. | Daily availability report |
 
-: Turning vague wishes into requirements that can be checked. The numbers are examples [@incose2023]. {.striped .responsive}
+: Turning vague wishes into requirements that can be checked. The numbers are examples [@incose2023handbook]. {.striped .responsive}
 
 **What to notice.** Every good requirement has a number and a way to check it. Try rewriting "the classroom should be comfortable".
 

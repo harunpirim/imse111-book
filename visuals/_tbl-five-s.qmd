@@ -8,4 +8,4 @@
 | **Standardize** | Seiketsu | Make the first three steps a routine | A photo of how the desk should look |
 | **Sustain** | Shitsuke | Keep it up with regular checks | A five-minute reset every Sunday |
 
-: The five steps of [5S]{.term key="five-s"} workplace organization [@liker2004]. {#tbl-five-s .striped .responsive}
+: The five steps of [5S]{.term key="five-s"} workplace organization [@liker2021]. {#tbl-five-s .striped .responsive}

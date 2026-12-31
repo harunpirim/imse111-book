@@ -8,75 +8,75 @@ Paste an include line into a chapter to place the visual there. Cross-reference 
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| A system turns inputs into value | Figure | Week 1, after the IISE definition | `{{< include /visuals/_fig-ie-system-model.qmd >}}` |
-| Two and a half centuries of making work better | Figure | Week 2, opening of the chapter | `{{< include /visuals/_fig-ie-history-timeline.qmd >}}` |
-| The areas of IME and the questions they answer | Table | Week 1 or Week 3 (careers), as a map of the course | `{{< include /visuals/_tbl-ie-areas-map.qmd >}}` |
+| A system turns inputs into value | Figure | What Is IME chapter, after the IISE definition | `{{< include /visuals/_fig-ie-system-model.qmd >}}` |
+| Two and a half centuries of making work better | Figure | History chapter, opening | `{{< include /visuals/_fig-ie-history-timeline.qmd >}}` |
+| The areas of IME and the questions they answer | Table | What Is IME or Careers chapter, as a map of the course | `{{< include /visuals/_tbl-ie-areas-map.qmd >}}` |
 
 ## Manufacturing and design
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| Families of manufacturing processes | Figure | Week 5, start of manufacturing processes | `{{< include /visuals/_fig-manufacturing-process-families.qmd >}}` |
-| Comparing the process families | Table | Week 5, after the process family tree | `{{< include /visuals/_tbl-process-families.qmd >}}` |
-| Matching the production system to the product | Figure | Week 5, production systems | `{{< include /visuals/_fig-product-process-matrix.qmd >}}` |
-| Why design decisions come first | Figure | Week 5, design for manufacturing | `{{< include /visuals/_fig-design-change-cost.qmd >}}` |
-| Design for manufacturing and assembly | Table | Week 5, design for manufacturing | `{{< include /visuals/_tbl-dfm-dfa-guidelines.qmd >}}` |
+| Families of manufacturing processes | Figure | Manufacturing Processes chapter, opening | `{{< include /visuals/_fig-manufacturing-process-families.qmd >}}` |
+| Comparing the process families | Table | Manufacturing Processes chapter, after the process family tree | `{{< include /visuals/_tbl-process-families.qmd >}}` |
+| Matching the production system to the product | Figure | Manufacturing Processes chapter, production systems | `{{< include /visuals/_fig-product-process-matrix.qmd >}}` |
+| Why design decisions come first | Figure | Manufacturing Processes chapter, design for manufacturing | `{{< include /visuals/_fig-design-change-cost.qmd >}}` |
+| Design for manufacturing and assembly | Table | Manufacturing Processes chapter, design for manufacturing | `{{< include /visuals/_tbl-dfm-dfa-guidelines.qmd >}}` |
 
 ## Work design and human factors
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| A time study worksheet | Table | Week 6, time study worked example | `{{< include /visuals/_tbl-time-study-worksheet.qmd >}}` |
-| From stopwatch time to standard time | Figure | Week 6, after the time study worksheet | `{{< include /visuals/_fig-standard-time-buildup.qmd >}}` |
-| Principles of motion economy | Table | Week 6, motion study | `{{< include /visuals/_tbl-motion-economy.qmd >}}` |
-| Designing for a range of people | Figure | Week 6, anthropometry | `{{< include /visuals/_fig-anthropometry-percentiles.qmd >}}` |
-| Four design strategies | Table | Week 6, after the percentile figure | `{{< include /visuals/_tbl-anthropometric-design.qmd >}}` |
+| A time study worksheet | Table | Work Design chapter, time study worked example | `{{< include /visuals/_tbl-time-study-worksheet.qmd >}}` |
+| From stopwatch time to standard time | Figure | Work Design chapter, after the time study worksheet | `{{< include /visuals/_fig-standard-time-buildup.qmd >}}` |
+| Principles of motion economy | Table | Work Design chapter, motion study | `{{< include /visuals/_tbl-motion-economy.qmd >}}` |
+| Designing for a range of people | Figure | Work Design chapter, anthropometry | `{{< include /visuals/_fig-anthropometry-percentiles.qmd >}}` |
+| Four design strategies | Table | Work Design chapter, after the percentile figure | `{{< include /visuals/_tbl-anthropometric-design.qmd >}}` |
 
 ## Facilities and material handling
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| Four basic layouts | Figure | Week 9, facility layout | `{{< include /visuals/_fig-layout-types.qmd >}}` |
-| Choosing a layout | Table | Week 9, after the layout figure | `{{< include /visuals/_tbl-layout-comparison.qmd >}}` |
-| Material handling equipment | Table | Week 9, material handling | `{{< include /visuals/_tbl-material-handling-equipment.qmd >}}` |
+| Four basic layouts | Figure | Supply Chains and Facilities chapter, facility layout | `{{< include /visuals/_fig-layout-types.qmd >}}` |
+| Choosing a layout | Table | Supply Chains and Facilities chapter, after the layout figure | `{{< include /visuals/_tbl-layout-comparison.qmd >}}` |
+| Material handling equipment | Table | Supply Chains and Facilities chapter, material handling | `{{< include /visuals/_tbl-material-handling-equipment.qmd >}}` |
 
 ## Supply chains and inventory
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| Three flows in a supply chain | Figure | Week 9, anatomy of a supply chain | `{{< include /visuals/_fig-supply-chain-flows.qmd >}}` |
-| Four kinds of inventory | Table | Week 9, why companies hold inventory | `{{< include /visuals/_tbl-inventory-types.qmd >}}` |
-| The inventory cycle | Figure | Week 9, inventory and lead time | `{{< include /visuals/_fig-inventory-sawtooth.qmd >}}` |
-| The economic order quantity | Figure | Week 9, inventory worked example | `{{< include /visuals/_fig-eoq-cost-curves.qmd >}}` |
+| Three flows in a supply chain | Figure | Supply Chains and Facilities chapter, anatomy of a supply chain | `{{< include /visuals/_fig-supply-chain-flows.qmd >}}` |
+| Four kinds of inventory | Table | Supply Chains and Facilities chapter, why companies hold inventory | `{{< include /visuals/_tbl-inventory-types.qmd >}}` |
+| The inventory cycle | Figure | Supply Chains and Facilities chapter, inventory and lead time | `{{< include /visuals/_fig-inventory-sawtooth.qmd >}}` |
+| The economic order quantity | Figure | Supply Chains and Facilities chapter, inventory worked example | `{{< include /visuals/_fig-eoq-cost-curves.qmd >}}` |
 
 ## Quality
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| Seven basic quality tools | Table | Week 7, tools of quality | `{{< include /visuals/_tbl-seven-quality-tools.qmd >}}` |
-| Reading a control chart | Figure | Week 7, statistical process control | `{{< include /visuals/_fig-control-chart-xbar.qmd >}}` |
-| Finding the vital few | Figure | Week 7, tools of quality | `{{< include /visuals/_fig-pareto-chart.qmd >}}` |
-| The cost of quality | Table | Week 7, why quality matters | `{{< include /visuals/_tbl-cost-of-quality.qmd >}}` |
+| Seven basic quality tools | Table | Quality chapter, tools of quality | `{{< include /visuals/_tbl-seven-quality-tools.qmd >}}` |
+| Reading a control chart | Figure | Quality chapter, statistical process control | `{{< include /visuals/_fig-control-chart-xbar.qmd >}}` |
+| Finding the vital few | Figure | Quality chapter, tools of quality | `{{< include /visuals/_fig-pareto-chart.qmd >}}` |
+| The cost of quality | Table | Quality chapter, why quality matters | `{{< include /visuals/_tbl-cost-of-quality.qmd >}}` |
 
 ## Lean
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| The eight wastes | Table | Week 8, waste | `{{< include /visuals/_tbl-eight-wastes.qmd >}}` |
-| The five S steps | Table | Week 8, workplace organization | `{{< include /visuals/_tbl-five-s.qmd >}}` |
-| Push and pull | Figure | Week 8, just-in-time and kanban | `{{< include /visuals/_fig-push-vs-pull.qmd >}}` |
-| Why lean lowers the water | Figure | Week 8, inventory as waste | `{{< include /visuals/_fig-inventory-hides-problems.qmd >}}` |
-| The house of the Toyota Production System | Figure | Week 8, Toyota Production System | `{{< include /visuals/_fig-tps-house.qmd >}}` |
+| The eight wastes | Table | Lean chapter, waste | `{{< include /visuals/_tbl-eight-wastes.qmd >}}` |
+| The five S steps | Table | Lean chapter, workplace organization | `{{< include /visuals/_tbl-five-s.qmd >}}` |
+| Push and pull | Figure | Lean chapter, just-in-time and kanban | `{{< include /visuals/_fig-push-vs-pull.qmd >}}` |
+| Why lean lowers the water | Figure | Lean chapter, inventory as waste | `{{< include /visuals/_fig-inventory-hides-problems.qmd >}}` |
+| The house of the Toyota Production System | Figure | Lean chapter, Toyota Production System | `{{< include /visuals/_fig-tps-house.qmd >}}` |
 
 ## Operations research and simulation
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| The modeling cycle | Figure | Week 10, what is operations research (also Week 4, problem solving) | `{{< include /visuals/_fig-modeling-cycle.qmd >}}` |
-| Which tool for which problem | Table | Week 10, overview of methods | `{{< include /visuals/_tbl-model-types.qmd >}}` |
-| Solving a linear program with a graph | Figure | Week 10, linear programming (same numbers as the Corner Hunter game) | `{{< include /visuals/_fig-lp-feasible-region.qmd >}}` |
-| Why busy systems have long lines | Figure | Week 10, queueing and simulation (pairs with the Open Counters game) | `{{< include /visuals/_fig-queue-utilization-curve.qmd >}}` |
-| Turning random numbers into demand | Figure | Week 10, simulation | `{{< include /visuals/_fig-monte-carlo-mapping.qmd >}}` |
+| The modeling cycle | Figure | Modeling and Simulation chapter, what is operations research (also fits the Problem Solving chapter) | `{{< include /visuals/_fig-modeling-cycle.qmd >}}` |
+| Which tool for which problem | Table | Modeling and Simulation chapter, overview of methods | `{{< include /visuals/_tbl-model-types.qmd >}}` |
+| Solving a linear program with a graph | Figure | Modeling and Simulation chapter, linear programming (same numbers as the Corner Hunter game) | `{{< include /visuals/_fig-lp-feasible-region.qmd >}}` |
+| Why busy systems have long lines | Figure | Modeling and Simulation chapter, queueing (pairs with the Open Counters game) | `{{< include /visuals/_fig-queue-utilization-curve.qmd >}}` |
+| Turning random numbers into demand | Figure | Modeling and Simulation chapter, simulation | `{{< include /visuals/_fig-monte-carlo-mapping.qmd >}}` |
 
 ## Engineering economics
 
@@ -108,8 +108,8 @@ Paste an include line into a chapter to place the visual there. Cross-reference 
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| Choosing a chart | Table | Week 12, choosing a chart | `{{< include /visuals/_tbl-chart-chooser.qmd >}}` |
-| A small project | Table | Week 13, project scheduling worked example | `{{< include /visuals/_tbl-project-activities.qmd >}}` |
-| Finding the critical path | Figure | Week 13, critical path | `{{< include /visuals/_fig-critical-path-network.qmd >}}` |
-| Reading a Gantt chart | Figure | Week 13, Gantt charts | `{{< include /visuals/_fig-gantt-chart.qmd >}}` |
-| The triple bottom line | Figure | Week 15, sustainability | `{{< include /visuals/_fig-triple-bottom-line.qmd >}}` |
+| Choosing a chart | Table | Visualizing Data chapter, choosing a chart | `{{< include /visuals/_tbl-chart-chooser.qmd >}}` |
+| A small project | Table | Project Management chapter, scheduling worked example | `{{< include /visuals/_tbl-project-activities.qmd >}}` |
+| Finding the critical path | Figure | Project Management chapter, critical path | `{{< include /visuals/_fig-critical-path-network.qmd >}}` |
+| Reading a Gantt chart | Figure | Project Management chapter, Gantt charts | `{{< include /visuals/_fig-gantt-chart.qmd >}}` |
+| The triple bottom line | Figure | Ethics and Sustainability chapter, sustainability | `{{< include /visuals/_fig-triple-bottom-line.qmd >}}` |

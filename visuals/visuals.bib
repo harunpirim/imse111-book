@@ -1,14 +1,19 @@
-% Sources cited by the visual library (visuals/catalog.yml).
-% Kept apart from references.bib so that work on chapters and on visuals does not
-% collide. The two files can be merged at any time: the keys do not overlap.
+% Sources cited by the visual library (visuals/catalog.yml) that references.bib on main
+% did not have when the library was added.
+%
+% Entries that other open pull requests also add to references.bib use the same key
+% and the same text here, so the citations keep working in any merge order.
+% Once those pull requests are merged, delete the duplicates from this file, move what
+% is left (boothroyd2011, elkington1997, hayes1979) into references.bib, and remove
+% this file from `bibliography:` in _quarto.yml.
 
-@book{blank2018,
-  author    = {Blank, Leland and Tarquin, Anthony},
+@book{blank2024,
+  author    = {Blank, Leland T. and Tarquin, Anthony},
   title     = {Engineering Economy},
-  edition   = {8},
-  publisher = {McGraw-Hill Education},
+  edition   = {9},
+  publisher = {McGraw Hill},
   address   = {New York},
-  year      = {2018}
+  year      = {2024}
 }
 
 @book{boothroyd2011,
@@ -48,15 +53,16 @@
 
 @book{hounshell1984,
   author    = {Hounshell, David A.},
-  title     = {From the American System to Mass Production, 1800--1932: The Development of Manufacturing Technology in the United States},
+  title     = {From the {American} System to Mass Production, 1800--1932: The Development of Manufacturing Technology in the {United States}},
   publisher = {Johns Hopkins University Press},
-  address   = {Baltimore},
-  year      = {1984}
+  address   = {Baltimore, MD},
+  year      = {1984},
+  doi       = {10.56021/9780801829758}
 }
 
-@book{incose2023,
+@book{incose2023handbook,
   author    = {{International Council on Systems Engineering}},
-  title     = {INCOSE Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities},
+  title     = {{INCOSE} Systems Engineering Handbook: A Guide for System Life Cycle Processes and Activities},
   edition   = {5},
   publisher = {Wiley},
   address   = {Hoboken, NJ},
@@ -68,15 +74,17 @@
   title     = {Storytelling with Data: A Data Visualization Guide for Business Professionals},
   publisher = {Wiley},
   address   = {Hoboken, NJ},
-  year      = {2015}
+  year      = {2015},
+  doi       = {10.1002/9781119055259}
 }
 
-@book{liker2004,
+@book{liker2021,
   author    = {Liker, Jeffrey K.},
-  title     = {The Toyota Way: 14 Management Principles from the World's Greatest Manufacturer},
+  title     = {The {Toyota} Way: 14 Management Principles from the World's Greatest Manufacturer},
+  edition   = {2},
   publisher = {McGraw-Hill},
   address   = {New York},
-  year      = {2004}
+  year      = {2021}
 }
 
 @book{tompkins2010,
@@ -95,7 +103,9 @@
   volume  = {10},
   number  = {2},
   pages   = {135--136, 152},
-  year    = {1913}
+  year    = {1913},
+  doi     = {10.1287/opre.38.6.947},
+  note    = {Reprinted in Operations Research, 38(6), 947--950 (1990); the DOI points to the reprint}
 }
 
 @article{hayes1979,
@@ -108,19 +118,20 @@
   year    = {1979}
 }
 
-@techreport{iso15288,
-  author      = {{ISO/IEC/IEEE}},
-  title       = {Systems and Software Engineering: System Life Cycle Processes},
-  number      = {ISO/IEC/IEEE 15288:2023},
-  institution = {International Organization for Standardization},
-  address     = {Geneva},
-  year        = {2023}
+@misc{iso15288,
+  author       = {{International Organization for Standardization}},
+  title        = {{ISO/IEC/IEEE} 15288:2023 Systems and Software Engineering: System Life Cycle Processes},
+  howpublished = {International standard, edition 2},
+  year         = {2023},
+  url          = {https://www.iso.org/standard/81702.html},
+  urldate      = {2026-12-31}
 }
 
 @techreport{kagermann2013,
   author      = {Kagermann, Henning and Wahlster, Wolfgang and Helbig, Johannes},
   title       = {Recommendations for Implementing the Strategic Initiative {INDUSTRIE} 4.0: Final Report of the {Industrie} 4.0 Working Group},
-  institution = {acatech, National Academy of Science and Engineering},
-  address     = {Frankfurt},
-  year        = {2013}
+  institution = {{Forschungsunion and acatech, National Academy of Science and Engineering}},
+  year        = {2013},
+  url         = {https://en.acatech.de/publication/recommendations-for-implementing-the-strategic-initiative-industrie-4-0-final-report-of-the-industrie-4-0-working-group/},
+  urldate     = {2026-12-30}
 }

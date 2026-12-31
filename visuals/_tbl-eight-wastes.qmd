@@ -11,4 +11,4 @@
 | **M**otion | Extra movement by people | Reaching, bending, searching for tools | Digging through a backpack for a calculator |
 | **E**xtra processing | Doing more than the customer values | Polishing a surface nobody sees | Reformatting a report three times |
 
-: The eight wastes, remembered with the word DOWNTIME. Ohno listed seven, and the waste of unused talent was added later [@ohno1988; @liker2004]. {#tbl-eight-wastes .striped .responsive}
+: The eight wastes, remembered with the word DOWNTIME. Ohno listed seven, and the waste of unused talent was added later [@ohno1988; @liker2021]. {#tbl-eight-wastes .striped .responsive}
