@@ -602,3 +602,259 @@ bayes-rule:
   term: Bayes' rule
   category: Modeling
   definition: A formula for updating the probability of an event after new evidence arrives, using how likely that evidence is when the event is true and when it is false.
+
+# ---------- Systems engineering (Week 5) ----------
+
+systems-engineering:
+  term: Systems engineering
+  category: Profession
+  definition: An approach that brings many disciplines together to turn a need into a working system and to look after that system over its whole life, from first idea to retirement.
+
+system-boundary:
+  term: System boundary
+  category: Profession
+  definition: The line that separates what is part of a system from its environment. Everything that crosses it is an input, an output, or an external interface.
+
+stakeholder:
+  term: Stakeholder
+  category: Profession
+  definition: Any person or group with an interest in a system, such as its users, owners, operators, maintainers, regulators, and neighbors.
+
+interface:
+  term: Interface
+  category: Profession
+  definition: A place where two parts of a system, or the system and its environment, meet and exchange something such as force, energy, material, or data.
+
+life-cycle:
+  term: Life cycle
+  category: Profession
+  definition: The stages a system passes through from first concept to retirement. A common list is concept, development, production, utilization, support, and retirement.
+
+life-cycle-cost:
+  term: Life cycle cost
+  category: Profession
+  definition: The total cost of a system over its whole life, including design, production, operation, support, and disposal.
+
+requirement:
+  term: Requirement
+  category: Profession
+  definition: A clear, verifiable statement of what a system must do or how well it must do it, usually written with the word shall.
+
+subsystem:
+  term: Subsystem
+  category: Profession
+  definition: A group of components inside a larger system that together perform one of its major functions.
+
+integration:
+  term: Integration
+  category: Profession
+  definition: Joining components into subsystems and subsystems into a whole system, with testing at each step to check that the parts work together.
+
+verification:
+  term: Verification
+  category: Quality
+  definition: Checking that a system meets its written requirements. It answers the question of whether the system was built right.
+
+validation:
+  term: Validation
+  category: Quality
+  definition: Checking that a system meets the real needs of its stakeholders in its real setting. It answers the question of whether the right system was built.
+
+v-model:
+  term: V-model
+  category: Profession
+  definition: A picture of system development shaped like the letter V. Definition and design go down the left side, building is at the bottom, and integration and testing go up the right side, with each test matched to a level of design.
+
+trade-study:
+  term: Trade study
+  category: Modeling
+  definition: A structured comparison of design options against agreed criteria, used to choose the option that best balances cost, performance, and risk.
+
+decision-matrix:
+  term: Decision matrix
+  category: Modeling
+  definition: A table that scores each option on each criterion, multiplies the scores by weights that show how much each criterion matters, and adds them up to rank the options.
+
+# ---------- Automation and control (Week 7) ----------
+
+break-even-point:
+  term: Break-even point
+  category: Operations
+  definition: The quantity at which two alternatives have the same total cost, or at which revenue equals cost. Above it one alternative is cheaper, and below it the other is.
+
+industrial-robot:
+  term: Industrial robot
+  category: Manufacturing
+  definition: A programmable machine with an arm that can move in several directions, used in factories for tasks such as welding, painting, assembly, and moving parts.
+
+fixed-automation:
+  term: Fixed automation
+  category: Manufacturing
+  definition: Automation in which the equipment itself sets the sequence of operations. It gives high production rates for one product but is hard to change.
+
+programmable-automation:
+  term: Programmable automation
+  category: Manufacturing
+  definition: Automation in which a program controls the sequence of operations, so the same equipment can make different products in batches after a changeover.
+
+flexible-automation:
+  term: Flexible automation
+  category: Manufacturing
+  definition: An extension of programmable automation that can switch among a set of similar products with no time lost for changeover.
+
+cad-cam:
+  term: CAD/CAM
+  category: Manufacturing
+  definition: Computer-aided design and computer-aided manufacturing used together, so that the computer model of a part drives the planning and control of the machines that make it.
+
+computer-integrated-manufacturing:
+  term: Computer-integrated manufacturing
+  category: Manufacturing
+  definition: The use of connected computer systems to link design, production planning, factory control, and business functions. Often abbreviated CIM.
+
+usa-principle:
+  term: USA Principle
+  category: Manufacturing
+  definition: A rule for automation projects that says to understand the existing process, then simplify it, and only then automate it.
+
+control-system:
+  term: Control system
+  category: Manufacturing
+  definition: The part of an automated system that carries out the program of instructions and makes the process do what is wanted.
+
+closed-loop-control:
+  term: Closed-loop control
+  category: Manufacturing
+  definition: Control in which a sensor measures the output, the controller compares it with the wanted value, and any difference is used to correct the process. Also called feedback control.
+
+open-loop-control:
+  term: Open-loop control
+  category: Manufacturing
+  definition: Control that acts without measuring the result, such as running a heater for a set time. It is simple and cheap but cannot correct its own errors.
+
+transducer:
+  term: Transducer
+  category: Manufacturing
+  definition: A device that converts one form of energy or signal into another, such as temperature into voltage.
+
+sensor:
+  term: Sensor
+  category: Manufacturing
+  definition: A transducer used to measure a physical quantity, such as position, temperature, or force, and report it as a signal a controller can use.
+
+actuator:
+  term: Actuator
+  category: Manufacturing
+  definition: A device that turns a controller's command into physical action, such as a motor, a solenoid, or a hydraulic or pneumatic cylinder.
+
+analog-to-digital-converter:
+  term: Analog-to-digital converter
+  category: Manufacturing
+  definition: A device that turns a continuous signal, such as a sensor voltage, into a number a computer can use. Often abbreviated ADC.
+
+digital-to-analog-converter:
+  term: Digital-to-analog converter
+  category: Manufacturing
+  definition: A device that turns a number from a computer into a continuous signal that can drive an analog actuator. Often abbreviated DAC.
+
+programmable-logic-controller:
+  term: Programmable logic controller
+  category: Manufacturing
+  definition: A rugged industrial computer that runs a stored program to control machines and processes using logic, sequencing, timing, counting, and arithmetic. Often abbreviated PLC.
+
+# ---------- Engineering economics (Week 13) ----------
+
+interest:
+  term: Interest
+  category: Profession
+  definition: The fee paid for the use of money. It is the difference between the amount owed at the end and the amount borrowed at the start.
+
+principal:
+  term: Principal
+  category: Profession
+  definition: The original amount of money borrowed or invested, before any interest is added.
+
+interest-rate:
+  term: Interest rate
+  category: Profession
+  definition: Interest for one time period, usually a year, expressed as a percentage of the principal.
+
+rate-of-return:
+  term: Rate of return
+  category: Profession
+  definition: The interest rate earned on an investment, seen from the side of the lender or investor.
+
+compound-interest:
+  term: Compound interest
+  category: Profession
+  definition: Interest that is earned each period on the principal and on all the interest earned in earlier periods.
+
+future-value:
+  term: Future value
+  category: Profession
+  definition: What a sum of money will be worth at a later time after earning interest. Also called future worth.
+
+present-value:
+  term: Present value
+  category: Profession
+  definition: What a future sum of money is worth today at a given interest rate.
+
+discounting:
+  term: Discounting
+  category: Profession
+  definition: Converting a future amount of money into its smaller equivalent value today by dividing by the growth it would have earned.
+
+rule-of-72:
+  term: Rule of 72
+  category: Profession
+  definition: A rule of thumb that the number of periods money takes to double is about 72 divided by the interest rate in percent.
+
+economic-equivalence:
+  term: Economic equivalence
+  category: Profession
+  definition: The idea that different amounts of money at different times can have the same value at a given interest rate, such as 100 dollars now and 110 dollars a year from now at 10 percent.
+
+fixed-cost:
+  term: Fixed cost
+  category: Profession
+  definition: A cost that stays the same when the level of output changes within a normal range, such as rent or insurance.
+
+variable-cost:
+  term: Variable cost
+  category: Profession
+  definition: A cost that rises and falls with the quantity produced, such as material and direct labor.
+
+incremental-cost:
+  term: Incremental cost
+  category: Profession
+  definition: The extra cost of producing one more unit, or of choosing one alternative over another.
+
+sunk-cost:
+  term: Sunk cost
+  category: Profession
+  definition: Money that has already been spent and cannot be recovered. It should not affect a decision about what to do next.
+
+direct-cost:
+  term: Direct cost
+  category: Profession
+  definition: A cost that can be traced straight to a product, such as the material in it and the labor that makes it.
+
+overhead:
+  term: Overhead
+  category: Profession
+  definition: All the costs of running an operation other than direct material and direct labor, such as supervision, utilities, and rent.
+
+salvage-value:
+  term: Salvage value
+  category: Profession
+  definition: The amount an asset can be sold for at the end of its useful life.
+
+present-worth:
+  term: Present worth
+  category: Profession
+  definition: The sum of all of a project's cash flows after each is discounted to today at the MARR. It is the same as net present value and is often abbreviated PW.
+
+annual-worth:
+  term: Annual worth
+  category: Profession
+  definition: A project's cash flows converted into an equivalent uniform amount per year at the MARR. Often abbreviated AW.

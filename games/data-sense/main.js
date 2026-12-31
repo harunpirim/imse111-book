@@ -957,7 +957,7 @@ createGame({
   objective:
     "estimate the correlation r from a scatter plot, flag outliers with the 1.5 × IQR and 3-sigma rules, and explain why a strong r is not proof of cause and effect.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-11.html", label: "Week 11 · Working with Data: Spreadsheets and Python" },
+  chapter: { href: "../../chapters/week-14.html", label: "Week 14 · Working with Data: Spreadsheets and Python" },
   howToPlay: [
     "The level you choose sets the mode. <b>Levels 1 to 3 are Guess r</b>: study a scatter plot, slide to your guess for the correlation r (from −1 to +1), and lock it in.",
     `A guess within ${CLOSE.toFixed(2)} of the computed r is <b>close</b> and keeps your streak going. Level 3 hides traps: curves, single odd points, and narrow samples.`,

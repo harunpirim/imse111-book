@@ -39,7 +39,7 @@ createGame({
   objective:
     "choose the action with the highest expected monetary value (EMV), work out what a forecast is worth before you buy it, and explain why perfect information sets the ceiling.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-10.html", label: "Week 10 · Modeling, Optimization, and Simulation" },
+  chapter: { href: "../../chapters/week-12.html", label: "Week 12 · Modeling, Optimization, and Simulation" },
   howToPlay: [
     "You face a business decision with an uncertain result. The <b>payoff table</b> shows what each action earns for each level of demand, and how likely each level is. Amounts are in thousands of dollars ($k).",
     "From level 2, a <b>forecast</b> is for sale. First type the <b>most you would pay</b> for it. Then the seller's price is revealed: if it is at or below your number, you buy at the seller's price.",

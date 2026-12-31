@@ -43,7 +43,7 @@ createGame({
   objective:
     "relate utilization to waiting time in a queue, explain why waits grow so fast near 100% utilization, and balance the cost of staff against the cost of waiting.",
   minutes: "10-20",
-  chapter: { href: "../../chapters/week-10.html", label: "Week 10 · Modeling, Optimization, and Simulation" },
+  chapter: { href: "../../chapters/week-12.html", label: "Week 12 · Modeling, Optimization, and Simulation" },
   howToPlay: [
     "You run a service desk. The table shows how many customers are expected each hour and how fast one counter serves.",
     "Use <b>−</b> and <b>+</b> to set how many counters are open each hour. The table shows the <b>utilization</b> you are planning: the share of counter time that arriving work will need.",

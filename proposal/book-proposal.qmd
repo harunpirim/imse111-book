@@ -38,7 +38,7 @@ The book grows out of the IMSE 111 lecture notes at North Dakota State Universit
 
 - **Primary:** first-year students in introduction to industrial, manufacturing, or systems engineering courses.
 - **Secondary:** general introduction to engineering courses, community college pre-engineering programs, and professionals moving into operations roles.
-- **Course fit:** one semester, 15 weeks, one chapter per week.
+- **Course fit:** one semester. The 18 chapters fit a 15-week term when shorter chapters share a week.
 
 **[TO DO: add enrollment figures for IMSE 111 and comparable courses.]**
 
@@ -74,20 +74,23 @@ The book grows out of the IMSE 111 lecture notes at North Dakota State Universit
 
 **Part II · How Systems Work**
 
-5. Manufacturing Processes and Production Systems
-6. Work Design, Methods, and Human Factors
-7. Quality and Statistical Thinking
-8. Lean and Continuous Improvement
-9. Supply Chains, Logistics, and Facilities
-10. Modeling, Optimization, and Simulation
+5. Systems Engineering: From a Need to a Working System
+6. Manufacturing Processes and Production Systems
+7. Automation, Robots, and Control
+8. Work Design, Methods, and Human Factors
+9. Quality and Statistical Thinking
+10. Lean and Continuous Improvement
+11. Supply Chains, Logistics, and Facilities
+12. Modeling, Optimization, and Simulation
+13. Engineering Economics: Is It Worth It?
 
 **Part III · The Engineer's Toolkit**
 
-11. Working with Data: Spreadsheets and Python
-12. Visualizing Data and Telling Its Story
-13. Planning and Managing Engineering Projects
-14. Technical Reports and Professional Presentations
-15. Ethics, Sustainability, and the Future of IME
+14. Working with Data: Spreadsheets and Python
+15. Visualizing Data and Telling Its Story
+16. Planning and Managing Engineering Projects
+17. Technical Reports and Professional Presentations
+18. Ethics, Sustainability, and the Future of IME
 
 **Appendices:** Colab Notebooks · Glossary · References
 
