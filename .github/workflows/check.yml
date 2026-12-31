@@ -15,6 +15,13 @@ jobs:
       - name: Unit tests for game logic
         run: node --test "games/**/*.test.js"
 
+  citations:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every citation resolves and every chapter has scholarly sources
+        run: python3 scripts/check_citations.py
+
   render:
     runs-on: ubuntu-latest
     steps:
