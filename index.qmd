@@ -73,7 +73,7 @@ That gives the book two threads. **The profession** covers what IMSEs do, where 
 | 15 | [Visualizing Data and Telling Its Story](chapters/week-15.qmd) | [Planned]{.pill .pill-planned} |
 | 16 | [Planning and Managing Engineering Projects](chapters/week-16.qmd) | [Planned]{.pill .pill-planned} |
 | 17 | [Technical Reports and Professional Presentations](chapters/week-17.qmd) | [Planned]{.pill .pill-planned} |
-| 18 | [Ethics, Sustainability, and the Future of IME](chapters/week-18.qmd) | [Planned]{.pill .pill-planned} |
+| 18 | [Ethics, Sustainability, and the Future of IMSE](chapters/week-18.qmd) | [Planned]{.pill .pill-planned} |
 
 : Tentative schedule. The numbers follow the chapter order. The course syllabus sets which chapters share a week. {.schedule .striped .hover}
 

@@ -90,7 +90,7 @@ The book grows out of the IMSE 111 lecture notes at North Dakota State Universit
 15. Visualizing Data and Telling Its Story
 16. Planning and Managing Engineering Projects
 17. Technical Reports and Professional Presentations
-18. Ethics, Sustainability, and the Future of IME
+18. Ethics, Sustainability, and the Future of IMSE
 
 **Appendices:** Colab Notebooks · Glossary · References
 

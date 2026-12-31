@@ -335,7 +335,7 @@ Before PLCs, machines were controlled by panels of electromechanical relays. Cha
 
 Today's PLCs handle both on/off control and continuous control. You'll find them in discrete product industries, such as cars and appliances, and in process industries, such as food and chemicals.
 
-At NDSU you can go deeper in IMSE 482, Automated Manufacturing Systems, which covers numerical control, flexible manufacturing systems, and computer-integrated manufacturing [@ndsu-catalog-ime].
+At NDSU you can go deeper in IMSE 482, Automated Manufacturing Systems, which covers numerical control, flexible manufacturing systems, and computer-integrated manufacturing [@ndsu-catalog-imse].
 
 {{< colab week07_automation_and_control.ipynb title="When to automate, and how a feedback loop works" >}}
 

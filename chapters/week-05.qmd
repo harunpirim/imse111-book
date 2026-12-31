@@ -231,7 +231,7 @@ Systems engineers work wherever products are complex, such as aircraft, cars, me
 
 On a large project the systems engineer rarely designs a part. The job is to keep the requirements, the interfaces, the schedule of tests, and the trade studies in order, so that hundreds of specialists build one system and not hundreds of parts.
 
-At NDSU you can study this further in IMSE 450, Systems Engineering and Management [@ndsu-catalog-ime].
+At NDSU you can study this further in IMSE 450, Systems Engineering and Management [@ndsu-catalog-imse].
 
 ::: {.activity title="Fix the requirement (10 minutes, pairs)"}
 A coffee shop wants a mobile ordering system. A manager wrote these requirements.

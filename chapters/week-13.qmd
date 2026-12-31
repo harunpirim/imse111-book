@@ -165,7 +165,7 @@ Option B is \$2,000 cheaper. People often get this wrong. They feel they must "u
 
 ## Is the project worth it?
 
-In this class you'll use two methods to judge a project. There are several more, and you'll study them in IMSE 440, Engineering Economy [@ndsu-catalog-ime].
+In this class you'll use two methods to judge a project. There are several more, and you'll study them in IMSE 440, Engineering Economy [@ndsu-catalog-imse].
 
 ### Simple payback period
 
