@@ -40,7 +40,7 @@ book:
     - index.qmd
     - how-to-use.qmd
 
-    - part: "Part I · Discovering IME"
+    - part: "Part I · Discovering IMSE"
       chapters:
         - chapters/week-01.qmd
         - chapters/week-02.qmd
