@@ -1,0 +1,191 @@
+---
+description: "A map from each IMSE 111 chapter to the classes that take it further in the Industrial Engineering and Management and Manufacturing Engineering degrees at NDSU."
+---
+
+# Your IMSE Road Map {#sec-roadmap .unnumbered}
+
+<!-- Chapter numbers on this page are typed by hand, here and in
+     images/roadmap/make_curriculum_map.py. If chapters are renumbered,
+     update both and run the script again. -->
+
+IMSE 111 is a preview of your whole degree. Each chapter opens a topic that a later class studies for a full semester. This page shows which class that is, when you usually take it, and what you need to finish first.
+
+Use it two ways. While you read a chapter, look up where the topic goes next. When you plan a semester, look up which chapters prepared you for a class.
+
+::: {.callout-note title="Two majors, one starting line"}
+The IMSE department offers two bachelor's degrees. **Industrial Engineering and Management** takes 130 credits [@ndsu-catalog-iem-major]. **Manufacturing Engineering** takes 129 credits [@ndsu-catalog-mfge-major]. Both require IMSE 111, and they share most of their core classes. This page covers both and marks where they differ.
+:::
+
+## The map at a glance
+
+Read @fig-roadmap across a row to see where one chapter leads. Read down a column to see which chapters prepare you for one class. Click or tap the figure to enlarge it.
+
+::: {.column-page-right}
+![Where each chapter leads. A filled dot means the class takes the chapter's topic further. A ring means the class uses the chapter's ideas. The gold columns are the quantitative core. Years follow the department's sample plans [@ndsu-plan-iem-2024; @ndsu-plan-mfge-2024].](images/roadmap/curriculum-map.png){#fig-roadmap fig-alt="A grid with the 18 chapters of this book as rows and 27 columns of NDSU classes. The columns are grouped as year 2, year 3, year 4, electives, and classes from other departments. Dots mark which classes follow from each chapter. Two rows of squares at the bottom show whether each class is required or elective in the two majors. The same information is in the two tables on this page."}
+:::
+
+::: {.callout-tip title="What a prerequisite is"}
+A **prerequisite** is a class you must pass before you can take another one. A **corequisite** is a class you take before or in the same semester. A **technical elective** is a class you choose from an approved list. Each major asks for 9 credits of them.
+:::
+
+## Chapter by chapter
+
+In @tbl-roadmap-chapters, classes in **bold** take the chapter's topic further. The other classes use its ideas.
+
+| Chapter | What you start here | Where it leads |
+|:--------|:--------------------|:---------------|
+| [**1** What is IMSE?](chapters/week-01.qmd) | The system view of inputs, process, and outputs. Throughput, bottlenecks, and takt time. | Every class on this page. Throughput returns in IMSE 431 and IMSE 480. The system view returns in IMSE 450 and in your capstone, IMSE 489. |
+| [**2** History: Taylor to smart factories](chapters/week-02.qmd) | Taylor, the Gilbreths, time and motion study, the assembly line, the Toyota Production System, Industry 4.0 | **IMSE 311**. Also IMSE 330, IMSE 462, IMSE 480, IMSE 482. |
+| [**3** Careers and work environments](chapters/week-03.qmd) | What IMSEs do in factories, hospitals, and logistics. Internships, co-ops, and the FE exam. | **IMSE 397** (co-op and internship). Also IMSE 453, IMSE 489. |
+| [**4** Problem solving and systems thinking](chapters/week-04.qmd) | A structured way to solve problems. Feedback, flowcharts, and estimates. Reliability of parts in series and in parallel. | **IMSE 450**. Also IMSE 461, IMSE 470, IMSE 472, IMSE 489. |
+| [**5** Systems engineering](chapters/week-05.qmd) | System boundaries, the life cycle, requirements, the V-model, trade studies | **IMSE 450**. Also IMSE 440, IMSE 456, IMSE 461, IMSE 489. |
+| [**6** Manufacturing processes and production](chapters/week-06.qmd) | Machining, forming, joining, and additive processes. Job shops and flow lines. Capacity, work-in-process, and line balancing. | **IMSE 330**, **IMSE 431**. Also IMSE 380, IMSE 430, IMSE 480, IMSE 482, and the process electives IMSE 335, IMSE 432, IMSE 433. |
+| [**7** Automation, robots, and control](chapters/week-07.qmd) | Why and when to automate. Sensors, actuators, feedback control, robots, and PLCs. | **IMSE 482**. Also IMSE 380, IMSE 431, IMSE 440. |
+| [**8** Work design and human factors](chapters/week-08.qmd) | Methods engineering, standard time, ergonomics, safe lifting, human factors | **IMSE 311**, **IMSE 411**. Also IMSE 460. |
+| [**9** Quality and statistical thinking](chapters/week-09.qmd) | Variation, descriptive statistics, control charts, false alarms and missed signals, Six Sigma | **IMSE 460**, **IMSE 461**. Also IMSE 453, IMSE 462, IMSE 465. |
+| [**10** Lean and continuous improvement](chapters/week-10.qmd) | The eight wastes, value stream maps, 5S, kanban, just-in-time, kaizen | **IMSE 462**, **IMSE 480**. Also IMSE 311, IMSE 431, IMSE 453, IMSE 461. |
+| [**11** Supply chains, logistics, facilities](chapters/week-11.qmd) | Supply chains, transportation, warehousing, inventory, facility layout, material handling, delivery routes | **IMSE 451**, **IMSE 480**, **IMSE 485**. Also IMSE 470. |
+| [**12** Modeling, optimization, simulation](chapters/week-12.qmd) | Operations research, linear programming, queues, simulation, decisions under uncertainty | **IMSE 470**, **IMSE 472**. Also IMSE 451, IMSE 460, IMSE 465, IMSE 484. |
+| [**13** Engineering economics](chapters/week-13.qmd) | The time value of money, cash flow diagrams, present worth and annual worth, break-even | **IMSE 440**. Also IMSE 456, IMSE 482, IMSE 489. |
+| [**14** Data: spreadsheets and Python](chapters/week-14.qmd) | Spreadsheets, Python, and pandas. Clean data, outliers, and correlation. | **Your programming course**, **IMSE 460**. Also IMSE 465, IMSE 472. |
+| [**15** Visualizing data](chapters/week-15.qmd) | Choosing the right chart, dashboards, and performance measures | **IMSE 460**. Also IMSE 461, IMSE 465, ENGL 321. |
+| [**16** Project planning and management](chapters/week-16.qmd) | Work breakdown structures, Gantt charts, the critical path, crashing a project, teamwork | **IMSE 456**, **IMSE 489**. Also IMSE 450, IMSE 470, IMSE 484. |
+| [**17** Reports and presentations](chapters/week-17.qmd) | Technical reports, figures and citations, presentations | **ENGL 321**, **IMSE 489**, and every report you write in between. |
+| [**18** Ethics, sustainability, the future](chapters/week-18.qmd) | Codes of ethics, sustainability, the Internet of Things, machine learning and AI | **ENGR 327**, **IMSE 465**. Also IMSE 440, IMSE 450, IMSE 482. |
+
+: Where each chapter leads. Class titles are in @tbl-roadmap-classes. {#tbl-roadmap-chapters .striped .hover tbl-colwidths="[26,40,34]"}
+
+## The quantitative core {#sec-roadmap-quant}
+
+IMSE is an engineering field built on mathematics. In this course you meet the ideas through games, pictures, and small examples. Later you do them with proofs, data, and software. @fig-roadmap-chain shows the order.
+
+```{mermaid}
+%%| label: fig-roadmap-chain
+%%| fig-cap: "The prerequisite chain behind the quantitative core. A solid arrow means the first class must come before the second. The dashed arrow marks a corequisite. Prerequisites are from the NDSU catalog [@ndsu-catalog-ime]."
+flowchart LR
+  M165[MATH 165<br/>Calculus I] --> M166[MATH 166<br/>Calculus II]
+  M166 --> S460[IMSE 460<br/>Evaluation of<br/>Engineering Data]
+  M129[MATH 129<br/>Basic Linear Algebra] --> O470[IMSE 470<br/>Operations Research I]
+  S460 -. with or before .-> O470
+  S460 --> Q461[IMSE 461<br/>Quality Assurance<br/>and Control]
+  S460 --> ML465[IMSE 465<br/>Introduction to<br/>Machine Learning]
+  S460 --> SIM472[IMSE 472<br/>Simulation]
+  PROG[Programming<br/>course] --> SIM472
+  S460 --> P480[IMSE 480<br/>Production and<br/>Inventory Control]
+  O470 --> L451[IMSE 451<br/>Logistics]
+```
+
+Two things stand out.
+
+- **IMSE 460 is the gate.** Six later classes need it: IMSE 411, IMSE 461, IMSE 465, IMSE 470, IMSE 472, and IMSE 480. It needs Calculus II. If calculus slips a semester, all six can slip with it.
+- **Operations research needs linear algebra.** IMSE 470 lists MATH 129 as a prerequisite. Industrial Engineering and Management majors take MATH 129 as part of the core. The Manufacturing Engineering core has the one-credit MATH 128 instead, so talk to your adviser early if you want IMSE 470 as an elective.
+
+Here is each strand, from your first taste of it in this book to the class where you study it in full. Class content is from the NDSU catalog [@ndsu-catalog-ime]. The 700-level classes are graduate classes, for students who continue to a master's degree.
+
+**Probability and statistics**
+
+- *First taste.* Variation and control charts in [Chapter 9](chapters/week-09.qmd). Reliability in [Chapter 4](chapters/week-04.qmd). Outliers and correlation in [Chapter 14](chapters/week-14.qmd).
+- *Full study.* **IMSE 460** covers sampling, descriptive statistics, discrete and continuous distributions, estimation, hypothesis testing, linear regression, and analysis of variance. **IMSE 461** builds on it with statistical process control, acceptance sampling, and reliability.
+- *Math you need.* MATH 165 and MATH 166.
+- *Keep going.* IMSE 764 (design of experiments) and IMSE 765 (data analysis).
+
+**Optimization and operations research**
+
+- *First taste.* Linear programming in [Chapter 12](chapters/week-12.qmd). Delivery routes in [Chapter 11](chapters/week-11.qmd). Line balancing in [Chapter 6](chapters/week-06.qmd). The critical path in [Chapter 16](chapters/week-16.qmd).
+- *Full study.* **IMSE 470** covers linear programming, transportation models, networks, and integer, goal, dynamic, and nonlinear programming. **IMSE 484** applies optimization and heuristics to scheduling. **IMSE 451** applies them to logistics.
+- *Math you need.* MATH 129. Nonlinear programming also draws on MATH 259.
+- *Keep going.* IMSE 770 (quantitative modeling) and IMSE 775 (data driven modeling and optimization).
+
+**Simulation and random processes**
+
+- *First taste.* Waiting lines and decisions under uncertainty in [Chapter 12](chapters/week-12.qmd). Simulated missions in [Chapter 4](chapters/week-04.qmd).
+- *Full study.* **IMSE 472** covers Monte Carlo methods and computer simulation of business and industrial systems.
+- *Math you need.* IMSE 460 and a programming course.
+- *Keep going.* IMSE 771 (Markov chains, queuing, and stochastic simulation).
+
+**Machine learning and data science**
+
+- *First taste.* Python and pandas in [Chapter 14](chapters/week-14.qmd). Charts in [Chapter 15](chapters/week-15.qmd). Training error, test error, and overfitting in [Chapter 18](chapters/week-18.qmd).
+- *Full study.* **IMSE 465** covers regression, gradient descent, classification, clustering, neural networks, large language models, and responsible AI.
+- *Math you need.* IMSE 460. The methods also draw on MATH 129 and MATH 259.
+- *Keep going.* IMSE 774 (neural networks), IMSE 775, and IMSE 777 (graph data analytics).
+
+**Forecasting, inventory, and scheduling**
+
+- *First taste.* Inventory and lead time in [Chapter 11](chapters/week-11.qmd). Just-in-time in [Chapter 10](chapters/week-10.qmd).
+- *Full study.* **IMSE 480** covers demand forecasting, materials requirements planning, job scheduling, line balancing, and inventory.
+- *Math you need.* IMSE 460.
+- *Keep going.* IMSE 780 (advanced production and inventory control).
+
+**Money and decisions**
+
+- *First taste.* The time value of money in [Chapter 13](chapters/week-13.qmd). Trade studies in [Chapter 5](chapters/week-05.qmd).
+- *Full study.* **IMSE 440** covers capital investment, life-cycle cost, and make-or-buy decisions.
+- *Math you need.* Algebra, exponents, and geometric series.
+
+::: {.callout-tip title="Why the math classes matter"}
+Calculus is how you find the lowest point of a cost curve. Linear algebra is how a computer holds a model with a thousand constraints. Probability is how you reason about a machine that fails at random. Each math class on your plan pays off in a named IMSE class a year or two later.
+:::
+
+## Class by class
+
+@tbl-roadmap-classes turns the map around. Find a class, then see which chapters prepared you for it. "IEM" is the Industrial Engineering and Management major. "MfgE" is the Manufacturing Engineering major. A class marked IEM or MfgE is required in that major and an elective in the other.
+
+::: {.table-responsive}
+
+| Class | Usual year | Required in | Finish first | Chapters that prepare you |
+|:------|:----------:|:------------|:-------------|:--------------------------|
+| IMSE 111 Introduction to Industrial and Manufacturing Systems Engineering | 1 | Both majors | None | This book |
+| IMSE 330 Manufacturing Processes | 2 | Both majors | ME 212 (corequisite) | 2, 6 |
+| IMSE 311 Work/Station Design and Measurement | 2 | Both majors | None | 2, 8, 10 |
+| IMSE 440 Engineering Economy | 3 | Both majors | Junior standing | 5, 7, 13, 18 |
+| IMSE 456 Program and Project Management | 3 | Both majors | Junior standing | 5, 13, 16 |
+| IMSE 460 Evaluation of Engineering Data | 3 | Both majors | MATH 166 | 8, 9, 12, 14, 15 |
+| IMSE 461 Quality Assurance and Control | 3 | Both majors | IMSE 460 | 4, 5, 9, 10, 15 |
+| IMSE 470 Operations Research I | 3 | IEM | MATH 129, IMSE 460 (corequisite) | 4, 11, 12, 16 |
+| IMSE 472 Simulation of Business and Industrial Systems | 3 | IEM | IMSE 460, a programming language | 4, 12, 14 |
+| IMSE 480 Production and Inventory Control | 4 | Both majors | IMSE 460 | 1, 2, 6, 10, 11 |
+| IMSE 482 Automated Manufacturing Systems | 4 | Both majors | IMSE 311, IMSE 330, PHYS 252 | 2, 6, 7, 13, 18 |
+| IMSE 485 Industrial and Manufacturing Facility Design | 4 | IEM | Senior standing | 11 |
+| IMSE 450 Systems Engineering and Management | 4 | IEM | Junior standing | 1, 4, 5, 16, 18 |
+| IMSE 489 Industrial and Manufacturing Engineering Capstone | 4 | Both majors | IMSE 482, senior standing | 1, 3, 4, 5, 13, 16, 17 |
+| IMSE 380 CAD/CAM for Manufacturing | 3 | MfgE | ME 212 | 6, 7 |
+| IMSE 430 Process Engineering | 3 | MfgE | IMSE 330 | 6 |
+| IMSE 431 Production Engineering | 3 | MfgE | IMSE 330, junior standing | 1, 6, 7, 10 |
+| IMSE 335 Welding Technology | 3 or 4 | Elective | None | 6 |
+| IMSE 432 Composite Materials Manufacturing | 3 or 4 | Elective | IMSE 330, ME 331 | 6 |
+| IMSE 433 Additive Manufacturing | 3 or 4 | Elective | IMSE 330 | 6 |
+| IMSE 411 Human Factors Engineering | 3 or 4 | Elective | IMSE 311, IMSE 460 | 8 |
+| IMSE 451 Logistics Engineering and Management | 4 | Elective | IMSE 470, IMSE 450 (corequisite) | 11, 12 |
+| IMSE 453 Hospital Management Engineering | 3 or 4 | Elective | None | 3, 9, 10 |
+| IMSE 462 Total Quality in Industrial Management | 3 or 4 | Elective | None | 2, 9, 10 |
+| IMSE 465 Introduction to Machine Learning | 3 or 4 | Elective | IMSE 460 | 9, 12, 14, 15, 18 |
+| IMSE 484 Scheduling Methods | 3 or 4 | Elective | Junior standing | 12, 16 |
+| IMSE 397 Cooperative Education | Varies | Elective | Department approval | 3 |
+| Programming course (CSCI 122, 159, 160, 227, or ECE 173) | 1 | Both majors | See the catalog | 14 |
+| ENGL 321 Writing in the Technical Professions | 3 | Both majors | See the catalog | 15, 17 |
+| ENGR 327 Ethics, Engineering, and Technology | 4 | Both majors | See the catalog | 18 |
+
+: Classes that follow from IMSE 111. Requirements are from the 2026-27 catalog [@ndsu-catalog-iem-major; @ndsu-catalog-mfge-major; @ndsu-catalog-ime]. Usual years for required classes follow the sample plans [@ndsu-plan-iem-2024; @ndsu-plan-mfge-2024]. Usual years for electives are estimates from their prerequisites. {#tbl-roadmap-classes .striped .hover tbl-colwidths="[36,9,13,24,18]"}
+:::
+
+## The rest of your degree
+
+The classes outside the department feed the map too.
+
+- **Mathematics.** MATH 165, MATH 166, MATH 259 (Multivariate Calculus), and MATH 266 (Differential Equations) are in both majors. Industrial Engineering and Management adds MATH 129. Manufacturing Engineering adds MATH 128.
+- **Drawing and design.** ME 212 comes with IMSE 330 and before IMSE 380. It teaches the engineering drawings that the manufacturing classes after [Chapter 6](chapters/week-06.qmd) rely on.
+- **Physics and circuits.** PHYS 252 comes before IMSE 482. Together with your circuits elective, it supports the sensors and controllers of [Chapter 7](chapters/week-07.qmd).
+- **Mechanics and materials.** ME 221 and ME 222 are in both majors. Manufacturing Engineering adds ME 223 and ME 331, the materials science behind the processes of [Chapter 6](chapters/week-06.qmd).
+- **Writing and ethics.** ENGL 321 and ENGR 327 continue [Chapter 17](chapters/week-17.qmd) and [Chapter 18](chapters/week-18.qmd).
+
+## How to use this map
+
+1. **Find your favorite chapter.** The bold classes in its row are the ones to look forward to. If they are electives, plan room for them.
+2. **Protect the chain.** Keep MATH 165, MATH 166, and IMSE 460 on schedule. Most of year 3 and year 4 waits on them.
+3. **Choose electives on purpose.** Three electives is a small number. Pick a direction, such as data and machine learning, health care, logistics, or advanced manufacturing.
+4. **Ask about the accelerated master's.** Many 400-level IMSE classes have a 600-level twin. Students with 60 credits and a 3.0 grade point average can apply to an accelerated master's program and take some of these classes at the graduate level [@ndsu-catalog-iem-major; @ndsu-catalog-mfge-major].
+
+::: {.callout-warning title="The catalog and your adviser decide"}
+This page is a study guide, not your official plan. Requirements are from the 2026-27 NDSU catalog, read in December 2026. The year for each class follows the department's 2024-25 sample plans. Catalogs change. Check your degree audit and meet your adviser before you register.
+:::

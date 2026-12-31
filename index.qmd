@@ -84,6 +84,7 @@ That gives the book two threads. **The profession** covers what IMEs do, where t
 - Open the **Colab** notebook in each chapter *before* class and run it alongside the reading.
 - Try the [Learning Games](games.qmd): short browser games that let you practice a decision and compare your choice with the best answer.
 - Read [How to Use This Book](how-to-use.qmd) for a one-page tour of every feature.
+- Open [Your IMSE Road Map](curriculum-map.qmd) to see which later class takes each chapter further.
 
 ## Acknowledgments {.unnumbered}
 

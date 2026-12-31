@@ -39,6 +39,7 @@ book:
   chapters:
     - index.qmd
     - how-to-use.qmd
+    - curriculum-map.qmd
 
     - part: "Part I · Discovering IME"
       chapters:
