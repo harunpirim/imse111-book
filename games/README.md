@@ -16,20 +16,20 @@ games/
     rng.js                seeded random numbers (createRng, randomSeed)
     config.test.js  rng.test.js
   build-for-uptime/       Week 4: series and parallel reliability, redundancy
-  line-balancer/          Game 1 (Week 5): assembly line balancing
+  line-balancer/          Game 1 (Week 6): assembly line balancing
     index.html  main.js  style.css  logic.js  logic.test.js
-  lift-lab/               Week 6: NIOSH lifting equation and the Lifting Index
-  spot-the-shift/         Game 2 (Week 7): control charts and run rules
+  lift-lab/               Week 8: NIOSH lifting equation and the Lifting Index
+  spot-the-shift/         Game 2 (Week 9): control charts and run rules
     index.html  main.js  style.css  logic.js  logic.test.js
-  route-rush/             Week 9: delivery routes, heuristics vs. the optimum
-  order-chain/            Week 9: four-stage supply chain and the bullwhip effect
-  corner-hunter/          Week 10: two-product linear programming on a graph
-  open-counters/          Week 10: staffing a queue, Erlang C vs. simulation
-  pay-for-info/           Week 10: expected value and the value of information
-  data-sense/             Week 11: guess the correlation r, find the outliers
-  crash-the-project/      Week 13: critical path, crashing, time-cost trade-off
-  draw-the-boundary/      Week 15: decision boundaries, training vs. test error, overfitting
-  invest-or-wait/         Week 15: engineering economics (NPV vs. payback, MARR)
+  route-rush/             Week 11: delivery routes, heuristics vs. the optimum
+  order-chain/            Week 11: four-stage supply chain and the bullwhip effect
+  corner-hunter/          Week 12: two-product linear programming on a graph
+  open-counters/          Week 12: staffing a queue, Erlang C vs. simulation
+  pay-for-info/           Week 12: expected value and the value of information
+  data-sense/             Week 14: guess the correlation r, find the outliers
+  crash-the-project/      Week 16: critical path, crashing, time-cost trade-off
+  draw-the-boundary/      Week 18: decision boundaries, training vs. test error, overfitting
+  invest-or-wait/         Week 13: engineering economics (NPV vs. payback, MARR)
 ```
 
 Quarto copies everything under `games/` to the site (`resources: games/**` in
@@ -72,7 +72,7 @@ createGame({
   objective: "do X, explain Y, and compare Z.",   // shown after "You will learn to"
   minutes: "10-15",
   levelNoun: "Level",                  // optional: "Round", "Scenario", ...
-  chapter: { href: "../../chapters/week-05.html", label: "Week 5 · ..." },
+  chapter: { href: "../../chapters/week-06.html", label: "Week 6 · ..." },
   howToPlay: ["Short bullet (HTML allowed)", "..."],
   assumptions: ["One product on one serial line.", "..."],  // required, see below
   levels: [{ id: "1", name: "Warm-up", blurb: "6 tasks" }, ...],  // any extra fields are yours

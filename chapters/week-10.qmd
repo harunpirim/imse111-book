@@ -2,7 +2,7 @@
 description: "Week 10 lecture notes (planned)."
 ---
 
-# Modeling, Optimization, and Simulation {#sec-week-10}
+# Lean and Continuous Improvement {#sec-week-10}
 
 ::: chapter-meta
 [Week 10]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -11,8 +11,8 @@ description: "Week 10 lecture notes (planned)."
 ::: {.callout-important title="Learning objectives (tentative)" icon="false"}
 By the end of this week you should be able to:
 
-1. Formulate a simple optimization problem.
-2. Explain when simulation is the right tool.
+1. Identify waste in a process.
+2. Draw a basic value stream map.
 :::
 
 ::: {.callout-note title="Coming soon"}
@@ -21,34 +21,10 @@ These lecture notes will be written from the instructor's Week 10 draft. The top
 
 ## Planned topics
 
-- What is [operations research]{.term}?
-- [Optimization]{.term} and a first look at [linear programming]{.term}
-- Discrete-event [simulation]{.term}
-- [Digital twins]{.term}
-
-## Play: Corner Hunter
-
-::: {.callout-tip title="Play: Corner Hunter (10 to 15 min)" icon="false"}
-A small shop makes two products with limited hours and material. Which mix earns the most? Drag a production plan around the graph and watch the profit and each [constraint]{.term} respond. The game previews [linear programming]{.term}. You'll meet the [feasible region]{.term}, see the difference between a [binding constraint]{.term} and one with [slack]{.term}, and find out why the best plan is always at a [corner point]{.term}.
-
-{{< game corner-hunter title="Corner Hunter" height="820" >}}
-:::
-
-## Play: Open Counters
-
-::: {.callout-tip title="Play: Open Counters (10 to 20 min)" icon="false"}
-How many counters should a help desk open each hour? Too few and the line explodes. Too many and you pay staff to wait for customers. Set a staffing plan, watch a [simulation]{.term} of one day, and compare your cost with the plan that [queueing theory]{.term} recommends. Watch what happens to waiting time as [utilization]{.term} gets close to 100%.
-
-{{< game open-counters title="Open Counters" height="980" >}}
-:::
-
-## Play: Pay for Info?
-
-::: {.callout-tip title="Play: Pay for Info? (10 to 15 min)" icon="false"}
-How much is a forecast worth? Read a [payoff table]{.term}, find the action with the best [expected monetary value]{.term}, and name the most you would pay for a market survey before you see its price. The game then replays your decision 2,000 times, a small [simulation]{.term}, so you can watch the long-run average settle. You'll use [Bayes' rule]{.term key="bayes-rule"} and meet the [expected value of perfect information]{.term}, the most any forecast can be worth.
-
-{{< game pay-for-info title="Pay for Info?" height="900" >}}
-:::
+- [Lean manufacturing]{.term} and the eight wastes ([muda]{.term})
+- [Value stream maps]{.term}
+- [5S]{.term}, [kanban]{.term}, and [just-in-time]{.term}
+- [Kaizen]{.term}, [PDCA]{.term}, and [root cause analysis]{.term}
 
 ::: keyterms
 :::

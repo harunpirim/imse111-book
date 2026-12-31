@@ -110,7 +110,7 @@ $$
 \text{Utilization} = \frac{60 \times 37.5}{3600} = 62.5\% \text{ of the time.}
 $$
 
-Find, measure, and relieve the bottleneck, then look for the next one. That habit is the core of the IE approach, and we'll come back to it with lean in Week 8 and simulation in Week 10.
+Find, measure, and relieve the bottleneck, then look for the next one. That habit is the core of the IE approach, and we'll come back to it with lean in Week 10 and simulation in Week 12.
 
 {{< colab week01_ie_by_the_numbers.ipynb title="IE by the numbers: throughput, bottlenecks, and takt time" >}}
 
@@ -118,9 +118,9 @@ Find, measure, and relieve the bottleneck, then look for the next one. That habi
 
 Along with learning about the profession, you'll build the computer skills engineers use daily:
 
-- **Spreadsheets and Python** to calculate, analyze, and manage data (Weeks 11–12).
-- **Project planning tools** such as a [Gantt chart]{.term} and the [critical path]{.term} (Week 13).
-- **Technical writing and presentations** to communicate your results (Week 14).
+- **Spreadsheets and Python** to calculate, analyze, and manage data (Weeks 14–15).
+- **Project planning tools** such as a [Gantt chart]{.term} and the [critical path]{.term} (Week 16).
+- **Technical writing and presentations** to communicate your results (Week 17).
 
 ::: {.activity title="Spot the system (10 minutes, pairs)"}
 Pick a campus process you used this week, such as the dining center line, the bookstore checkout, or getting a parking permit.

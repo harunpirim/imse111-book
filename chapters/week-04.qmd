@@ -22,7 +22,7 @@ These lecture notes will be written from the instructor's Week 4 draft. The topi
 ## Planned topics
 
 - A structured problem-solving process
-- [Systems thinking]{.term} and feedback
+- [Systems thinking]{.term} and feedback, which lead into systems engineering in @sec-week-05
 - Drawing a [process flowchart]{.term}
 - Estimating and checking answers
 

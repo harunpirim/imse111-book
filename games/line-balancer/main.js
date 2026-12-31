@@ -34,7 +34,7 @@ createGame({
   objective:
     "compute takt time from demand, assign tasks to workstations without breaking precedence, and judge a line by its number of stations, cycle time, and balance efficiency.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-05.html", label: "Week 5 · Manufacturing Processes and Production Systems" },
+  chapter: { href: "../../chapters/week-06.html", label: "Week 6 · Manufacturing Processes and Production Systems" },
   howToPlay: [
     "Each product needs a set of tasks. Arrows in the <b>precedence diagram</b> show which tasks must be done first.",
     "Customer demand sets the <b>takt time</b>: no station may have more work than that per unit.",

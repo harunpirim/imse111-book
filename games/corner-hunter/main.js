@@ -37,7 +37,7 @@ createGame({
   objective:
     "read the feasible region of a two-product linear program, tell binding constraints from ones with slack, and explain why the best plan sits at a corner point.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-10.html", label: "Week 10 · Modeling, Optimization, and Simulation" },
+  chapter: { href: "../../chapters/week-12.html", label: "Week 12 · Modeling, Optimization, and Simulation" },
   howToPlay: [
     "A small shop makes two products. Each <b>limit</b> (hours, material, sales) is a line on the graph, and the shaded <b>feasible region</b> holds every plan that respects all of them.",
     "Drag the dot, or tap the graph, to choose how many of each product to make per week. The dot snaps to edges and corners.",

@@ -2,7 +2,7 @@
 description: "Week 9 lecture notes (planned)."
 ---
 
-# Supply Chains, Logistics, and Facilities {#sec-week-09}
+# Quality and Statistical Thinking {#sec-week-09}
 
 ::: chapter-meta
 [Week 9]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -11,8 +11,8 @@ description: "Week 9 lecture notes (planned)."
 ::: {.callout-important title="Learning objectives (tentative)" icon="false"}
 By the end of this week you should be able to:
 
-1. Map the supply chain of an everyday product.
-2. Explain why companies hold inventory.
+1. Summarize process data with descriptive statistics.
+2. Interpret a simple control chart.
 :::
 
 ::: {.callout-note title="Coming soon"}
@@ -21,25 +21,17 @@ These lecture notes will be written from the instructor's Week 9 draft. The topi
 
 ## Planned topics
 
-- Anatomy of a [supply chain]{.term}
-- [Logistics]{.term}, transportation, and warehousing
-- [Inventory]{.term} and [lead time]{.term}
-- [Facility layout]{.term}
+- What [quality]{.term} means to customers
+- [Variation]{.term} and [descriptive statistics]{.term}
+- [Statistical process control]{.term} and the [control chart]{.term}
+- [Six Sigma]{.term} and [DMAIC]{.term}
 
-## Play: Route Rush
+## Play: Spot the Shift
 
-::: {.callout-tip title="Play: Route Rush (10 to 15 min)" icon="false"}
-In what order should a truck visit its customers? Build delivery routes from a depot and keep the total distance as short as you can. Later levels add more trucks and a load limit. Then compare your plan with a simple [heuristic]{.term} and with the shortest possible plan. The game previews two classic [logistics]{.term} problems, the [traveling salesperson problem]{.term} and the [vehicle routing problem]{.term}.
+::: {.callout-tip title="Play: Spot the Shift (10 to 15 min)" icon="false"}
+Can you tell real trouble from normal [variation]{.term}? Watch a live [control chart]{.term} from a bottle-filling line and stop the line when you think the process has changed. False alarms cost money, and so does scrap from a late call. Afterwards, see which [control limits]{.term key="control-limits"} and run rules would have caught the change, and when.
 
-{{< game route-rush title="Route Rush" height="900" >}}
-:::
-
-## Play: Order Chain
-
-::: {.callout-tip title="Play: Order Chain (10 to 20 min)" icon="false"}
-Run one stage of a helmet [supply chain]{.term} and place one order a week. Customer demand changes only once, yet orders swing more and more at each stage up the chain. This is the [bullwhip effect]{.term}. Afterwards, compare your team with the same weeks played with shared demand information.
-
-{{< game order-chain title="Order Chain" height="820" >}}
+{{< game spot-the-shift title="Spot the Shift" height="820" >}}
 :::
 
 ::: keyterms

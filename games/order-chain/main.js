@@ -526,7 +526,7 @@ createGame({
   objective:
     "explain how delays and local information turn a small change in demand into large order swings (the bullwhip effect), and how sharing demand information reduces them.",
   minutes: "10-20",
-  chapter: { href: "../../chapters/week-09.html", label: "Week 9 · Supply Chains, Logistics, and Facilities" },
+  chapter: { href: "../../chapters/week-11.html", label: "Week 11 · Supply Chains, Logistics, and Facilities" },
   howToPlay: [
     "Helmets flow from the <b>factory</b> to the <b>distributor</b>, the <b>wholesaler</b>, the <b>retailer</b>, and then to riders. Orders flow the other way.",
     "Pick one stage. Each week you see what arrived, what was ordered from you, your stock, and your backlog. Then you place <b>one order</b>.",

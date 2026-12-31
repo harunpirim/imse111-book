@@ -560,7 +560,7 @@ createGame({
   objective:
     "read the six multipliers of the NIOSH lifting equation, find which one hurts a lifting job most, and bring its Lifting Index to 1 or less for the least money.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-06.html", label: "Week 6 · Work Design, Methods, and Human Factors" },
+  chapter: { href: "../../chapters/week-08.html", label: "Week 8 · Work Design, Methods, and Human Factors" },
   howToPlay: [
     "Each job starts unsafe: its <b>Lifting Index (LI)</b> is above 1. The picture shows the lift from the side.",
     "Pick <b>one option per factor</b>: bring the load closer, raise the pick-up point, lower the shelf, remove the twist, slow the pace, shorten the hours, or improve the grip. Every change costs money.",

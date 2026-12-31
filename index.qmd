@@ -60,19 +60,22 @@ That gives the book two threads. **The profession** covers what IMEs do, where t
 | 2 | [From Scientific Management to Smart Factories](chapters/week-02.qmd) | [Planned]{.pill .pill-planned} |
 | 3 | [Careers and Work Environments](chapters/week-03.qmd) | [Planned]{.pill .pill-planned} |
 | 4 | [Engineering Problem Solving and Systems Thinking](chapters/week-04.qmd) | [Planned]{.pill .pill-planned} |
-| 5 | [Manufacturing Processes and Production Systems](chapters/week-05.qmd) | [Planned]{.pill .pill-planned} |
-| 6 | [Work Design, Methods, and Human Factors](chapters/week-06.qmd) | [Planned]{.pill .pill-planned} |
-| 7 | [Quality and Statistical Thinking](chapters/week-07.qmd) | [Planned]{.pill .pill-planned} |
-| 8 | [Lean and Continuous Improvement](chapters/week-08.qmd) | [Planned]{.pill .pill-planned} |
-| 9 | [Supply Chains, Logistics, and Facilities](chapters/week-09.qmd) | [Planned]{.pill .pill-planned} |
-| 10 | [Modeling, Optimization, and Simulation](chapters/week-10.qmd) | [Planned]{.pill .pill-planned} |
-| 11 | [Working with Data: Spreadsheets and Python](chapters/week-11.qmd) | [Planned]{.pill .pill-planned} |
-| 12 | [Visualizing Data and Telling Its Story](chapters/week-12.qmd) | [Planned]{.pill .pill-planned} |
-| 13 | [Planning and Managing Engineering Projects](chapters/week-13.qmd) | [Planned]{.pill .pill-planned} |
-| 14 | [Technical Reports and Professional Presentations](chapters/week-14.qmd) | [Planned]{.pill .pill-planned} |
-| 15 | [Ethics, Sustainability, and the Future of IME](chapters/week-15.qmd) | [Planned]{.pill .pill-planned} |
+| 5 | [Systems Engineering: From a Need to a Working System](chapters/week-05.qmd) | [Draft v1]{.pill .pill-draft} |
+| 6 | [Manufacturing Processes and Production Systems](chapters/week-06.qmd) | [Planned]{.pill .pill-planned} |
+| 7 | [Automation, Robots, and Control](chapters/week-07.qmd) | [Draft v1]{.pill .pill-draft} |
+| 8 | [Work Design, Methods, and Human Factors](chapters/week-08.qmd) | [Planned]{.pill .pill-planned} |
+| 9 | [Quality and Statistical Thinking](chapters/week-09.qmd) | [Planned]{.pill .pill-planned} |
+| 10 | [Lean and Continuous Improvement](chapters/week-10.qmd) | [Planned]{.pill .pill-planned} |
+| 11 | [Supply Chains, Logistics, and Facilities](chapters/week-11.qmd) | [Planned]{.pill .pill-planned} |
+| 12 | [Modeling, Optimization, and Simulation](chapters/week-12.qmd) | [Planned]{.pill .pill-planned} |
+| 13 | [Engineering Economics: Is It Worth It?](chapters/week-13.qmd) | [Draft v1]{.pill .pill-draft} |
+| 14 | [Working with Data: Spreadsheets and Python](chapters/week-14.qmd) | [Planned]{.pill .pill-planned} |
+| 15 | [Visualizing Data and Telling Its Story](chapters/week-15.qmd) | [Planned]{.pill .pill-planned} |
+| 16 | [Planning and Managing Engineering Projects](chapters/week-16.qmd) | [Planned]{.pill .pill-planned} |
+| 17 | [Technical Reports and Professional Presentations](chapters/week-17.qmd) | [Planned]{.pill .pill-planned} |
+| 18 | [Ethics, Sustainability, and the Future of IME](chapters/week-18.qmd) | [Planned]{.pill .pill-planned} |
 
-: Tentative weekly schedule {.schedule .striped .hover}
+: Tentative schedule. The numbers follow the chapter order. The course syllabus sets which chapters share a week. {.schedule .striped .hover}
 
 ## How to read these notes
 

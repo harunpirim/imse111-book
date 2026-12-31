@@ -2,7 +2,7 @@
 description: "Week 6 lecture notes (planned)."
 ---
 
-# Work Design, Methods, and Human Factors {#sec-week-06}
+# Manufacturing Processes and Production Systems {#sec-week-06}
 
 ::: chapter-meta
 [Week 6]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -11,8 +11,8 @@ description: "Week 6 lecture notes (planned)."
 ::: {.callout-important title="Learning objectives (tentative)" icon="false"}
 By the end of this week you should be able to:
 
-1. Analyze a manual task and propose an improved method.
-2. Identify ergonomic risk factors in a workstation.
+1. Classify common manufacturing processes.
+2. Relate WIP, throughput, and flow time with Little's Law.
 :::
 
 ::: {.callout-note title="Coming soon"}
@@ -21,16 +21,18 @@ These lecture notes will be written from the instructor's Week 6 draft. The topi
 
 ## Planned topics
 
-- Methods engineering and [standard time]{.term}
-- [Ergonomics]{.term} and workplace safety
-- [Human factors]{.term} and error-proof design
+- [Subtractive manufacturing]{.term}, forming, joining, and [additive manufacturing]{.term}
+- Design for manufacturing and assembly
+- [CNC]{.term} machines, with [automation]{.term} continued in @sec-week-07
+- Job shops, flow lines, and [capacity]{.term}
+- [Work-in-process]{.term} and [Little's Law]{.term}
 
-## Play: Lift Lab
+## Play: Line Balancer
 
-::: {.callout-tip title="Play: Lift Lab (10 to 15 min)" icon="false"}
-Is this lift safe? Redesign a lifting job until its [Lifting Index]{.term} is 1 or less, for as little money as you can. The game uses the [NIOSH lifting equation]{.term} [@waters1994niosh; @niosh2021rnle] and shows how reach, height, twisting, pace, and grip each shrink the [recommended weight limit]{.term}. The 2021 revision of the NIOSH manual supersedes the 1994 edition, but the lifting equation itself is unchanged.
+::: {.callout-tip title="Play: Line Balancer (10 to 15 min)" icon="false"}
+How should the work on a flow line be split up? Assign each task to a [workstation]{.term} so the line keeps pace with customer demand, without breaking the order the tasks must follow. Then compare your line with the best possible one. The game previews [line balancing]{.term}, [takt time]{.term}, and the [bottleneck]{.term}.
 
-{{< game lift-lab title="Lift Lab" height="820" >}}
+{{< game line-balancer title="Line Balancer" height="760" >}}
 :::
 
 ::: keyterms
