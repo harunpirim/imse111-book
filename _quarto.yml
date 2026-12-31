@@ -64,6 +64,18 @@ book:
         - chapters/week-14.qmd
         - chapters/week-15.qmd
 
+    # The Quantitative Core: the mathematics behind the topic chapters.
+    # These files are named by topic, not by week, so adding or renumbering
+    # weekly chapters never touches them.
+    - part: core/index.qmd
+      chapters:
+        - core/math-models.qmd
+        - core/probability.qmd
+        - core/statistics.qmd
+        - core/optimization.qmd
+        - core/or-models.qmd
+        - core/machine-learning.qmd
+
   appendices:
     - notebooks.qmd
     - games.qmd

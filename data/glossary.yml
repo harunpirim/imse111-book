@@ -473,6 +473,279 @@ overfitting:
   category: Data
   definition: Fitting a model so closely to its training data that it learns the noise, which gives a low training error but a high test error.
 
+# ---- Quantitative Core (core/*.qmd): mathematics, probability, statistics,
+# optimization, operations research, and machine learning terms ----
+
+mathematical-model:
+  term: Mathematical model
+  category: Modeling
+  definition: A description of a system written in symbols and equations. It keeps the parts that matter for one question and leaves out the rest.
+
+variable:
+  term: Variable
+  category: Modeling
+  definition: A quantity in a model that can change or that the engineer gets to choose, such as an order size.
+
+parameter:
+  term: Parameter
+  category: Modeling
+  definition: A quantity that is fixed for a given problem and is looked up or measured, such as yearly demand or an interest rate.
+
+dimensional-analysis:
+  term: Dimensional analysis
+  category: Modeling
+  definition: Checking an equation by its units. Both sides of a correct equation must have the same units.
+
+function:
+  term: Function
+  category: Modeling
+  definition: A rule that gives exactly one output for each allowed input.
+
+learning-curve:
+  term: Learning curve
+  category: Operations
+  definition: The pattern in which the time to make a unit falls by a constant percentage each time the total number made doubles.
+
+logarithm:
+  term: Logarithm
+  category: Modeling
+  definition: The exponent to which a base must be raised to give a number. It is the inverse of an exponential function.
+
+summation-notation:
+  term: Summation notation
+  category: Modeling
+  definition: A compact way to write a sum of many terms using the Greek letter sigma and an index.
+
+derivative:
+  term: Derivative
+  category: Modeling
+  definition: The rate at which a function changes as its input changes, equal to the slope of its graph at a point.
+
+vector:
+  term: Vector
+  category: Modeling
+  definition: An ordered list of numbers, such as the amounts of each product in a production plan.
+
+matrix:
+  term: Matrix
+  category: Modeling
+  definition: A rectangular table of numbers arranged in rows and columns, used to write many linear equations or a whole data set at once.
+
+system-of-linear-equations:
+  term: System of linear equations
+  category: Modeling
+  definition: Two or more linear equations that must all hold for the same values of the unknowns.
+
+probability:
+  term: Probability
+  category: Modeling
+  definition: A number between 0 and 1 assigned to an event that measures how likely it is, following the three axioms of probability.
+
+sample-space:
+  term: Sample space
+  category: Modeling
+  definition: The set of all possible outcomes of a random experiment.
+
+event:
+  term: Event
+  category: Modeling
+  definition: A set of outcomes of a random experiment, such as exactly one defective part in a sample.
+
+conditional-probability:
+  term: Conditional probability
+  category: Modeling
+  definition: The probability of one event given that another event is known to have happened.
+
+independence:
+  term: Independence
+  category: Modeling
+  definition: Two events are independent when knowing that one happened does not change the probability of the other.
+
+base-rate:
+  term: Base rate
+  category: Data
+  definition: How common a condition is before any test or evidence is considered. Ignoring it makes a positive test result look more convincing than it is.
+
+random-variable:
+  term: Random variable
+  category: Modeling
+  definition: A quantity whose value is a number determined by the outcome of a random experiment.
+
+probability-mass-function:
+  term: Probability mass function
+  category: Modeling
+  definition: A function that gives the probability of each possible value of a discrete random variable.
+
+probability-density-function:
+  term: Probability density function
+  category: Modeling
+  definition: A curve for a continuous random variable. The area under it over an interval is the probability that the variable falls in that interval.
+
+expected-value:
+  term: Expected value
+  category: Modeling
+  definition: The long-run average of a random variable, found by weighting each possible value by its probability. It is also called the mean.
+
+variance:
+  term: Variance
+  category: Data
+  definition: The average squared distance of a random variable or a data set from its mean. It measures spread.
+
+standard-deviation:
+  term: Standard deviation
+  category: Data
+  definition: The square root of the variance. It measures spread in the same units as the data.
+
+binomial-distribution:
+  term: Binomial distribution
+  category: Quality
+  definition: The probability model for the number of defectives or successes in a fixed number of independent trials that each have the same chance of success.
+
+poisson-distribution:
+  term: Poisson distribution
+  category: Modeling
+  definition: The probability model for the number of events in a fixed interval when events occur independently at a constant average rate.
+
+exponential-distribution:
+  term: Exponential distribution
+  category: Modeling
+  definition: The probability model for the time between events that occur independently at a constant average rate. It has no memory.
+
+normal-distribution:
+  term: Normal distribution
+  category: Quality
+  definition: The bell-shaped probability model described by a mean and a standard deviation. It fits measurements that are the sum of many small independent effects.
+
+population:
+  term: Population
+  category: Data
+  definition: The complete set of items or measurements that a study wants to know about.
+
+sample:
+  term: Sample
+  category: Data
+  definition: The part of a population that is actually observed or measured.
+
+statistic:
+  term: Statistic
+  category: Data
+  definition: A number computed from a sample, such as a sample mean, used to estimate a property of the population.
+
+standard-error:
+  term: Standard error
+  category: Data
+  definition: The standard deviation of a statistic across repeated samples. For a sample mean it equals the standard deviation divided by the square root of the sample size.
+
+confidence-interval:
+  term: Confidence interval
+  category: Data
+  definition: A range computed from a sample by a method that captures the true value in a stated percentage of samples, such as 95 percent.
+
+hypothesis-test:
+  term: Hypothesis test
+  category: Data
+  definition: A procedure that uses sample data to decide whether there is enough evidence to reject a stated claim, called the null hypothesis.
+
+p-value:
+  term: p-value
+  category: Data
+  definition: The probability, if the null hypothesis is true, of getting data at least as extreme as the data observed.
+
+process-capability:
+  term: Process capability
+  category: Quality
+  definition: A comparison of the natural spread of a stable process with the specification limits set by the customer, often reported as the indices Cp and Cpk.
+
+least-squares:
+  term: Least squares
+  category: Data
+  definition: A method that fits a line or model to data by making the sum of the squared prediction errors as small as possible.
+
+sensitivity-analysis:
+  term: Sensitivity analysis
+  category: Modeling
+  definition: Checking how much the answer of a model changes when its inputs change.
+
+convexity:
+  term: Convexity
+  category: Modeling
+  definition: A property of a set or function that guarantees a single valley, so that any local minimum is also the global minimum.
+
+shadow-price:
+  term: Shadow price
+  category: Modeling
+  definition: The amount by which the best objective value of a linear program improves when one more unit of a limited resource becomes available.
+
+integer-programming:
+  term: Integer programming
+  category: Modeling
+  definition: Optimization in which some or all decision variables must be whole numbers, such as a number of machines.
+
+safety-stock:
+  term: Safety stock
+  category: Supply Chain
+  definition: Extra inventory held above expected demand during the lead time to protect against running out.
+
+ml-model:
+  term: Model (machine learning)
+  category: Data
+  definition: A function with adjustable parameters that turns input features into a prediction.
+
+feature:
+  term: Feature
+  category: Data
+  definition: A measured input that a machine learning model uses to make a prediction, such as a vibration level.
+
+label:
+  term: Label
+  category: Data
+  definition: The known outcome attached to a training example, which a machine learning model learns to predict.
+
+loss-function:
+  term: Loss function
+  category: Data
+  definition: A formula that measures how bad a prediction is compared with the true value. Training a model means making the average loss small.
+
+mean-squared-error:
+  term: Mean squared error
+  category: Data
+  definition: The average of the squared differences between predictions and true values.
+
+gradient:
+  term: Gradient
+  category: Modeling
+  definition: The vector of the slopes of a function with respect to each of its variables. It points in the direction of steepest increase.
+
+learning-rate:
+  term: Learning rate
+  category: Data
+  definition: The step size used by gradient descent each time it updates the parameters of a model.
+
+generalization:
+  term: Generalization
+  category: Data
+  definition: How well a model performs on new data that was not used to fit it.
+
+k-nearest-neighbors:
+  term: k-nearest neighbors
+  category: Data
+  definition: A method that classifies a new point by a majority vote of the k training examples closest to it.
+
+logistic-regression:
+  term: Logistic regression
+  category: Data
+  definition: A classification model that turns a weighted sum of the features into a probability between 0 and 1.
+
+confusion-matrix:
+  term: Confusion matrix
+  category: Data
+  definition: A table that counts the predictions of a classifier against the actual outcomes, showing true and false positives and negatives.
+
+clustering:
+  term: Clustering
+  category: Data
+  definition: Grouping data points so that points in the same group are more alike than points in different groups, without using labels.
+
 descriptive-statistics:
   term: Descriptive statistics
   category: Data

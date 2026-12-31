@@ -1,0 +1,76 @@
+# Part IV · The Quantitative Core {#sec-core}
+
+Industrial and manufacturing systems engineering is a quantitative discipline. Behind every method in this book there is a piece of mathematics: a control limit is a statement about a probability, an order quantity is the lowest point of a curve, and a staffing plan follows from a formula for a waiting line.
+
+The chapters in Parts I to III show you *what* engineers do and *how* to do it. The six chapters in this part show you **why the methods work**. Each one states its definitions exactly, lists the assumptions behind every formula, proves the main results, and checks them with numbers.
+
+## The six chapters
+
+```{mermaid}
+%%| label: fig-core-map
+%%| fig-cap: "How the six chapters build on each other. An arrow means the later chapter uses results from the earlier one."
+flowchart LR
+  M[Mathematical<br/>modeling] --> P[Probability]
+  M --> O[Optimization]
+  P --> S[Statistics]
+  P --> Q[Operations research<br/>models]
+  O --> Q
+  S --> L[Machine<br/>learning]
+  O --> L
+  style M fill:#ffc82e,stroke:#0a5640,stroke-width:2px
+```
+
+| Chapter | The question it answers | A result you will prove |
+|:--|:--|:--|
+| [Mathematical modeling](math-models.qmd) | How do I turn a system into equations? | The sum of a geometric series, and from it the present worth of equal payments |
+| [Probability](probability.qmd) | How do I reason about things I can't predict? | Bayes' theorem, and why a spare part in parallel raises reliability |
+| [Statistics](statistics.qmd) | What can a small sample tell me? | Why control limits sit three standard errors from the center line |
+| [Optimization](optimization.qmd) | Which decision is best? | The economic order quantity, and why the best plan in a linear program is at a corner |
+| [Operations research models](or-models.qmd) | How do queues, stock, and schedules behave? | Little's law, and why waiting explodes as utilization nears 100% |
+| [Machine learning](machine-learning.qmd) | How does a model learn from data? | Why a model must be judged on data it hasn't seen |
+
+: The Quantitative Core at a glance {#tbl-core-chapters .striped}
+
+## How rigorous is this?
+
+These chapters are written for first-year students. They assume high-school algebra and nothing more. They don't lower the standard of the mathematics. They take smaller steps.
+
+- **Every symbol is defined** where it first appears, with its units.
+- **Every formula comes with its assumptions.** A formula used outside its assumptions gives a confident wrong answer, so you learn the two together.
+- **Main results are proved.** A numbered **Theorem** is followed by a **Proof** or a proof sketch. Read each proof at least once. The goal is to see that the result *has* a reason.
+- **Every worked number is checked.** The numbers in the examples are recomputed by a script every time the book changes, and the Colab notebooks reproduce them.
+- **Calculus is introduced where it is needed.** The derivative is defined from scratch in the modeling chapter. Longer arguments sit in boxes titled **Going deeper**. Skip them on a first reading and come back when your calculus course catches up.
+- **Two results are stated without proof**: the law of large numbers and the central limit theorem. Their proofs need tools from later courses. You'll see both demonstrated by simulation, and you'll be told exactly what they claim.
+
+## Where each topic uses the mathematics
+
+You don't have to read this part from start to finish. Use it alongside the topic chapters. When a chapter gives you a formula, the table below shows where it is derived.
+
+| When you study | You are using | Derived in |
+|:--|:--|:--|
+| Throughput, bottlenecks, takt time, utilization | Rates and units, and why 100% utilization fails | Mathematical modeling, Operations research models |
+| Systems engineering and reliability | Series and parallel systems, expected value | Probability |
+| Production systems, work-in-process, line balancing | Little's law, integer decisions | Operations research models, Optimization |
+| Automation and control | Functions and rates of change, classification | Mathematical modeling, Machine learning |
+| Time study and standard time | Confidence intervals, sample size, learning curves | Statistics, Mathematical modeling |
+| Ergonomics and percentiles of body size | The normal distribution | Probability |
+| Quality, control charts, process capability | The normal and binomial models, control limits, $C_p$ and $C_{pk}$ | Probability, Statistics |
+| Lean and flow | How variability creates queues and inventory | Operations research models |
+| Inventory, supply chains, and routing | The economic order quantity, safety stock, the newsvendor model, routing heuristics | Optimization, Operations research models |
+| Linear programming and simulation | Corner points, shadow prices, Monte Carlo error | Optimization, Operations research models |
+| Engineering economics | Exponential growth, the geometric series, expected monetary value | Mathematical modeling, Operations research models |
+| Working with data and charts | Descriptive statistics, correlation, least squares | Statistics |
+| Project management | The critical path as a longest path, PERT | Operations research models |
+| Industry 4.0 and artificial intelligence | Training, overfitting, precision and recall | Machine learning |
+
+: From the topic chapters to the mathematics behind them {#tbl-core-topic-map .striped}
+
+## The examples that keep coming back
+
+A few small systems appear again and again, so that you can watch one idea grow into the next.
+
+- **The coffee cart.** Its bottleneck from the first chapter becomes a waiting line with random arrivals.
+- **The cereal filler.** A normal distribution of fill weights becomes a hypothesis test and then a control chart.
+- **The spare part.** One table of daily demand gives an expected value, then a simulation, then a reorder point.
+- **The furniture shop.** Two equations in two unknowns become a linear program with shadow prices.
+- **The five orders.** One small data set is fitted by a formula and then by gradient descent, and the two answers agree.

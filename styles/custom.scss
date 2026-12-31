@@ -277,3 +277,58 @@ table.schedule {
 .callout.callout-style-default {
   border-radius: 8px;
 }
+
+// Numbered definitions, theorems, examples, and proofs (the Quantitative Core)
+.theorem,
+.definition,
+.example,
+.lemma,
+.corollary,
+.proposition {
+  margin: 1.4rem 0;
+  padding: 0.85rem 1.1rem 0.3rem;
+  border-left: 4px solid $box-story;
+  border-radius: 0 8px 8px 0;
+  background: rgba($box-story, $box-tint);
+  .theorem-title {
+    color: $box-story;
+    font-family: $headings-font-family;
+  }
+}
+.example {
+  border-left-color: $box-activity;
+  background: rgba($box-activity, $box-tint);
+  .theorem-title {
+    color: inherit;
+  }
+}
+.proof {
+  margin: -0.4rem 0 1.4rem;
+  padding: 0.1rem 0 0 1.1rem;
+  border-left: 2px solid rgba($box-story, 0.35);
+  &::after {
+    content: "\220E";
+    display: block;
+    text-align: right;
+    margin-top: -0.9rem;
+    opacity: 0.6;
+  }
+}
+
+// A long display equation scrolls inside the text column on a narrow screen
+// instead of pushing the page wider.
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+
+// On a phone, a wide table scrolls sideways instead of pushing the page wider.
+@media (max-width: 575.98px) {
+  main.content table.table {
+    display: block;
+    overflow-x: auto;
+  }
+}

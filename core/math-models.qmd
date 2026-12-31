@@ -1,0 +1,391 @@
+---
+description: "The mathematical language of IMSE: variables and units, functions, sums and series, rates of change, and linear systems, each derived and used on a real engineering question."
+---
+
+# Mathematical Modeling: Turning a System into Equations {#sec-core-models}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 35 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. Turn a word description of a system into variables, parameters, and assumptions, and check an equation by its units.
+2. Recognize linear, power, and exponential models, and use a logarithm to solve for an exponent.
+3. Read and write summation notation, and prove and use the sum of a geometric series.
+4. Explain a derivative as a rate of change and use it to find the lowest point of a cost curve.
+5. Write a set of linear equations in matrix form and solve a two by two system.
+:::
+
+::: {.story title="One page of algebra, still in use after a century" source="https://doi.org/10.1287/opre.38.6.937" source-title="Erlenkotter (1990), Operations Research"}
+In 1913 an engineer named Ford Whitman Harris published a short article called "How Many Parts to Make at Once" [@harris1913]. He wanted a rule for the size of a production lot. Make too few parts at a time and you pay for machine setups again and again. Make too many and you pay to store them.
+
+Harris wrote the cost as a formula, with a symbol for each quantity that mattered, and found the lot size that makes the cost as small as possible. His answer is a square root that fits on one line. It is now called the economic order quantity, and you'll derive it yourself in @sec-core-optimization. Harris had no formal education beyond high school. He worked as an engineer, inventor, author, and patent attorney. His article was later lost from view for many years, and its place as the origin of the model was only re-established in 1988 [@erlenkotter1990].
+
+**Why it matters:** Harris didn't have more data than anyone else. He had a model. Writing a system down as equations lets you ask "what is best?" and get an answer you can defend.
+:::
+
+## What a mathematical model is
+
+A [mathematical model]{.term} is a description of a system written in symbols and equations. It keeps the parts of the system that matter for one question and leaves out the rest.
+
+Every model in this book has the same four ingredients.
+
+- A [variable]{.term} is a quantity that can change, or that you get to choose. Examples are an order size $Q$ or the number of baristas $c$.
+- A [parameter]{.term} is a quantity that is fixed for the problem and that you look up or measure. Examples are yearly demand $D$ or an interest rate $i$.
+- A **relationship** is an equation or inequality that connects them.
+- An **assumption** is a statement about the system that you accept so that the relationships hold.
+
+Assumptions are part of the model. A result is only as good as the assumptions under it, so this book states them next to every formula. The statistician George Box put it this way: "All models are wrong but some are useful" [@box1979]. A model is wrong because it leaves things out. It is useful when what it leaves out doesn't change the answer to your question.
+
+```{mermaid}
+%%| label: fig-core-modeling-cycle
+%%| fig-cap: "The modeling cycle. A model is never finished in one pass. You check it against the real system and improve it."
+flowchart LR
+  A[Real system<br/>and a question] --> B[Assumptions,<br/>variables, parameters]
+  B --> C[Equations]
+  C --> D[Solve or<br/>simulate]
+  D --> E[Interpret in<br/>plain words]
+  E --> F{Does it match<br/>the real system?}
+  F -- No --> B
+  F -- Yes --> G[Use it to decide]
+  style C fill:#ffc82e,stroke:#0a5640,stroke-width:2px
+```
+
+### How this part of the book is written
+
+The six chapters of the Quantitative Core use four kinds of labeled blocks.
+
+- A **Definition** says exactly what a word means.
+- A **Theorem** is a statement that is always true once its assumptions hold.
+- A **Proof** shows why the theorem is true. Read it at least once. You don't need to memorize it.
+- An **Example** applies the result to numbers.
+
+Boxes titled **Going deeper** hold the parts that need calculus or a longer argument. You can skip them on a first reading and come back when your calculus course catches up.
+
+## Units: the first check on any equation
+
+Every engineering quantity is a number times a unit. An equation can only be right if both sides have the same units. Checking this is called [dimensional analysis]{.term}, and it catches more mistakes than any other habit.
+
+Units follow the rules of algebra. They multiply, divide, and cancel.
+
+::: {#exm-units-eoq}
+## Checking a formula by its units
+
+Harris's formula for the best order size is $Q^* = \sqrt{2DS/H}$. Here $D$ is demand in units per year, $S$ is the cost of placing one order in dollars per order, and $H$ is the cost of holding one unit for a year in dollars per unit per year. Is the answer really a number of units?
+
+$$
+\sqrt{\frac{D\,S}{H}} \;\rightarrow\;
+\sqrt{\frac{\dfrac{\text{units}}{\text{year}} \times \dfrac{\$}{\text{order}}}{\dfrac{\$}{\text{unit} \cdot \text{year}}}}
+= \sqrt{\frac{\text{units}^2}{\text{order}}}
+= \frac{\text{units}}{\sqrt{\text{order}}} .
+$$
+
+An "order" is a count, not a physical unit, so the result is in units per order. That is what an order size should be. If you had typed the formula as $\sqrt{2DH/S}$ by mistake, the units would come out as $1/\text{year}$, and you would know at once that something was wrong.
+:::
+
+Two more habits belong with units.
+
+- **Convert before you compute.** If demand is per week and holding cost is per year, change one of them first.
+- **Estimate before you trust.** Round the inputs, work the answer in your head, and compare. A computed answer of 10,000 when your estimate is 100 means a mistake, usually in units.
+
+## Functions: how one quantity depends on another
+
+A [function]{.term} $f$ is a rule that gives exactly one output $f(x)$ for each allowed input $x$. Three families of functions cover most of this course.
+
+### Linear functions
+
+A linear function has the form $f(x) = mx + b$. The slope $m$ is the change in output for each one-unit change in input, and it is the same everywhere. The intercept $b$ is the output when $x = 0$.
+
+::: {#exm-break-even}
+## Break-even quantity
+
+A student team wants to sell 3D-printed phone stands. A printer and tools cost \$12,000. This is a fixed cost, because it doesn't depend on how many stands they make. Material and labor cost \$10 per stand, and each stand sells for \$25. Let $x$ be the number of stands made and sold.
+
+$$
+\text{Cost: } C(x) = 12{,}000 + 10x \qquad \text{Revenue: } R(x) = 25x
+$$
+
+Both are linear. The break-even quantity is where they are equal.
+
+$$
+25x = 12{,}000 + 10x \quad\Rightarrow\quad x = \frac{12{,}000}{25 - 10} = 800 \text{ stands}
+$$
+
+In general, with fixed cost $F$, price $p$, and variable cost $v$ per unit, the break-even quantity is $x_{BE} = F/(p - v)$. The quantity $p - v$ is the amount each sale contributes toward the fixed cost. *Assumptions:* every stand made is sold, and price and unit cost don't change with volume.
+:::
+
+### Power functions
+
+A power function has the form $f(x) = a x^b$. The exponent $b$ is fixed and the input is the base. Areas ($x^2$), volumes ($x^3$), and square-root laws ($x^{1/2}$) are power functions.
+
+A famous one in manufacturing is the [learning curve]{.term}. In 1936 the aeronautical engineer T. P. Wright reported that the labor needed to build an airplane fell by a constant percentage each time the total number built doubled [@wright1936]. If the first unit takes $T_1$ hours and each doubling multiplies the time by a learning rate $r$ (for example $r = 0.80$), then unit number $n$ takes
+
+$$
+T_n = T_1\, n^{b}, \qquad b = \log_2 r .
+$$
+
+*Check:* at $n = 2$ the formula gives $T_1 \cdot 2^{\log_2 r} = T_1 r$, as it should. With $T_1 = 100$ minutes and $r = 0.80$, the exponent is $b = \log_2 0.80 = -0.322$, and units 2, 4, and 8 take 80, 64, and 51.2 minutes.
+
+### Exponential functions and logarithms
+
+An exponential function has the form $f(x) = a\,b^{x}$. Now the base is fixed and the input is the exponent. Each one-unit step in $x$ *multiplies* the output by $b$. Compound interest is the standard example. A deposit $P$ that earns interest at rate $i$ per period grows to
+
+$$
+F = P(1 + i)^N
+$$ {#eq-compound}
+
+after $N$ periods, because each period multiplies the balance by $(1 + i)$.
+
+To solve for an exponent you need the inverse of an exponential, the [logarithm]{.term}.
+
+::: {#def-logarithm}
+## Logarithm
+
+For a base $b > 0$ with $b \neq 1$, and a number $y > 0$, $\log_b y$ is the exponent $x$ for which $b^x = y$. The natural logarithm $\ln y$ uses the base $e \approx 2.71828$.
+:::
+
+Three rules follow from the rules for exponents: $\log(xy) = \log x + \log y$, $\log(x/y) = \log x - \log y$, and $\log(x^k) = k \log x$.
+
+::: {#exm-rule-72}
+## Where the Rule of 72 comes from
+
+How many periods does money take to double at interest rate $i$? Set $F = 2P$ in @eq-compound and take the natural logarithm of both sides.
+
+$$
+2 = (1+i)^N \quad\Rightarrow\quad \ln 2 = N \ln(1 + i) \quad\Rightarrow\quad N = \frac{\ln 2}{\ln(1+i)}
+$$
+
+At 8% this gives $N = 0.6931 / 0.07696 = 9.006$ years. The Rule of 72 says $72 / 8 = 9$ years. The rule works because $\ln(1+i)$ is a little less than $i$ for small rates. Dividing $\ln 2 \approx 0.693$ by $i$ would give a "rule of 69.3" that runs slightly low. Using 72 corrects for that near 8% and has the advantage of being divisible by 2, 3, 4, 6, 8, 9, and 12.
+
+| Rate | Exact doubling time | Rule of 72 |
+|:--:|--:|--:|
+| 3% | 23.45 years | 24 years |
+| 6% | 11.90 years | 12 years |
+| 8% | 9.01 years | 9 years |
+| 12% | 6.12 years | 6 years |
+
+: The Rule of 72 against the exact formula {#tbl-core-rule72 .striped}
+:::
+
+## Sums and series
+
+Engineers add up long lists: costs over years, times over tasks, squared errors over data points. [Summation notation]{.term} writes such a sum compactly.
+
+$$
+\sum_{k=1}^{n} a_k = a_1 + a_2 + \cdots + a_n
+$$
+
+The letter $k$ is the index. It starts at the value under the $\Sigma$ and goes up by one until it reaches the value on top. Two rules do most of the work. A constant factor comes out of the sum, $\sum c\,a_k = c \sum a_k$, and a sum of sums splits, $\sum (a_k + b_k) = \sum a_k + \sum b_k$.
+
+::: {#thm-geometric}
+## Sum of a geometric series
+
+For any number $r \neq 1$ and any whole number $n \geq 1$,
+
+$$
+\sum_{k=0}^{n-1} r^k = 1 + r + r^2 + \cdots + r^{n-1} = \frac{1 - r^n}{1 - r} .
+$$
+
+If $|r| < 1$, the sum of all the terms forever is $\displaystyle\sum_{k=0}^{\infty} r^k = \frac{1}{1-r}$.
+:::
+
+::: {.proof}
+Call the sum $S$. Multiply it by $r$ and line the two up.
+
+$$
+\begin{aligned}
+S &= 1 + r + r^2 + \cdots + r^{n-1} \\
+rS &= \phantom{1 + {}} r + r^2 + \cdots + r^{n-1} + r^n
+\end{aligned}
+$$
+
+Subtract the second line from the first. Every term cancels except the first and the last, so $S - rS = 1 - r^n$. Since $r \neq 1$, divide by $1 - r$ to get the formula. If $|r| < 1$, then $r^n$ gets as close to 0 as you like when $n$ grows, which leaves $1/(1-r)$.
+:::
+
+This one theorem is behind two results you'll meet again. It gives the interest factors of engineering economics below, and it gives the length of a waiting line in @sec-core-or.
+
+::: {#exm-pa-factor}
+## Deriving the present worth of equal payments
+
+A machine saves an amount $A$ at the end of every year for $N$ years. What single amount $P$ today is equivalent at interest rate $i$? From @eq-compound, a payment $A$ made $k$ years from now is worth $A/(1+i)^k$ today. Add them up.
+
+$$
+P = \sum_{k=1}^{N} \frac{A}{(1+i)^k} = \frac{A}{1+i} \sum_{k=0}^{N-1} \left(\frac{1}{1+i}\right)^{k}
+$$
+
+The last sum is geometric with $r = 1/(1+i)$. Apply @thm-geometric and simplify.
+
+$$
+\begin{aligned}
+P &= \frac{A}{1+i} \cdot \frac{1 - (1+i)^{-N}}{1 - \dfrac{1}{1+i}} \\[4pt]
+&= A\,\frac{1 - (1+i)^{-N}}{i}
+= A\,\frac{(1+i)^N - 1}{i\,(1+i)^N}
+\end{aligned}
+$$
+
+The fraction is the factor that engineering economics writes as $(P/A, i, N)$ [@newnan2020]. At $i = 10\%$ and $N = 8$ it equals $(1.1^8 - 1)/(0.1 \times 1.1^8) = 5.3349$. So \$1,000 a year for 8 years is worth \$5,334.93 today, not \$8,000.
+:::
+
+## Rates of change
+
+The slope of a straight line is the same everywhere. A curve has a different steepness at every point. The [derivative]{.term} measures that steepness.
+
+::: {#def-derivative}
+## Derivative
+
+The derivative of $f$ at $x$ is the limit of the average rate of change over a shrinking interval,
+
+$$
+f'(x) = \lim_{h \to 0} \frac{f(x+h) - f(x)}{h},
+$$
+
+when this limit exists. It is also written $\dfrac{df}{dx}$. Its units are the units of $f$ divided by the units of $x$.
+:::
+
+You can see the limit happen with numbers. Take $f(x) = x^2$ at $x = 3$.
+
+| $h$ | $\dfrac{f(3+h) - f(3)}{h}$ |
+|:--:|:--:|
+| 1 | 7 |
+| 0.1 | 6.1 |
+| 0.01 | 6.01 |
+| 0.001 | 6.001 |
+
+: The average rate of change settles on 6 as $h$ shrinks {#tbl-core-limit .striped}
+
+Algebra confirms it. $\dfrac{(3+h)^2 - 9}{h} = \dfrac{6h + h^2}{h} = 6 + h$, which approaches 6 as $h \to 0$. The same steps for any $x$ give $f'(x) = 2x$.
+
+Three rules are enough for this book.
+
+- **Power rule.** If $f(x) = x^n$, then $f'(x) = n x^{n-1}$. This holds for every real exponent, so the derivative of $1/x = x^{-1}$ is $-1/x^2$.
+- **Constant multiple.** The derivative of $c\,f(x)$ is $c\,f'(x)$.
+- **Sum.** The derivative of $f(x) + g(x)$ is $f'(x) + g'(x)$.
+
+### Why engineers care: the bottom of a curve
+
+At the lowest point of a smooth curve, the curve is flat. Going downhill has stopped and going uphill hasn't started. So the derivative there is zero.
+
+::: {#thm-first-order}
+## First and second derivative test
+
+Suppose $f$ is smooth on an open interval. If $x^*$ is a lowest or highest point of $f$ on that interval, then $f'(x^*) = 0$. If also $f''(x^*) > 0$, where $f''$ is the derivative of $f'$, then $x^*$ is a local minimum. If $f''(x^*) < 0$, it is a local maximum.
+:::
+
+::: {#exm-cost-minimum}
+## The lowest point of a cost curve
+
+A cell's cost per hour depends on its batch size $x$. A larger batch raises storage cost by \$2 per unit, and it spreads a \$200 setup over more units.
+
+$$
+C(x) = 2x + \frac{200}{x}, \qquad x > 0
+$$
+
+Differentiate with the three rules, set the result to zero, and solve.
+
+$$
+C'(x) = 2 - \frac{200}{x^2} = 0 \quad\Rightarrow\quad x^2 = 100 \quad\Rightarrow\quad x^* = 10
+$$
+
+The second derivative is $C''(x) = 400/x^3$, which is positive for every $x > 0$, so this is a minimum. The lowest cost is $C(10) = 20 + 20 = \$40$. *Check with nearby values:* $C(8) = 16 + 25 = \$41$ and $C(12.5) = 25 + 16 = \$41$. Both are higher, as they must be.
+
+Notice that at the best batch size the two parts of the cost are equal, \$20 each. That isn't luck. You'll prove it in @sec-core-optimization.
+:::
+
+::: {.callout-note title="Going deeper: why the derivative is zero at a minimum" collapse="true"}
+Suppose $x^*$ is a minimum on an open interval, so $f(x^* + h) \ge f(x^*)$ for every small $h$. For $h > 0$ the ratio $\dfrac{f(x^*+h) - f(x^*)}{h}$ is at least 0, so its limit is at least 0. For $h < 0$ the same ratio is at most 0, because a non-negative number is divided by a negative one, so its limit is at most 0. The derivative is a single number that is both $\ge 0$ and $\le 0$. It must be 0. Your calculus course calls this Fermat's theorem [@strang2016].
+:::
+
+## Many equations at once: vectors and matrices
+
+Real systems have many variables. A [vector]{.term} is an ordered list of numbers, and a [matrix]{.term} is a rectangular table of numbers. They let you write many equations as one.
+
+Suppose a shop makes $x$ chairs and $y$ tables each week. A chair needs 1 hour of assembly and 1 hour of cutting. A table needs 1 hour of assembly and 2 hours of cutting. The hours used are
+
+$$
+\begin{aligned}
+\text{assembly: } & 1x + 1y \\
+\text{cutting: } & 1x + 2y
+\end{aligned}
+\qquad\text{or}\qquad
+\underbrace{\begin{bmatrix} 1 & 1 \\ 1 & 2 \end{bmatrix}}_{A}
+\underbrace{\begin{bmatrix} x \\ y \end{bmatrix}}_{\mathbf{x}}
+= A\mathbf{x} .
+$$
+
+Each row of the matrix $A$ is one resource, and each column is one product. To multiply a matrix by a vector, take each row, multiply its entries by the matching entries of the vector, and add.
+
+::: {#exm-linear-system}
+## Using every available hour
+
+The shop has 12 assembly hours and 20 cutting hours. Which plan uses all of both? Solve the [system of linear equations]{.term key="system-of-linear-equations"} $A\mathbf{x} = \mathbf{b}$ with $\mathbf{b} = (12, 20)$.
+
+$$
+\begin{aligned}
+x + y &= 12 \\
+x + 2y &= 20
+\end{aligned}
+$$
+
+Subtract the first equation from the second to eliminate $x$. That leaves $y = 8$. Put it back into the first equation to get $x = 4$. *Check:* $4 + 8 = 12$ and $4 + 2(8) = 20$. Both hold.
+
+The plan $(4, 8)$ will come back in @sec-core-optimization, where it turns out to be the most profitable plan the shop can run.
+:::
+
+The same notation holds a data set. If you measure $p$ quantities on each of $n$ parts, the data form an $n \times p$ matrix with one row per part and one column per quantity. Statistics (@sec-core-statistics) and machine learning (@sec-core-ml) both start from that table.
+
+{{< colab core_math_models.ipynb title="Mathematical models in Python: units, growth, series, and slopes" >}}
+
+::: {.activity title="Model your commute (15 minutes, pairs)"}
+You want to know whether an annual campus parking permit is worth buying.
+
+1. Name the **decision**. Then list the **variables**, the **parameters** you would need to look up, and two **assumptions**.
+2. Write the yearly cost of each option as a function of the number of days you drive to campus. What type of function is each one?
+3. Find the break-even number of days. Check the units of your answer.
+4. Which assumption, if it were wrong, would change your decision? Tell another pair.
+:::
+
+## Key takeaways
+
+- A model is made of **variables, parameters, relationships, and assumptions**. State the assumptions next to the result.
+- **Units** must balance. Check them before you trust any formula or number.
+- **Linear** models add a fixed amount per step, **exponential** models multiply by a fixed amount per step, and **power** models raise the input to a fixed exponent. A **logarithm** solves for an exponent.
+- The **geometric series** $1 + r + \cdots + r^{n-1} = (1 - r^n)/(1 - r)$ is the source of the interest factors in engineering economics and of the waiting line formulas in queueing.
+- The **derivative** is a rate of change. It is zero at the bottom of a smooth cost curve, and that is how best values are found.
+- **Matrix notation** $A\mathbf{x} = \mathbf{b}$ writes many linear equations as one.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **A formula for the time between orders is $T = Q/D$, with $Q$ in units and $D$ in units per year. What are the units of $T$? With $Q = 100$ and $D = 1{,}200$, how often do you order?**
+   *Units divided by units per year gives years. $T = 100/1{,}200 = 1/12$ year, so you order once a month.*
+
+2. **A product has a fixed cost of \$45,000, sells for \$60, and has a variable cost of \$35 per unit. Find the break-even quantity.**
+   *$x_{BE} = 45{,}000 / (60 - 35) = 1{,}800$ units.*
+
+3. **A job follows a 90% learning curve and the first unit takes 50 minutes. How long does the fourth unit take?**
+   *Four is two doublings, so $50 \times 0.9 \times 0.9 = 40.5$ minutes. The formula gives the same value, $50 \times 4^{\log_2 0.9} = 40.5$.*
+
+4. **Use @thm-geometric to find $1 + 2 + 4 + \cdots + 2^{9}$.**
+   *Here $r = 2$ and $n = 10$, so the sum is $(1 - 2^{10})/(1 - 2) = 1{,}023$.*
+
+5. **Find the present worth of \$2,000 a year for 5 years at 8%.**
+   *$(P/A, 8\%, 5) = (1.08^5 - 1)/(0.08 \times 1.08^5) = 3.9927$, so $P = 2{,}000 \times 3.9927 = \$7{,}985.42$.*
+
+6. **Find the value of $x > 0$ that minimizes $C(x) = 5x + 80/x$, and the minimum cost.**
+   *$C'(x) = 5 - 80/x^2 = 0$ gives $x^* = 4$. $C''(x) = 160/x^3 > 0$, so it is a minimum. $C(4) = 20 + 20 = 40$.*
+
+7. **Solve $2x + y = 20$ and $x + y = 12$.**
+   *Subtract the second equation from the first to get $x = 8$, then $y = 4$.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **Calculus.** OpenStax *Calculus Volume 1* is a free textbook. Chapters 3 and 4 cover derivatives and finding maxima and minima [@strang2016].
+- **Models in industrial engineering.** Hopp and Spearman's *Factory Physics* shows how a few simple models explain how production systems behave, and it discusses the EOQ model and its assumptions at length [@hopp2008].
+- **The first inventory model.** Harris's 1913 article is three pages long and readable today [@harris1913]. Erlenkotter tells the history of the article and its author [@erlenkotter1990].
+- **Learning curves.** Wright's 1936 paper is the original source [@wright1936].
+- **Interest factors.** Newnan and coauthors derive all six standard factors from the geometric series [@newnan2020].
+- **Models and their limits.** Box's essay is the source of the line about all models being wrong [@box1979].

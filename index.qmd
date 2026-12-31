@@ -46,6 +46,12 @@ That gives the book two threads. **The profession** covers what IMEs do, where t
 :::
 
 ::: {}
+[]{.bi .bi-calculator}
+
+**The mathematics, shown.** The formulas the chapters use are derived in [The Quantitative Core](core/index.qmd): the assumptions, a proof or a reason, and a worked example you can check by hand.
+:::
+
+::: {}
 []{.bi .bi-bookmark-check}
 
 **References.** Every claim is linked to a source. The full list is in [References](references.qmd).

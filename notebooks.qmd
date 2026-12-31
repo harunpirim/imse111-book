@@ -21,3 +21,18 @@ Click **Download .ipynb** instead and open the file in [Jupyter](https://jupyter
 | -- | Template for new notebooks | {{< colab _template.ipynb style="badge" >}} |
 
 : Companion notebooks {.striped}
+
+## Quantitative Core notebooks
+
+These go with the chapters of [The Quantitative Core](core/index.qmd). Each one recomputes the worked examples of its chapter, then asks you to change the numbers and see what happens.
+
+| Chapter | Notebook | Open |
+|:--------|:---------|:-----|
+| [Mathematical Modeling](core/math-models.qmd) | Mathematical models in Python: units, growth, series, and slopes | {{< colab core_math_models.ipynb style="badge" >}} |
+| [Probability](core/probability.qmd) | Probability by simulation: Bayes, distributions, and the central limit theorem | {{< colab core_probability.ipynb style="badge" >}} |
+| [Statistics](core/statistics.qmd) | Statistics in Python: confidence intervals, control limits, and least squares | {{< colab core_statistics.ipynb style="badge" >}} |
+| [Optimization](core/optimization.qmd) | Optimization in Python: the EOQ curve, a linear program, and a route heuristic | {{< colab core_optimization.ipynb style="badge" >}} |
+| [Operations Research Models](core/or-models.qmd) | OR models in Python: simulate a queue, a newsvendor, and a project | {{< colab core_or_models.ipynb style="badge" >}} |
+| [Machine Learning](core/machine-learning.qmd) | Machine learning from scratch: gradient descent, overfitting, and a classifier | {{< colab core_machine_learning.ipynb style="badge" >}} |
+
+: Notebooks for the Quantitative Core {.striped}
