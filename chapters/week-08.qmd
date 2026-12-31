@@ -28,3 +28,14 @@ These lecture notes will be written from the instructor's Week 8 draft. The topi
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 8 notes will draw on.
+
+- **Lean and waste.** Ohno named seven wastes [@ohno1988]. Later authors added an eighth, unused employee creativity [@liker2021]. *Lean Thinking* turned the Toyota system into five general principles [@womack1996].
+- **What counts as lean.** Shah and Ward define lean production and how to measure it [@shah2007]. Holweg traces where the idea came from [@holweg2007].
+- **Value stream maps.** *Learning to See* is the workbook that set the standard symbols [@rother1999].
+- **Kanban and just-in-time.** See the 1977 paper by Toyota managers [@sugimori1977].
+- **5S.** Gapp, Fisher, and Kobayashi study how 5S works as a management system in Japanese firms [@gapp2008].
+- **Kaizen, PDCA, and root causes.** Imai introduced kaizen to Western readers [@imai1986]. Deming presents the improvement cycle [@deming1986]. Ishikawa explains the cause-and-effect diagram that carries his name [@ishikawa1985]. Ohno describes asking "why" five times to reach a root cause [@ohno1988].

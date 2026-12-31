@@ -28,3 +28,12 @@ These lecture notes will be written from the instructor's Week 3 draft. The topi
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 3 notes will draw on.
+
+- **Jobs, pay, and outlook.** The Occupational Outlook Handbook gives current employment, pay, and ten-year projections [@bls2026ie].
+- **What the profession covers.** The IISE Body of Knowledge lists the field's knowledge areas [@iise-definition]. Two handbooks survey the practice of the field [@salvendy2001; @bidanda2022].
+- **Your degree.** ABET's program criteria say what every accredited industrial engineering curriculum must include [@abet2026criteria]. The NDSU catalog describes the IMSE courses [@ndsu-catalog-ime].
+- **Licensure.** The FE Industrial and Systems exam specification lists the topics on the first licensing exam [@ncees2020fe]. The NSPE Code of Ethics sets out a licensed engineer's duties [@nspe2019code].

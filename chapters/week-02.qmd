@@ -29,3 +29,13 @@ These lecture notes will be written from the instructor's Week 2 draft. The topi
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 2 notes will draw on.
+
+- **Scientific management.** Taylor's own statement of his method is short and readable [@taylor1911]. Kanigel's biography puts it in context [@kanigel1997].
+- **Motion and time study.** The Gilbreths describe motion study in their own words [@gilbreth1917] and introduce the process chart in a 1921 paper [@gilbreth1921].
+- **Mass production.** Hounshell traces how American manufacturing moved from interchangeable parts to Ford's moving assembly line [@hounshell1984].
+- **Toyota.** Ohno explains the Toyota Production System as its architect [@ohno1988]. An early journal account in English came from Toyota managers [@sugimori1977]. *The Machine That Changed the World* reported the worldwide auto study that made "lean production" a common term [@womack1990], and Holweg tells the story of that research [@holweg2007].
+- **Industry 4.0.** The term spread from a German national report [@kagermann2013]. For a short definition see @lasi2014, and for a review of the technologies see @xu2018industry.

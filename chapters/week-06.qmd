@@ -28,10 +28,19 @@ These lecture notes will be written from the instructor's Week 6 draft. The topi
 ## Play: Lift Lab
 
 ::: {.callout-tip title="Play: Lift Lab (10 to 15 min)" icon="false"}
-Is this lift safe? Redesign a lifting job until its [Lifting Index]{.term} is 1 or less, for as little money as you can. The game uses the [NIOSH lifting equation]{.term} [@waters1994niosh; @niosh2021rnle] and shows how reach, height, twisting, pace, and grip each shrink the [recommended weight limit]{.term}. The 2021 revision of the NIOSH manual supersedes the 1994 edition, but the lifting equation itself is unchanged.
+Is this lift safe? Redesign a lifting job until its [Lifting Index]{.term} is 1 or less, for as little money as you can. The game uses the [NIOSH lifting equation]{.term} [@waters1993; @waters1994niosh; @niosh2021rnle] and shows how reach, height, twisting, pace, and grip each shrink the [recommended weight limit]{.term}. The 2021 revision of the NIOSH manual supersedes the 1994 edition, but the lifting equation itself is unchanged.
 
 {{< game lift-lab title="Lift Lab" height="820" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 6 notes will draw on.
+
+- **Methods engineering and standard time.** The standard textbook is @freivalds2013. Taylor's account of time study is in @taylor1911.
+- **Ergonomics.** Dul and colleagues define the field and its two goals, well-being and performance [@dul2012]. For a textbook, see @lee2017designing.
+- **The lifting equation (Lift Lab).** The peer-reviewed paper explains how the revised equation was built [@waters1993]. The applications manual gives the tables and worked examples [@waters1994niosh; @niosh2021rnle].
+- **Human error and error-proof design.** Norman explains why people make mistakes with badly designed things [@norman2013]. Reason classifies the kinds of human error [@reason1990]. Shingo describes poka-yoke, devices that make a mistake impossible or obvious [@shingo1986].

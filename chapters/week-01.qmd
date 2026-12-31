@@ -20,10 +20,10 @@ By the end of this week you should be able to:
 4. Find the bottleneck of a simple process and estimate its maximum throughput.
 :::
 
-::: {.story title="The engineer who redesigned the kitchen" source="https://www.americanhistory.si.edu/ontime/saving/kitchen.html" source-title="Smithsonian National Museum of American History"}
+::: {.story title="The engineer who redesigned the kitchen" source="https://americanhistory.si.edu/ontime/saving/kitchen.html" source-title="Smithsonian National Museum of American History"}
 Lillian Gilbreth began her career studying factory and office work with her husband, Frank. Using film and multiple-exposure photographs, the couple broke jobs down into elemental motions they called [therbligs]{.term}, and then eliminated the wasted ones. After Frank died in 1924, Lillian applied the same [motion study]{.term} methods to housework [@smithsonian-gilbreth].
 
-In the kitchen she placed the stove and counter side by side, put food storage above and pans below, and kept the refrigerator a step away. Cooks could then work in a tight loop instead of walking back and forth across the room [@sciam2023gilbreth]. If your kitchen has an L-, U-, or galley-shaped work area, you are living with her ideas.
+In the kitchen she placed the stove and counter side by side, put food storage above and pans below, and kept the refrigerator a step away. Cooks could then work in a tight loop instead of walking back and forth across the room. Her layout was the basis for what kitchen designers later called the work triangle [@sciam2023gilbreth]. If your stove, sink, and refrigerator sit a few steps apart, you are living with her ideas. Historians have studied this work in detail [@graham1999; @lancaster2004].
 
 **Why it matters:** IE isn't only about factories. Wherever people do work, there's a system that can be studied and improved.
 :::
@@ -38,7 +38,7 @@ The Institute of Industrial and Systems Engineers (IISE) gives the field's class
 
 The key word is [system]{.term}. A hospital emergency department, an Amazon fulfillment center, and a combine assembly line are all systems. Each one transforms inputs into outputs through a series of steps, and each can be made safer, faster, cheaper, or more humane. An industrial engineer practices [systems thinking]{.term}, which means asking how a change in one place ripples through the whole system.
 
-[Manufacturing engineering]{.term} is the closely related discipline that focuses on the *processes and equipment* that physically make products: machining, molding, welding, [additive manufacturing]{.term}, and [automation]{.term}. At NDSU, the two fields share a department because modern production needs both. Someone has to design the process, and someone has to design the system it runs in.
+[Manufacturing engineering]{.term} is the closely related discipline that focuses on the *processes and equipment* that physically make products: machining, molding, welding, [additive manufacturing]{.term}, and [automation]{.term} [@groover2019]. At NDSU, the two fields share a department because modern production needs both. Someone has to design the process, and someone has to design the system it runs in.
 
 | | Industrial engineering | Manufacturing engineering |
 |:--|:--|:--|
@@ -47,7 +47,7 @@ The key word is [system]{.term}. A hospital emergency department, an Amazon fulf
 | **Example tools** | Process maps, simulation, statistics, optimization | CAD/CAM, [CNC]{.term} programming, process planning |
 | **Works in** | Factories, hospitals, logistics, finance, government | Factories, suppliers, equipment builders |
 
-: Two closely related fields {#tbl-ie-vs-me .striped}
+: Two closely related fields. The comparison is the authors' summary; for fuller treatments see @turner1993 for industrial engineering and @groover2019 for manufacturing. {#tbl-ie-vs-me .striped}
 
 ## Where IMEs work
 
@@ -57,6 +57,8 @@ Because every organization runs on processes, IMEs work almost everywhere:
 - **Healthcare.** Reducing patient wait times, scheduling operating rooms, and preventing medication errors.
 - **Logistics and e-commerce.** Designing warehouses, routing delivery fleets, and managing [inventory]{.term}.
 - **Service and government.** Banks, airlines, theme parks, and public agencies all use IEs to improve service.
+
+Manufacturing is still the largest employer. Transportation equipment makers account for 15 percent of industrial engineering jobs, and professional, scientific, and technical services for another 14 percent [@bls2026ie]. The licensing exam for the field shows the same breadth. Its topics include manufacturing and service systems, facilities and supply chains, human factors, quality, and engineering economics [@ncees2020fe].
 
 ::: {.career title="Industrial engineers by the numbers" source="https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm" source-title="U.S. Bureau of Labor Statistics, Occupational Outlook Handbook"}
 According to the U.S. Bureau of Labor Statistics, industrial engineers held about **365,100 jobs** in 2025 and earned a **median annual wage of \$102,440**. Employment is projected to grow **12 percent from 2025 to 2035**, much faster than the average for all occupations [@bls2026ie].
@@ -70,6 +72,8 @@ When an IME looks at a process, a few questions come first:
 - How long does each step take? This is its [cycle time]{.term}.
 - Which step limits the whole system? That step is the [bottleneck]{.term}.
 - How busy is each resource? This is its [utilization]{.term}.
+
+These four measures are the starting point of the science of production flow [@hopp2008]. The idea that one constraint sets the pace of a whole plant reached a wide audience through the novel *The Goal* [@goldratt1984].
 
 ### Worked example: the morning coffee rush
 
@@ -98,7 +102,7 @@ Each step can serve at most $3600 / \text{time per customer}$ people per hour:
 
 The system can never go faster than its slowest step, so **making drinks is the bottleneck** and the cart serves at most 48 customers per hour (@tbl-coffee).
 
-Now suppose 60 customers arrive per hour during the 8 a.m. rush. The [takt time]{.term}, the pace needed to keep up with demand, is
+Now suppose 60 customers arrive per hour during the 8 a.m. rush. The [takt time]{.term}, the pace needed to keep up with demand [@rother1999], is
 
 $$
 \text{Takt time} = \frac{\text{available time}}{\text{demand}} = \frac{3600 \text{ s}}{60 \text{ customers}} = 60 \text{ s per customer}.
@@ -157,4 +161,6 @@ Be ready to share your process map with the class.
 
 - Kanigel's biography of Frederick Taylor tells the story of the birth of [scientific management]{.term} [@kanigel1997].
 - The Gilbreths' own account of motion study is *Applied Motion Study* [@gilbreth1917].
-- The *Handbook of Industrial Engineering* surveys the whole field [@salvendy2001].
+- The *Handbook of Industrial Engineering* surveys the whole field [@salvendy2001]. A more recent handbook is *Maynard's Industrial and Systems Engineering Handbook* [@bidanda2022].
+- *Factory Physics* develops throughput, bottlenecks, and utilization into a full theory of production [@hopp2008]. *The Goal* tells the bottleneck story as a novel [@goldratt1984].
+- For Lillian Gilbreth's household engineering, read Graham's history of her work with homemakers [@graham1999] and Lancaster's biography [@lancaster2004].
