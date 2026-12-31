@@ -45,7 +45,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 | **Lean** | What can we stop doing because it adds no value? | Walking back and forth to find tools |
 | **Systems engineering** | How do all the pieces fit together over the system's whole life? | Planning a new airport terminal |
 
-: The main areas of industrial and manufacturing engineering. Each one exists to answer a practical question. {.striped .responsive}
+: The main areas of industrial and manufacturing systems engineering. Each one exists to answer a practical question. {.striped .responsive}
 
 **What to notice.** Read the middle column as a list of questions you will learn to answer. If one of them sounds interesting, that area may be your specialty.
 
