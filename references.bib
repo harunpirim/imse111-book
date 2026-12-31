@@ -1,6 +1,14 @@
 % ============================================================
 % IMSE 111 references
 % Cite in text with [@key] or @key. Group: books, articles, web.
+%
+% Rules (see "Citation standard" in AGENTS.md):
+%   - Every entry was checked against a registry or the publisher.
+%     Journal articles and chapters carry a DOI that resolves at Crossref.
+%     Books carry edition, publisher, and year.
+%     Web sources carry url and urldate (the day the page was last read).
+%   - Keys are firstauthorYEAR, plus a short word when two would collide.
+%   - Run `python3 scripts/check_citations.py` before committing.
 % ============================================================
 
 % ---------- Foundational books ----------
@@ -63,10 +71,208 @@
 
 @book{kanigel1997,
   author    = {Kanigel, Robert},
-  title     = {The One Best Way: Frederick Winslow Taylor and the Enigma of Efficiency},
+  title     = {The One Best Way: {Frederick Winslow Taylor} and the Enigma of Efficiency},
   publisher = {Viking},
   address   = {New York},
   year      = {1997}
+}
+
+@book{hounshell1984,
+  author    = {Hounshell, David A.},
+  title     = {From the {American} System to Mass Production, 1800--1932: The Development of Manufacturing Technology in the {United States}},
+  publisher = {Johns Hopkins University Press},
+  address   = {Baltimore, MD},
+  year      = {1984},
+  doi       = {10.56021/9780801829758}
+}
+
+@book{lancaster2004,
+  author    = {Lancaster, Jane},
+  title     = {Making Time: {Lillian Moller Gilbreth}, a Life Beyond ``{Cheaper} by the Dozen''},
+  publisher = {Northeastern University Press},
+  address   = {Boston, MA},
+  year      = {2004}
+}
+
+@book{shewhart1931,
+  author    = {Shewhart, Walter A.},
+  title     = {Economic Control of Quality of Manufactured Product},
+  publisher = {D. Van Nostrand},
+  address   = {New York},
+  year      = {1931}
+}
+
+@book{westernelectric1956,
+  author    = {{Western Electric Company}},
+  title     = {Statistical Quality Control Handbook},
+  publisher = {Western Electric Company},
+  address   = {Indianapolis, IN},
+  year      = {1956}
+}
+
+@book{polya1945,
+  author    = {Polya, George},
+  title     = {How to Solve It: A New Aspect of Mathematical Method},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
+  year      = {1945},
+  doi       = {10.1515/9781400828678}
+}
+
+@book{forrester1961,
+  author    = {Forrester, Jay W.},
+  title     = {Industrial Dynamics},
+  publisher = {MIT Press},
+  address   = {Cambridge, MA},
+  year      = {1961}
+}
+
+@book{raiffa1961,
+  author    = {Raiffa, Howard and Schlaifer, Robert},
+  title     = {Applied Statistical Decision Theory},
+  publisher = {Division of Research, Graduate School of Business Administration, Harvard University},
+  address   = {Boston, MA},
+  year      = {1961}
+}
+
+@book{dantzig1963,
+  author    = {Dantzig, George B.},
+  title     = {Linear Programming and Extensions},
+  publisher = {Princeton University Press},
+  address   = {Princeton, NJ},
+  year      = {1963},
+  doi       = {10.1515/9781400884179}
+}
+
+@book{tukey1977,
+  author    = {Tukey, John W.},
+  title     = {Exploratory Data Analysis},
+  publisher = {Addison-Wesley},
+  address   = {Reading, MA},
+  year      = {1977}
+}
+
+@book{ishikawa1985,
+  author     = {Ishikawa, Kaoru},
+  title      = {What Is Total Quality Control? The {Japanese} Way},
+  translator = {Lu, David J.},
+  publisher  = {Prentice-Hall},
+  address    = {Englewood Cliffs, NJ},
+  year       = {1985}
+}
+
+@book{imai1986,
+  author    = {Imai, Masaaki},
+  title     = {Kaizen: The Key to {Japan's} Competitive Success},
+  publisher = {Random House},
+  address   = {New York},
+  year      = {1986}
+}
+
+@book{shingo1986,
+  author    = {Shingo, Shigeo},
+  title     = {Zero Quality Control: Source Inspection and the Poka-Yoke System},
+  publisher = {Productivity Press},
+  year      = {1986}
+}
+
+@book{wced1987,
+  author    = {{World Commission on Environment and Development}},
+  title     = {Our Common Future},
+  publisher = {Oxford University Press},
+  address   = {Oxford},
+  year      = {1987}
+}
+
+@book{reason1990,
+  author    = {Reason, James},
+  title     = {Human Error},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {1990},
+  doi       = {10.1017/CBO9781139062367}
+}
+
+@book{rother1999,
+  author    = {Rother, Mike and Shook, John},
+  title     = {Learning to See: Value Stream Mapping to Add Value and Eliminate Muda},
+  publisher = {Lean Enterprise Institute},
+  address   = {Brookline, MA},
+  year      = {1999}
+}
+
+@book{sterman2000,
+  author    = {Sterman, John D.},
+  title     = {Business Dynamics: Systems Thinking and Modeling for a Complex World},
+  publisher = {Irwin/McGraw-Hill},
+  address   = {Boston, MA},
+  year      = {2000}
+}
+
+@book{tufte2001,
+  author    = {Tufte, Edward R.},
+  title     = {The Visual Display of Quantitative Information},
+  edition   = {2},
+  publisher = {Graphics Press},
+  address   = {Cheshire, CT},
+  year      = {2001}
+}
+
+@book{meadows2008,
+  author    = {Meadows, Donella H.},
+  editor    = {Wright, Diana},
+  title     = {Thinking in Systems: A Primer},
+  publisher = {Chelsea Green Publishing},
+  address   = {White River Junction, VT},
+  year      = {2008}
+}
+
+@book{hastie2009,
+  author    = {Hastie, Trevor and Tibshirani, Robert and Friedman, Jerome},
+  title     = {The Elements of Statistical Learning: Data Mining, Inference, and Prediction},
+  edition   = {2},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2009},
+  doi       = {10.1007/978-0-387-84858-7}
+}
+
+@book{norman2013,
+  author    = {Norman, Don},
+  title     = {The Design of Everyday Things},
+  edition   = {Rev. and expanded ed.},
+  publisher = {Basic Books},
+  address   = {New York},
+  year      = {2013}
+}
+
+@book{alley2013,
+  author    = {Alley, Michael},
+  title     = {The Craft of Scientific Presentations: Critical Steps to Succeed and Critical Errors to Avoid},
+  edition   = {2},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2013},
+  doi       = {10.1007/978-1-4419-8279-7}
+}
+
+@book{toth2014,
+  editor    = {Toth, Paolo and Vigo, Daniele},
+  title     = {Vehicle Routing: Problems, Methods, and Applications},
+  edition   = {2},
+  publisher = {{Society for Industrial and Applied Mathematics}},
+  address   = {Philadelphia, PA},
+  year      = {2014},
+  doi       = {10.1137/1.9781611973594}
+}
+
+@book{knaflic2015,
+  author    = {Knaflic, Cole Nussbaumer},
+  title     = {Storytelling with Data: A Data Visualization Guide for Business Professionals},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2015},
+  doi       = {10.1002/9781119055259}
 }
 
 % ---------- Textbooks ----------
@@ -143,6 +349,221 @@
   year      = {2021}
 }
 
+@book{tompkins2010,
+  author    = {Tompkins, James A. and White, John A. and Bozer, Yavuz A. and Tanchoco, J. M. A.},
+  title     = {Facilities Planning},
+  edition   = {4},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2010}
+}
+
+@book{juran2017,
+  editor    = {Defeo, Joseph A.},
+  title     = {Juran's Quality Handbook: The Complete Guide to Performance Excellence},
+  edition   = {7},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {2017}
+}
+
+@book{lee2017designing,
+  author    = {Lee, John D. and Wickens, Christopher D. and Liu, Yili and Boyle, Linda Ng},
+  title     = {Designing for People: An Introduction to Human Factors Engineering},
+  edition   = {3},
+  publisher = {CreateSpace},
+  address   = {Charleston, SC},
+  year      = {2017}
+}
+
+@book{silver2017,
+  author    = {Silver, Edward A. and Pyke, David F. and Thomas, Douglas J.},
+  title     = {Inventory and Production Management in Supply Chains},
+  edition   = {4},
+  publisher = {CRC Press},
+  address   = {Boca Raton, FL},
+  year      = {2017},
+  doi       = {10.1201/9781315374406}
+}
+
+@book{alley2018,
+  author    = {Alley, Michael},
+  title     = {The Craft of Scientific Writing},
+  edition   = {4},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2018},
+  doi       = {10.1007/978-1-4419-8288-9}
+}
+
+@book{shortle2018,
+  author    = {Shortle, John F. and Thompson, James M. and Gross, Donald and Harris, Carl M.},
+  title     = {Fundamentals of Queueing Theory},
+  edition   = {5},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2018},
+  doi       = {10.1002/9781119453765}
+}
+
+@book{chopra2019,
+  author    = {Chopra, Sunil},
+  title     = {Supply Chain Management: Strategy, Planning, and Operation},
+  edition   = {7},
+  publisher = {Pearson},
+  address   = {New York},
+  year      = {2019}
+}
+
+@book{groover2019automation,
+  author    = {Groover, Mikell P.},
+  title     = {Automation, Production Systems, and Computer-Integrated Manufacturing},
+  edition   = {5},
+  publisher = {Pearson},
+  address   = {New York},
+  year      = {2019}
+}
+
+@book{harris2019ethics,
+  author    = {Harris, Jr., Charles E. and Pritchard, Michael S. and James, Ray W. and Englehardt, Elaine E. and Rabins, Michael J.},
+  title     = {Engineering Ethics: Concepts and Cases},
+  edition   = {6},
+  publisher = {Cengage},
+  address   = {Boston, MA},
+  year      = {2019}
+}
+
+@book{wilke2019,
+  author    = {Wilke, Claus O.},
+  title     = {Fundamentals of Data Visualization: A Primer on Making Informative and Compelling Figures},
+  publisher = {O'Reilly Media},
+  address   = {Sebastopol, CA},
+  year      = {2019},
+  url       = {https://clauswilke.com/dataviz/}
+}
+
+@book{apa2020,
+  author    = {{American Psychological Association}},
+  title     = {Publication Manual of the {American Psychological Association}},
+  edition   = {7},
+  publisher = {American Psychological Association},
+  address   = {Washington, DC},
+  year      = {2020},
+  doi       = {10.1037/0000165-000}
+}
+
+@book{kalpakjian2020,
+  author    = {Kalpakjian, Serope and Schmid, Steven R.},
+  title     = {Manufacturing Engineering and Technology},
+  edition   = {8},
+  publisher = {Pearson},
+  address   = {Hoboken, NJ},
+  year      = {2020}
+}
+
+@book{mayer2020,
+  author    = {Mayer, Richard E.},
+  title     = {Multimedia Learning},
+  edition   = {3},
+  publisher = {Cambridge University Press},
+  address   = {Cambridge},
+  year      = {2020},
+  doi       = {10.1017/9781316941355}
+}
+
+@book{newnan2020,
+  author    = {Newnan, Donald G. and Eschenbach, Ted G. and Lavelle, Jerome P. and Lewis, Neal A.},
+  title     = {Engineering Economic Analysis},
+  edition   = {14},
+  publisher = {Oxford University Press},
+  address   = {New York},
+  year      = {2020}
+}
+
+@book{gibson2021,
+  author    = {Gibson, Ian and Rosen, David and Stucker, Brent and Khorasani, Mahyar},
+  title     = {Additive Manufacturing Technologies},
+  edition   = {3},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2021},
+  doi       = {10.1007/978-3-030-56127-7}
+}
+
+@book{james2021,
+  author    = {James, Gareth and Witten, Daniela and Hastie, Trevor and Tibshirani, Robert},
+  title     = {An Introduction to Statistical Learning: With Applications in {R}},
+  edition   = {2},
+  publisher = {Springer},
+  address   = {New York},
+  year      = {2021},
+  doi       = {10.1007/978-1-0716-1418-1}
+}
+
+@book{liker2021,
+  author    = {Liker, Jeffrey K.},
+  title     = {The {Toyota} Way: 14 Management Principles from the World's Greatest Manufacturer},
+  edition   = {2},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {2021}
+}
+
+@book{markel2021,
+  author    = {Markel, Mike and Selber, Stuart A.},
+  title     = {Technical Communication},
+  edition   = {13},
+  publisher = {Bedford/St. Martin's},
+  address   = {Boston, MA},
+  year      = {2021}
+}
+
+@book{rausand2021,
+  author    = {Rausand, Marvin and Barros, Anne and H{\o}yland, Arnljot},
+  title     = {System Reliability Theory: Models, Statistical Methods, and Applications},
+  edition   = {3},
+  publisher = {Wiley},
+  address   = {Hoboken, NJ},
+  year      = {2021},
+  doi       = {10.1002/9781119373940}
+}
+
+@book{bidanda2022,
+  editor    = {Bidanda, Bopaya},
+  title     = {Maynard's Industrial and Systems Engineering Handbook},
+  edition   = {6},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {2022}
+}
+
+@book{mckinney2022,
+  author    = {McKinney, Wes},
+  title     = {{Python} for Data Analysis: Data Wrangling with pandas, {NumPy}, and {Jupyter}},
+  edition   = {3},
+  publisher = {O'Reilly Media},
+  address   = {Sebastopol, CA},
+  year      = {2022}
+}
+
+@book{park2023,
+  author    = {Park, Chan S.},
+  title     = {Contemporary Engineering Economics},
+  edition   = {7},
+  publisher = {Pearson},
+  address   = {Hoboken, NJ},
+  year      = {2023}
+}
+
+@book{law2024,
+  author    = {Law, Averill M.},
+  title     = {Simulation Modeling and Analysis},
+  edition   = {6},
+  publisher = {McGraw-Hill},
+  address   = {New York},
+  year      = {2024}
+}
+
 % ---------- Journal articles ----------
 
 @article{little1961,
@@ -156,6 +577,792 @@
   doi     = {10.1287/opre.9.3.383}
 }
 
+@article{harris1913,
+  author  = {Harris, Ford W.},
+  title   = {How Many Parts to Make at Once},
+  journal = {Factory, The Magazine of Management},
+  volume  = {10},
+  number  = {2},
+  pages   = {135--136, 152},
+  year    = {1913},
+  doi     = {10.1287/opre.38.6.947},
+  note    = {Reprinted in Operations Research, 38(6), 947--950 (1990); the DOI points to the reprint}
+}
+
+@article{gilbreth1921,
+  author  = {Gilbreth, Frank B. and Gilbreth, Lillian M.},
+  title   = {Process Charts: First Steps in Finding the One Best Way to Do Work},
+  journal = {Transactions of the American Society of Mechanical Engineers},
+  volume  = {43},
+  pages   = {1029--1043},
+  year    = {1921},
+  doi     = {10.1115/1.4058133}
+}
+
+@article{metropolis1949,
+  author  = {Metropolis, Nicholas and Ulam, Stanislaw},
+  title   = {The {Monte Carlo} Method},
+  journal = {Journal of the American Statistical Association},
+  volume  = {44},
+  number  = {247},
+  pages   = {335--341},
+  year    = {1949},
+  doi     = {10.1080/01621459.1949.10483310}
+}
+
+@article{kendall1953,
+  author  = {Kendall, David G.},
+  title   = {Stochastic Processes Occurring in the Theory of Queues and Their Analysis by the Method of the Imbedded {Markov} Chain},
+  journal = {The Annals of Mathematical Statistics},
+  volume  = {24},
+  number  = {3},
+  pages   = {338--354},
+  year    = {1953},
+  doi     = {10.1214/aoms/1177728975}
+}
+
+@article{dantzig1954,
+  author  = {Dantzig, George B. and Fulkerson, D. Ray and Johnson, Selmer M.},
+  title   = {Solution of a Large-Scale Traveling-Salesman Problem},
+  journal = {Journal of the Operations Research Society of America},
+  volume  = {2},
+  number  = {4},
+  pages   = {393--410},
+  year    = {1954},
+  doi     = {10.1287/opre.2.4.393}
+}
+
+@article{salveson1955,
+  author  = {Salveson, M. E.},
+  title   = {The Assembly Line Balancing Problem},
+  journal = {Journal of Industrial Engineering},
+  volume  = {6},
+  number  = {3},
+  pages   = {18--25},
+  year    = {1955}
+}
+
+@article{croes1958,
+  author  = {Croes, G. A.},
+  title   = {A Method for Solving Traveling-Salesman Problems},
+  journal = {Operations Research},
+  volume  = {6},
+  number  = {6},
+  pages   = {791--812},
+  year    = {1958},
+  doi     = {10.1287/opre.6.6.791}
+}
+
+@article{dantzig1959,
+  author  = {Dantzig, George B. and Ramser, John H.},
+  title   = {The Truck Dispatching Problem},
+  journal = {Management Science},
+  volume  = {6},
+  number  = {1},
+  pages   = {80--91},
+  year    = {1959},
+  doi     = {10.1287/mnsc.6.1.80}
+}
+
+@article{malcolm1959,
+  author  = {Malcolm, D. G. and Roseboom, J. H. and Clark, C. E. and Fazar, W.},
+  title   = {Application of a Technique for Research and Development Program Evaluation},
+  journal = {Operations Research},
+  volume  = {7},
+  number  = {5},
+  pages   = {646--669},
+  year    = {1959},
+  doi     = {10.1287/opre.7.5.646}
+}
+
+@article{clark1960,
+  author  = {Clark, Andrew J. and Scarf, Herbert},
+  title   = {Optimal Policies for a Multi-Echelon Inventory Problem},
+  journal = {Management Science},
+  volume  = {6},
+  number  = {4},
+  pages   = {475--490},
+  year    = {1960},
+  doi     = {10.1287/mnsc.6.4.475}
+}
+
+@article{helgeson1961,
+  author  = {Helgeson, W. B. and Birnie, D. P.},
+  title   = {Assembly Line Balancing Using the Ranked Positional Weight Technique},
+  journal = {Journal of Industrial Engineering},
+  volume  = {12},
+  number  = {6},
+  pages   = {394--398},
+  year    = {1961}
+}
+
+@article{kelley1961,
+  author  = {Kelley, Jr., James E.},
+  title   = {Critical-Path Planning and Scheduling: Mathematical Basis},
+  journal = {Operations Research},
+  volume  = {9},
+  number  = {3},
+  pages   = {296--320},
+  year    = {1961},
+  doi     = {10.1287/opre.9.3.296}
+}
+
+@article{kingman1961,
+  author  = {Kingman, J. F. C.},
+  title   = {The Single Server Queue in Heavy Traffic},
+  journal = {Mathematical Proceedings of the Cambridge Philosophical Society},
+  volume  = {57},
+  number  = {4},
+  pages   = {902--904},
+  year    = {1961},
+  doi     = {10.1017/S0305004100036094}
+}
+
+@article{tuckman1965,
+  author  = {Tuckman, Bruce W.},
+  title   = {Developmental Sequence in Small Groups},
+  journal = {Psychological Bulletin},
+  volume  = {63},
+  number  = {6},
+  pages   = {384--399},
+  year    = {1965},
+  doi     = {10.1037/h0022100}
+}
+
+@article{howard1966,
+  author  = {Howard, Ronald A.},
+  title   = {Information Value Theory},
+  journal = {IEEE Transactions on Systems Science and Cybernetics},
+  volume  = {2},
+  number  = {1},
+  pages   = {22--26},
+  year    = {1966},
+  doi     = {10.1109/TSSC.1966.300074}
+}
+
+@article{anscombe1973,
+  author  = {Anscombe, F. J.},
+  title   = {Graphs in Statistical Analysis},
+  journal = {The American Statistician},
+  volume  = {27},
+  number  = {1},
+  pages   = {17--21},
+  year    = {1973},
+  doi     = {10.1080/00031305.1973.10478966}
+}
+
+@article{rosenkrantz1977,
+  author  = {Rosenkrantz, Daniel J. and Stearns, Richard E. and Lewis, II, Philip M.},
+  title   = {An Analysis of Several Heuristics for the Traveling Salesman Problem},
+  journal = {SIAM Journal on Computing},
+  volume  = {6},
+  number  = {3},
+  pages   = {563--581},
+  year    = {1977},
+  doi     = {10.1137/0206041}
+}
+
+@article{sugimori1977,
+  author  = {Sugimori, Y. and Kusunoki, K. and Cho, F. and Uchikawa, S.},
+  title   = {{Toyota} Production System and Kanban System: Materialization of Just-in-Time and Respect-for-Human System},
+  journal = {International Journal of Production Research},
+  volume  = {15},
+  number  = {6},
+  pages   = {553--564},
+  year    = {1977},
+  doi     = {10.1080/00207547708943149}
+}
+
+@article{cleveland1984,
+  author  = {Cleveland, William S. and McGill, Robert},
+  title   = {Graphical Perception: Theory, Experimentation, and Application to the Development of Graphical Methods},
+  journal = {Journal of the American Statistical Association},
+  volume  = {79},
+  number  = {387},
+  pages   = {531--554},
+  year    = {1984},
+  doi     = {10.1080/01621459.1984.10478080}
+}
+
+@article{garvin1984,
+  author  = {Garvin, David A.},
+  title   = {What Does ``Product Quality'' Really Mean?},
+  journal = {Sloan Management Review},
+  volume  = {26},
+  number  = {1},
+  pages   = {25--43},
+  year    = {1984}
+}
+
+@article{nelson1984,
+  author  = {Nelson, Lloyd S.},
+  title   = {The {Shewhart} Control Chart: Tests for Special Causes},
+  journal = {Journal of Quality Technology},
+  volume  = {16},
+  number  = {4},
+  pages   = {237--239},
+  year    = {1984},
+  doi     = {10.1080/00224065.1984.11978921}
+}
+
+@article{champ1987,
+  author  = {Champ, Charles W. and Woodall, William H.},
+  title   = {Exact Results for {Shewhart} Control Charts with Supplementary Runs Rules},
+  journal = {Technometrics},
+  volume  = {29},
+  number  = {4},
+  pages   = {393--399},
+  year    = {1987},
+  doi     = {10.1080/00401706.1987.10488266}
+}
+
+@article{sterman1989,
+  author  = {Sterman, John D.},
+  title   = {Modeling Managerial Behavior: Misperceptions of Feedback in a Dynamic Decision Making Experiment},
+  journal = {Management Science},
+  volume  = {35},
+  number  = {3},
+  pages   = {321--339},
+  year    = {1989},
+  doi     = {10.1287/mnsc.35.3.321}
+}
+
+@article{gopen1990,
+  author  = {Gopen, George D. and Swan, Judith A.},
+  title   = {The Science of Scientific Writing},
+  journal = {American Scientist},
+  volume  = {78},
+  number  = {6},
+  pages   = {550--558},
+  year    = {1990}
+}
+
+@article{waters1993,
+  author  = {Waters, Thomas R. and Putz-Anderson, Vern and Garg, Arun and Fine, Lawrence J.},
+  title   = {Revised {NIOSH} Equation for the Design and Evaluation of Manual Lifting Tasks},
+  journal = {Ergonomics},
+  volume  = {36},
+  number  = {7},
+  pages   = {749--776},
+  year    = {1993},
+  doi     = {10.1080/00140139308967940}
+}
+
+@article{neely1995,
+  author  = {Neely, Andy and Gregory, Mike and Platts, Ken},
+  title   = {Performance Measurement System Design: A Literature Review and Research Agenda},
+  journal = {International Journal of Operations \& Production Management},
+  volume  = {15},
+  number  = {4},
+  pages   = {80--116},
+  year    = {1995},
+  doi     = {10.1108/01443579510083622}
+}
+
+@article{lee1997bullwhip,
+  author  = {Lee, Hau L. and Padmanabhan, V. and Whang, Seungjin},
+  title   = {Information Distortion in a Supply Chain: The Bullwhip Effect},
+  journal = {Management Science},
+  volume  = {43},
+  number  = {4},
+  pages   = {546--558},
+  year    = {1997},
+  doi     = {10.1287/mnsc.43.4.546}
+}
+
+@article{panko1998,
+  author  = {Panko, Raymond R.},
+  title   = {What We Know About Spreadsheet Errors},
+  journal = {Journal of Organizational and End User Computing},
+  volume  = {10},
+  number  = {2},
+  pages   = {15--21},
+  year    = {1998},
+  doi     = {10.4018/joeuc.1998040102}
+}
+
+@article{graham1999,
+  author  = {Graham, Laurel D.},
+  title   = {Domesticating Efficiency: {Lillian Gilbreth's} Scientific Management of Homemakers, 1924--1930},
+  journal = {Signs: Journal of Women in Culture and Society},
+  volume  = {24},
+  number  = {3},
+  pages   = {633--675},
+  year    = {1999},
+  doi     = {10.1086/495368}
+}
+
+@article{woods2000,
+  author  = {Woods, Donald R.},
+  title   = {An Evidence-Based Strategy for Problem Solving},
+  journal = {Journal of Engineering Education},
+  volume  = {89},
+  number  = {4},
+  pages   = {443--459},
+  year    = {2000},
+  doi     = {10.1002/j.2168-9830.2000.tb00551.x}
+}
+
+@article{mentzer2001,
+  author  = {Mentzer, John T. and DeWitt, William and Keebler, James S. and Min, Soonhong and Nix, Nancy W. and Smith, Carlo D. and Zacharia, Zach G.},
+  title   = {Defining Supply Chain Management},
+  journal = {Journal of Business Logistics},
+  volume  = {22},
+  number  = {2},
+  pages   = {1--25},
+  year    = {2001},
+  doi     = {10.1002/j.2158-1592.2001.tb00001.x}
+}
+
+@article{gans2003,
+  author  = {Gans, Noah and Koole, Ger and Mandelbaum, Avishai},
+  title   = {Telephone Call Centers: Tutorial, Review, and Research Prospects},
+  journal = {Manufacturing \& Service Operations Management},
+  volume  = {5},
+  number  = {2},
+  pages   = {79--141},
+  year    = {2003},
+  doi     = {10.1287/msom.5.2.79.16071}
+}
+
+@article{wilson2003,
+  author  = {Wilson, James M.},
+  title   = {{Gantt} Charts: A Centenary Appreciation},
+  journal = {European Journal of Operational Research},
+  volume  = {149},
+  number  = {2},
+  pages   = {430--437},
+  year    = {2003},
+  doi     = {10.1016/S0377-2217(02)00769-5}
+}
+
+@article{herkert2005,
+  author  = {Herkert, Joseph R.},
+  title   = {Ways of Thinking About and Teaching Ethical Problem Solving: Microethics and Macroethics in Engineering},
+  journal = {Science and Engineering Ethics},
+  volume  = {11},
+  number  = {3},
+  pages   = {373--385},
+  year    = {2005},
+  doi     = {10.1007/s11948-005-0006-3}
+}
+
+@article{jonassen2006,
+  author  = {Jonassen, David and Strobel, Johannes and Lee, Chwee Beng},
+  title   = {Everyday Problem Solving in Engineering: Lessons for Engineering Educators},
+  journal = {Journal of Engineering Education},
+  volume  = {95},
+  number  = {2},
+  pages   = {139--151},
+  year    = {2006},
+  doi     = {10.1002/j.2168-9830.2006.tb00885.x}
+}
+
+@article{scholl2006,
+  author  = {Scholl, Armin and Becker, Christian},
+  title   = {State-of-the-Art Exact and Heuristic Solution Procedures for Simple Assembly Line Balancing},
+  journal = {European Journal of Operational Research},
+  volume  = {168},
+  number  = {3},
+  pages   = {666--693},
+  year    = {2006},
+  doi     = {10.1016/j.ejor.2004.07.022}
+}
+
+@article{boysen2007,
+  author  = {Boysen, Nils and Fliedner, Malte and Scholl, Armin},
+  title   = {A Classification of Assembly Line Balancing Problems},
+  journal = {European Journal of Operational Research},
+  volume  = {183},
+  number  = {2},
+  pages   = {674--693},
+  year    = {2007},
+  doi     = {10.1016/j.ejor.2006.10.010}
+}
+
+@article{drira2007,
+  author  = {Drira, Amine and Pierreval, Henri and Hajri-Gabouj, Sonia},
+  title   = {Facility Layout Problems: A Survey},
+  journal = {Annual Reviews in Control},
+  volume  = {31},
+  number  = {2},
+  pages   = {255--267},
+  year    = {2007},
+  doi     = {10.1016/j.arcontrol.2007.04.001}
+}
+
+@article{holweg2007,
+  author  = {Holweg, Matthias},
+  title   = {The Genealogy of Lean Production},
+  journal = {Journal of Operations Management},
+  volume  = {25},
+  number  = {2},
+  pages   = {420--437},
+  year    = {2007},
+  doi     = {10.1016/j.jom.2006.04.001}
+}
+
+@article{hunter2007,
+  author  = {Hunter, John D.},
+  title   = {Matplotlib: A {2D} Graphics Environment},
+  journal = {Computing in Science \& Engineering},
+  volume  = {9},
+  number  = {3},
+  pages   = {90--95},
+  year    = {2007},
+  doi     = {10.1109/MCSE.2007.55}
+}
+
+@article{shah2007,
+  author  = {Shah, Rachna and Ward, Peter T.},
+  title   = {Defining and Developing Measures of Lean Production},
+  journal = {Journal of Operations Management},
+  volume  = {25},
+  number  = {4},
+  pages   = {785--805},
+  year    = {2007},
+  doi     = {10.1016/j.jom.2007.01.019}
+}
+
+@article{gapp2008,
+  author  = {Gapp, Rod and Fisher, Ron and Kobayashi, Kaoru},
+  title   = {Implementing {5S} Within a {Japanese} Context: An Integrated Management System},
+  journal = {Management Decision},
+  volume  = {46},
+  number  = {4},
+  pages   = {565--579},
+  year    = {2008},
+  doi     = {10.1108/00251740810865067}
+}
+
+@article{schroeder2008,
+  author  = {Schroeder, Roger G. and Linderman, Kevin and Liedtke, Charles and Choo, Adrian S.},
+  title   = {{Six Sigma}: Definition and Underlying Theory},
+  journal = {Journal of Operations Management},
+  volume  = {26},
+  number  = {4},
+  pages   = {536--554},
+  year    = {2008},
+  doi     = {10.1016/j.jom.2007.06.007}
+}
+
+@article{atzori2010,
+  author  = {Atzori, Luigi and Iera, Antonio and Morabito, Giacomo},
+  title   = {The {Internet of Things}: A Survey},
+  journal = {Computer Networks},
+  volume  = {54},
+  number  = {15},
+  pages   = {2787--2805},
+  year    = {2010},
+  doi     = {10.1016/j.comnet.2010.05.010}
+}
+
+@article{demast2012,
+  author  = {{de Mast}, Jeroen and Lokkerbol, Joran},
+  title   = {An Analysis of the {Six Sigma} {DMAIC} Method from the Perspective of Problem Solving},
+  journal = {International Journal of Production Economics},
+  volume  = {139},
+  number  = {2},
+  pages   = {604--614},
+  year    = {2012},
+  doi     = {10.1016/j.ijpe.2012.05.035}
+}
+
+@article{dul2012,
+  author  = {Dul, Jan and Bruder, Ralph and Buckle, Peter and Carayon, Pascale and Falzon, Pierre and Marras, William S. and Wilson, John R. and {van der Doelen}, Bas},
+  title   = {A Strategy for Human Factors/Ergonomics: Developing the Discipline and Profession},
+  journal = {Ergonomics},
+  volume  = {55},
+  number  = {4},
+  pages   = {377--395},
+  year    = {2012},
+  doi     = {10.1080/00140139.2012.661087}
+}
+
+@article{garetti2012,
+  author  = {Garetti, Marco and Taisch, Marco},
+  title   = {Sustainable Manufacturing: Trends and Research Challenges},
+  journal = {Production Planning \& Control},
+  volume  = {23},
+  number  = {2--3},
+  pages   = {83--104},
+  year    = {2012},
+  doi     = {10.1080/09537287.2011.591619}
+}
+
+@article{lasi2014,
+  author  = {Lasi, Heiner and Fettke, Peter and Kemper, Hans-Georg and Feld, Thomas and Hoffmann, Michael},
+  title   = {Industry 4.0},
+  journal = {Business \& Information Systems Engineering},
+  volume  = {6},
+  number  = {4},
+  pages   = {239--242},
+  year    = {2014},
+  doi     = {10.1007/s12599-014-0334-4}
+}
+
+@article{rougier2014,
+  author  = {Rougier, Nicolas P. and Droettboom, Michael and Bourne, Philip E.},
+  title   = {Ten Simple Rules for Better Figures},
+  journal = {PLoS Computational Biology},
+  volume  = {10},
+  number  = {9},
+  pages   = {e1003833},
+  year    = {2014},
+  doi     = {10.1371/journal.pcbi.1003833}
+}
+
+@article{wickham2014,
+  author  = {Wickham, Hadley},
+  title   = {Tidy Data},
+  journal = {Journal of Statistical Software},
+  volume  = {59},
+  number  = {10},
+  pages   = {1--23},
+  year    = {2014},
+  doi     = {10.18637/jss.v059.i10}
+}
+
+@article{arnold2015,
+  author  = {Arnold, Ross D. and Wade, Jon P.},
+  title   = {A Definition of Systems Thinking: A Systems Approach},
+  journal = {Procedia Computer Science},
+  volume  = {44},
+  pages   = {669--678},
+  year    = {2015},
+  doi     = {10.1016/j.procs.2015.03.050}
+}
+
+@article{wuest2016,
+  author  = {Wuest, Thorsten and Weimer, Daniel and Irgens, Christopher and Thoben, Klaus-Dieter},
+  title   = {Machine Learning in Manufacturing: Advantages, Challenges, and Applications},
+  journal = {Production \& Manufacturing Research},
+  volume  = {4},
+  number  = {1},
+  pages   = {23--45},
+  year    = {2016},
+  doi     = {10.1080/21693277.2016.1192517}
+}
+
+@article{geissdoerfer2017,
+  author  = {Geissdoerfer, Martin and Savaget, Paulo and Bocken, Nancy M. P. and Hultink, Erik Jan},
+  title   = {The Circular Economy: A New Sustainability Paradigm?},
+  journal = {Journal of Cleaner Production},
+  volume  = {143},
+  pages   = {757--768},
+  year    = {2017},
+  doi     = {10.1016/j.jclepro.2016.12.048}
+}
+
+@article{kirchherr2017,
+  author  = {Kirchherr, Julian and Reike, Denise and Hekkert, Marko},
+  title   = {Conceptualizing the Circular Economy: An Analysis of 114 Definitions},
+  journal = {Resources, Conservation and Recycling},
+  volume  = {127},
+  pages   = {221--232},
+  year    = {2017},
+  doi     = {10.1016/j.resconrec.2017.09.005}
+}
+
+@article{broman2018,
+  author  = {Broman, Karl W. and Woo, Kara H.},
+  title   = {Data Organization in Spreadsheets},
+  journal = {The American Statistician},
+  volume  = {72},
+  number  = {1},
+  pages   = {2--10},
+  year    = {2018},
+  doi     = {10.1080/00031305.2017.1375989}
+}
+
+@article{kritzinger2018,
+  author  = {Kritzinger, Werner and Karner, Matthias and Traar, Georg and Henjes, Jan and Sihn, Wilfried},
+  title   = {Digital Twin in Manufacturing: A Categorical Literature Review and Classification},
+  journal = {IFAC-PapersOnLine},
+  volume  = {51},
+  number  = {11},
+  pages   = {1016--1022},
+  year    = {2018},
+  doi     = {10.1016/j.ifacol.2018.08.474}
+}
+
+@article{kusiak2018,
+  author  = {Kusiak, Andrew},
+  title   = {Smart Manufacturing},
+  journal = {International Journal of Production Research},
+  volume  = {56},
+  number  = {1--2},
+  pages   = {508--517},
+  year    = {2018},
+  doi     = {10.1080/00207543.2017.1351644}
+}
+
+@article{xu2018industry,
+  author  = {Xu, Li Da and Xu, Eric L. and Li, Ling},
+  title   = {Industry 4.0: State of the Art and Future Trends},
+  journal = {International Journal of Production Research},
+  volume  = {56},
+  number  = {8},
+  pages   = {2941--2962},
+  year    = {2018},
+  doi     = {10.1080/00207543.2018.1444806}
+}
+
+@article{carvalho2019,
+  author  = {Carvalho, Thyago P. and Soares, Fabr{\'i}zzio A. A. M. N. and Vita, Roberto and Francisco, Roberto da P. and Basto, Jo{\~a}o P. and Alcal{\'a}, Symone G. S.},
+  title   = {A Systematic Literature Review of Machine Learning Methods Applied to Predictive Maintenance},
+  journal = {Computers \& Industrial Engineering},
+  volume  = {137},
+  pages   = {106024},
+  year    = {2019},
+  doi     = {10.1016/j.cie.2019.106024}
+}
+
+@article{tao2019,
+  author  = {Tao, Fei and Zhang, He and Liu, Ang and Nee, A. Y. C.},
+  title   = {Digital Twin in Industry: State-of-the-Art},
+  journal = {IEEE Transactions on Industrial Informatics},
+  volume  = {15},
+  number  = {4},
+  pages   = {2405--2415},
+  year    = {2019},
+  doi     = {10.1109/TII.2018.2873186}
+}
+
+@article{crameri2020,
+  author  = {Crameri, Fabio and Shephard, Grace E. and Heron, Philip J.},
+  title   = {The Misuse of Colour in Science Communication},
+  journal = {Nature Communications},
+  volume  = {11},
+  pages   = {5444},
+  year    = {2020},
+  doi     = {10.1038/s41467-020-19160-7}
+}
+
+@article{harris2020numpy,
+  author  = {Harris, Charles R. and Millman, K. Jarrod and {van der Walt}, St{\'e}fan J. and Gommers, Ralf and Virtanen, Pauli and Cournapeau, David and Wieser, Eric and Taylor, Julian and Berg, Sebastian and Smith, Nathaniel J. and others},
+  title   = {Array Programming with {NumPy}},
+  journal = {Nature},
+  volume  = {585},
+  number  = {7825},
+  pages   = {357--362},
+  year    = {2020},
+  doi     = {10.1038/s41586-020-2649-2}
+}
+
+@article{virtanen2020scipy,
+  author  = {Virtanen, Pauli and Gommers, Ralf and Oliphant, Travis E. and Haberland, Matt and Reddy, Tyler and Cournapeau, David and Burovski, Evgeni and Peterson, Pearu and Weckesser, Warren and Bright, Jonathan and others},
+  title   = {{SciPy} 1.0: Fundamental Algorithms for Scientific Computing in {Python}},
+  journal = {Nature Methods},
+  volume  = {17},
+  number  = {3},
+  pages   = {261--272},
+  year    = {2020},
+  doi     = {10.1038/s41592-019-0686-2}
+}
+
+% ---------- Chapters and conference papers ----------
+
+@inproceedings{kelley1959,
+  author    = {Kelley, Jr., James E. and Walker, Morgan R.},
+  title     = {Critical-Path Planning and Scheduling},
+  booktitle = {Papers Presented at the December 1--3, 1959, Eastern Joint {IRE-AIEE-ACM} Computer Conference},
+  pages     = {160--173},
+  publisher = {Association for Computing Machinery},
+  address   = {New York},
+  year      = {1959},
+  doi       = {10.1145/1460299.1460318}
+}
+
+@inproceedings{mckinney2010,
+  author    = {McKinney, Wes},
+  title     = {Data Structures for Statistical Computing in {Python}},
+  booktitle = {Proceedings of the 9th {Python} in Science Conference},
+  pages     = {56--61},
+  year      = {2010},
+  doi       = {10.25080/Majora-92bf1922-00a}
+}
+
+@incollection{kluyver2016,
+  author    = {Kluyver, Thomas and Ragan-Kelley, Benjamin and P{\'e}rez, Fernando and Granger, Brian and Bussonnier, Matthias and Frederic, Jonathan and Kelley, Kyle and Hamrick, Jessica and Grout, Jason and Corlay, Sylvain and others},
+  title     = {{Jupyter} Notebooks: A Publishing Format for Reproducible Computational Workflows},
+  booktitle = {Positioning and Power in Academic Publishing: Players, Agents and Agendas},
+  editor    = {Loizides, Fernando and Schmidt, Birgit},
+  pages     = {87--90},
+  publisher = {IOS Press},
+  address   = {Amsterdam},
+  year      = {2016},
+  doi       = {10.3233/978-1-61499-649-1-87}
+}
+
+@incollection{grieves2017,
+  author    = {Grieves, Michael and Vickers, John},
+  title     = {Digital Twin: Mitigating Unpredictable, Undesirable Emergent Behavior in Complex Systems},
+  booktitle = {Transdisciplinary Perspectives on Complex Systems},
+  editor    = {Kahlen, Franz-Josef and Flumerfelt, Shannon and Alves, Anabela},
+  pages     = {85--113},
+  publisher = {Springer},
+  address   = {Cham},
+  year      = {2017},
+  doi       = {10.1007/978-3-319-38756-7_4}
+}
+
+% ---------- Standards, codes, and reports ----------
+
+@techreport{kagermann2013,
+  author      = {Kagermann, Henning and Wahlster, Wolfgang and Helbig, Johannes},
+  title       = {Recommendations for Implementing the Strategic Initiative {INDUSTRIE} 4.0: Final Report of the {Industrie} 4.0 Working Group},
+  institution = {{Forschungsunion and acatech, National Academy of Science and Engineering}},
+  year        = {2013},
+  url         = {https://en.acatech.de/publication/recommendations-for-implementing-the-strategic-initiative-industrie-4-0-final-report-of-the-industrie-4-0-working-group/},
+  urldate     = {2026-12-30}
+}
+
+@techreport{breque2021,
+  author      = {Breque, Maija and De Nul, Lars and Petridis, Athanasios},
+  title       = {Industry 5.0: Towards a Sustainable, Human-Centric and Resilient {European} Industry},
+  institution = {{European Commission, Directorate-General for Research and Innovation}},
+  address     = {Luxembourg},
+  year        = {2021},
+  doi         = {10.2777/308407}
+}
+
+@misc{isoastm52900,
+  author       = {{International Organization for Standardization} and {ASTM International}},
+  title        = {Additive Manufacturing: General Principles: Fundamentals and Vocabulary},
+  howpublished = {ISO/ASTM 52900:2021, 2nd edition},
+  year         = {2021},
+  url          = {https://www.iso.org/standard/74514.html},
+  urldate      = {2026-12-30}
+}
+
+@misc{nspe2019code,
+  author       = {{National Society of Professional Engineers}},
+  title        = {{NSPE} Code of Ethics for Engineers},
+  howpublished = {As revised July 2019},
+  year         = {2019},
+  url          = {https://www.nspe.org/career-growth/nspe-code-ethics-engineers},
+  urldate      = {2026-12-30}
+}
+
+@misc{ncees2020fe,
+  author       = {{National Council of Examiners for Engineering and Surveying}},
+  title        = {Fundamentals of Engineering ({FE}) Industrial and Systems {CBT} Exam Specifications},
+  howpublished = {Effective beginning with the July 2020 examinations},
+  year         = {2020},
+  url          = {https://ncees.org/wp-content/uploads/2022/09/FE-Industrial-and-Systems-CBT-specs.pdf},
+  urldate      = {2026-12-30}
+}
+
+@misc{abet2026criteria,
+  author       = {{ABET Engineering Accreditation Commission}},
+  title        = {2026--2027 Criteria for Accrediting Engineering Programs},
+  howpublished = {ABET},
+  year         = {2026},
+  url          = {https://www.abet.org/2026-2027_eac_criteria},
+  urldate      = {2026-12-30}
+}
+
 % ---------- Web sources (stories, data, definitions) ----------
 
 @misc{bls2026ie,
@@ -164,40 +1371,41 @@
   howpublished = {Occupational Outlook Handbook},
   year         = {2026},
   url          = {https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm},
-  urldate      = {2026-10-12}
+  urldate      = {2026-12-30}
 }
 
 @misc{iise-definition,
   author  = {{Institute of Industrial and Systems Engineers}},
   title   = {Industrial and Systems Engineering Body of Knowledge},
   url     = {https://www.iise.org/Details.aspx?id=43631},
-  urldate = {2026-10-12}
+  urldate = {2026-12-30}
 }
 
 @misc{smithsonian-gilbreth,
   author  = {{National Museum of American History}},
-  title   = {On Time: Saving Time: Lillian Gilbreth's Kitchen},
-  url     = {https://www.americanhistory.si.edu/ontime/saving/kitchen.html},
-  urldate = {2026-10-12}
+  title   = {On Time: Saving Time},
+  howpublished = {Online exhibition, Smithsonian Institution},
+  url     = {https://americanhistory.si.edu/ontime/saving/kitchen.html},
+  urldate = {2026-12-30}
 }
 
 @misc{sciam2023gilbreth,
   author  = {Hafner, Katie and Mayer, Johanna},
   title   = {This Efficiency-Obsessed Psychologist (and Mother of 11) Revolutionized Kitchen Design},
-  journal = {Scientific American},
+  howpublished = {Lost Women of Science podcast transcript, Scientific American},
   year    = {2023},
   month   = {9},
   day     = {21},
   url     = {https://www.scientificamerican.com/article/this-efficiency-obsessed-psychologist-and-mother-of-11-revolutionized-kitchen-design/},
-  urldate = {2026-10-12}
+  urldate = {2026-12-30}
 }
 
-@misc{ndsu-catalog-ime,
+@misc{ndsu-catalog-imse,
   author  = {{North Dakota State University}},
   title   = {Industrial and Manufacturing Systems Engineering ({IMSE}) Course Descriptions},
   howpublished = {NDSU Undergraduate Catalog},
   url     = {https://catalog.ndsu.edu/course-catalog/descriptions/imse/},
-  urldate = {2026-10-12}
+  urldate = {2026-12-30}
 }
 
 @misc{waters1994niosh,

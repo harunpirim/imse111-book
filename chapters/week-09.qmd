@@ -29,7 +29,7 @@ These lecture notes will be written from the instructor's Week 9 draft. The topi
 ## Play: Route Rush
 
 ::: {.callout-tip title="Play: Route Rush (10 to 15 min)" icon="false"}
-In what order should a truck visit its customers? Build delivery routes from a depot and keep the total distance as short as you can. Later levels add more trucks and a load limit. Then compare your plan with a simple [heuristic]{.term} and with the shortest possible plan. The game previews two classic [logistics]{.term} problems, the [traveling salesperson problem]{.term} and the [vehicle routing problem]{.term}.
+In what order should a truck visit its customers? Build delivery routes from a depot and keep the total distance as short as you can. Later levels add more trucks and a load limit. Then compare your plan with a simple [heuristic]{.term} and with the shortest possible plan. The game previews two classic [logistics]{.term} problems, the [traveling salesperson problem]{.term} [@dantzig1954] and the [vehicle routing problem]{.term} [@dantzig1959].
 
 {{< game route-rush title="Route Rush" height="900" >}}
 :::
@@ -37,10 +37,20 @@ In what order should a truck visit its customers? Build delivery routes from a d
 ## Play: Order Chain
 
 ::: {.callout-tip title="Play: Order Chain (10 to 20 min)" icon="false"}
-Run one stage of a helmet [supply chain]{.term} and place one order a week. Customer demand changes only once, yet orders swing more and more at each stage up the chain. This is the [bullwhip effect]{.term}. Afterwards, compare your team with the same weeks played with shared demand information.
+Run one stage of a helmet [supply chain]{.term} and place one order a week. Customer demand changes only once, yet orders swing more and more at each stage up the chain. This is the [bullwhip effect]{.term} [@lee1997bullwhip]. Afterwards, compare your team with the same weeks played with shared demand information.
 
 {{< game order-chain title="Order Chain" height="820" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 9 notes will draw on.
+
+- **Supply chains.** Mentzer and colleagues give a widely used definition of a supply chain [@mentzer2001]. For a textbook, see @chopra2019.
+- **The bullwhip effect (Order Chain).** Forrester first modeled order swings in a supply chain [@forrester1961]. Sterman ran the classic experiment with a four-stage ordering game [@sterman1989]. Lee, Padmanabhan, and Whang analyzed the effect and identified four causes [@lee1997bullwhip]. The base-stock policy used as the benchmark goes back to @clark1960.
+- **Inventory.** Harris derived the economic order quantity in 1913 [@harris1913]. The standard textbook is @silver2017.
+- **Routing (Route Rush).** Dantzig, Fulkerson, and Johnson solved a 49-city traveling salesperson problem in 1954 [@dantzig1954]. Dantzig and Ramser posed the vehicle routing problem [@dantzig1959]. Croes introduced the 2-opt improvement [@croes1958]. Rosenkrantz, Stearns, and Lewis analyzed how far the nearest-neighbor rule can be from the best route [@rosenkrantz1977]. For modern methods, see @toth2014.
+- **Facility layout.** The standard textbook is @tompkins2010. For a research survey, see @drira2007.

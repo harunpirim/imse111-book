@@ -28,3 +28,12 @@ These lecture notes will be written from the instructor's Week 14 draft. The top
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 14 notes will draw on.
+
+- **Technical writing.** Alley's guide is written for engineers and scientists [@alley2018]. Markel and Selber's textbook covers memos, reports, and proposals [@markel2021]. Gopen and Swan show how sentence structure meets or defeats what readers expect [@gopen1990].
+- **Citations.** This book uses APA style, which is defined in the APA *Publication Manual* [@apa2020].
+- **Presentations.** Alley argues for slides built on a sentence headline and visual evidence [@alley2013]. Mayer summarizes the research on how people learn from words and pictures together [@mayer2020].
+- **Figures and tables.** See the Week 12 reading list, especially @rougier2014.

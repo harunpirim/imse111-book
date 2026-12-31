@@ -28,3 +28,13 @@ These lecture notes will be written from the instructor's Week 12 draft. The top
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 12 notes will draw on.
+
+- **Principles.** Tufte's book is the classic on showing data honestly [@tufte2001]. Cleveland and McGill ran the experiments that show which chart elements people read most accurately [@cleveland1984].
+- **Choosing and making charts.** Wilke's book is free to read online and covers chart choice and common mistakes [@wilke2019]. *Ten Simple Rules for Better Figures* is a short checklist [@rougier2014]. The paper to cite for matplotlib is @hunter2007.
+- **Color.** Crameri, Shephard, and Heron explain why rainbow color maps mislead and exclude readers with color-vision deficiency [@crameri2020].
+- **Telling the story.** Knaflic shows how to build a chart around one message [@knaflic2015].
+- **Dashboards and KPIs.** Neely, Gregory, and Platts review how to design a set of performance measures [@neely1995].

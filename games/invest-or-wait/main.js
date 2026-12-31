@@ -32,7 +32,7 @@ createGame({
   objective:
     "read a cash flow diagram, judge a project by its net present value (NPV) at the MARR, and explain why the payback period alone can pick the wrong project.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-15.html", label: "Week 15 · Ethics, Sustainability, and the Future of IME" },
+  chapter: { href: "../../chapters/week-15.html", label: "Week 15 · Ethics, Sustainability, and the Future of IMSE" },
   howToPlay: [
     "You manage a plant's capital budget. Each decision shows one or more projects as <b>cash flow diagrams</b>: a first cost today (arrow down), then savings at the end of every year (arrows up).",
     "<b>Invest</b> in the projects that are worth more than leaving the money alone, where it earns the <b>MARR</b>. Otherwise <b>wait</b>.",

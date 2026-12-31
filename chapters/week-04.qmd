@@ -29,10 +29,19 @@ These lecture notes will be written from the instructor's Week 4 draft. The topi
 ## Play: Build for Uptime
 
 ::: {.callout-tip title="Play: Build for Uptime (10 to 15 min)" icon="false"}
-A [system]{.term} is only as dependable as the way its parts are connected. Build an irrigation system from parts in series, add spares in parallel, and stay within budget. Then run 200 missions and count the failures. The game previews [reliability]{.term} and [redundancy]{.term}.
+A [system]{.term} is only as dependable as the way its parts are connected. Build an irrigation system from parts in series, add spares in parallel, and stay within budget. Then run 200 missions and count the failures. The game previews [reliability]{.term} and [redundancy]{.term} [@rausand2021].
 
 {{< game build-for-uptime title="Build for Uptime" height="820" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 4 notes will draw on.
+
+- **Problem solving.** Polya's four steps (understand, plan, carry out, look back) are the classic method, and "look back" is where you check an answer [@polya1945]. Woods reviews the research on teaching problem solving to engineers [@woods2000]. Jonassen and colleagues show how workplace problems differ from textbook ones [@jonassen2006].
+- **Systems thinking.** Meadows wrote the most readable introduction to stocks, flows, and feedback [@meadows2008]. Arnold and Wade review how the term has been defined [@arnold2015]. Sterman's textbook goes deeper into modeling [@sterman2000].
+- **Flowcharts.** The process chart began with the Gilbreths [@gilbreth1921].
+- **Reliability (Build for Uptime).** Series and parallel systems are covered in @rausand2021. The game's simulated missions use the Monte Carlo method [@metropolis1949].

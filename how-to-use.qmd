@@ -12,7 +12,7 @@ Industrial engineering has its own vocabulary. When an important term first appe
 
 ## Stories from the field
 
-::: {.story title="Why stories?" source="https://www.iise.org/Details.aspx?id=43631" source-title="IISE: What is Industrial and Systems Engineering?"}
+::: {.story title="Why stories?" source="https://www.iise.org/Details.aspx?id=43631" source-title="IISE Body of Knowledge"}
 Engineering concepts are easier to remember when they come with a person, a place, and a problem. Each story box gives a short, real example and links to its source so you can read more.
 :::
 
@@ -24,7 +24,7 @@ Look around the room. Name one **input**, one **process**, and one **output** of
 
 ## Career spotlights
 
-::: {.career title="Where IMEs work"}
+::: {.career title="Where IMSEs work"}
 Career boxes profile real roles, employers, and pathways, from plant floors to hospitals to distribution centers.
 :::
 

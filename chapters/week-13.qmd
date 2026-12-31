@@ -29,10 +29,19 @@ These lecture notes will be written from the instructor's Week 13 draft. The top
 ## Play: Crash the Project
 
 ::: {.callout-tip title="Play: Crash the Project (10 to 15 min)" icon="false"}
-Every day a project runs costs money. Find the [critical path]{.term}, then pay to shorten the right activities. Shorten an activity that has [slack]{.term key="activity-slack"} and you waste the money. Shorten the cheapest critical one and you save. Afterwards, see the whole [time-cost trade-off]{.term} and the schedule with the lowest total cost. The game practices [crashing]{.term} a project against its [indirect cost]{.term}.
+Every day a project runs costs money. Find the [critical path]{.term}, then pay to shorten the right activities. Shorten an activity that has [slack]{.term key="activity-slack"} and you waste the money. Shorten the cheapest critical one and you save. Afterwards, see the whole [time-cost trade-off]{.term} and the schedule with the lowest total cost. The game practices [crashing]{.term} a project against its [indirect cost]{.term}. The method is Kelley and Walker's [@kelley1959; @kelley1961].
 
 {{< game crash-the-project title="Crash the Project" height="900" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 13 notes will draw on.
+
+- **Project management fundamentals.** The PMBOK Guide is the profession's standard reference, including the work breakdown structure [@pmi2021].
+- **Gantt charts.** Wilson reviews the history and uses of the Gantt chart [@wilson2003].
+- **Critical path (Crash the Project).** Kelley and Walker introduced the critical path method [@kelley1959]. Kelley's 1961 paper gives the mathematics of the time-cost trade-off [@kelley1961]. PERT, developed for the U.S. Navy's Polaris program, added uncertain activity times [@malcolm1959].
+- **Teams.** Tuckman proposed the forming, storming, norming, and performing stages of team development [@tuckman1965].

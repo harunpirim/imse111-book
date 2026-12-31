@@ -93,4 +93,7 @@ One or two sentences on what students will practice.
 
 ## Further reading
 
-- Annotated pointer to a book or article [@citekey].
+<!-- Cover each main topic of the week. Name the primary source for each method
+     and one current textbook. At least two scholarly sources. See "Citation
+     standard" in AGENTS.md and run python3 scripts/check_citations.py. -->
+- **Topic.** Annotated pointer to a book or article [@citekey].

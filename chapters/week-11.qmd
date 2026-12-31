@@ -29,10 +29,19 @@ These lecture notes will be written from the instructor's Week 11 draft. The top
 ## Play: Data Sense
 
 ::: {.callout-tip title="Play: Data Sense (10 to 15 min)" icon="false"}
-How good is your eye for data? In **Guess r** you estimate the [correlation coefficient]{.term} from a [scatter plot]{.term} and learn its traps. In **Find the Outlier** you tap the points a rule would flag as an [outlier]{.term}, then see how much they move the mean and r. Use it to practice looking at data before you summarize it.
+How good is your eye for data? In **Guess r** you estimate the [correlation coefficient]{.term} from a [scatter plot]{.term} and learn its traps. In **Find the Outlier** you tap the points a rule would flag as an [outlier]{.term}, then see how much they move the mean and r. Use it to practice looking at data before you summarize it, which is the lesson of Anscombe's famous four datasets [@anscombe1973].
 
 {{< game data-sense title="Data Sense" height="860" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 11 notes will draw on.
+
+- **Organizing data.** Broman and Woo give practical rules for laying out data in a spreadsheet [@broman2018]. Wickham defines tidy data, with one variable per column and one observation per row [@wickham2014].
+- **Spreadsheet errors.** Panko reviews the evidence on how often spreadsheets contain errors [@panko1998].
+- **Python tools.** pandas [@mckinney2010], NumPy [@harris2020numpy], SciPy [@virtanen2020scipy], and Jupyter notebooks [@kluyver2016] each have a paper you can cite in a report. McKinney's book is the standard guide to pandas [@mckinney2022].
+- **Looking at data (Data Sense).** Anscombe built four datasets with the same summary statistics and very different plots [@anscombe1973]. Tukey introduced the box plot and the 1.5 × IQR rule for flagging outliers [@tukey1977].

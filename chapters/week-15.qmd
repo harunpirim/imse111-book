@@ -2,7 +2,7 @@
 description: "Week 15 lecture notes (planned)."
 ---
 
-# Ethics, Sustainability, and the Future of IME {#sec-week-15}
+# Ethics, Sustainability, and the Future of IMSE {#sec-week-15}
 
 ::: chapter-meta
 [Week 15]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -12,7 +12,7 @@ description: "Week 15 lecture notes (planned)."
 By the end of this week you should be able to:
 
 1. Analyze an engineering decision using an ethics framework.
-2. Describe trends that will shape IME careers.
+2. Describe trends that will shape IMSE careers.
 :::
 
 ::: {.callout-note title="Coming soon"}
@@ -29,7 +29,7 @@ These lecture notes will be written from the instructor's Week 15 draft. The top
 ## Play: Draw the Boundary
 
 ::: {.callout-tip title="Play: Draw the Boundary (10 to 20 min)" icon="false"}
-How does a computer learn to predict which machines will fail? Draw the [decision boundary]{.term} yourself and find out why a model with zero [training error]{.term} can still fail on new machines. The game previews [machine learning]{.term}, [overfitting]{.term}, and the reason engineers hold back test data.
+How does a computer learn to predict which machines will fail? Draw the [decision boundary]{.term} yourself and find out why a model with zero [training error]{.term} can still fail on new machines. The game previews [machine learning]{.term}, [overfitting]{.term}, and the reason engineers hold back test data [@james2021].
 
 {{< game draw-the-boundary title="Draw the Boundary" height="900" >}}
 :::
@@ -37,10 +37,21 @@ How does a computer learn to predict which machines will fail? Draw the [decisio
 ## Play: Invest or Wait
 
 ::: {.callout-tip title="Play: Invest or Wait (10 to 15 min)" icon="false"}
-Should a plant spend money now to save money later? Read each project's [cash flow diagram]{.term}, then invest or wait. Your analyst can work out a [payback period]{.term} or a [net present value]{.term}, but there are never enough hours to check everything. Afterwards, compare your choices with the best value at the [MARR]{.term key="minimum-attractive-rate-of-return"} and see where payback alone goes wrong. The game previews [engineering economics]{.term} and the [time value of money]{.term}.
+Should a plant spend money now to save money later? Read each project's [cash flow diagram]{.term}, then invest or wait. Your analyst can work out a [payback period]{.term} or a [net present value]{.term}, but there are never enough hours to check everything. Afterwards, compare your choices with the best value at the [MARR]{.term key="minimum-attractive-rate-of-return"} and see where payback alone goes wrong. The game previews [engineering economics]{.term} and the [time value of money]{.term} [@park2023; @newnan2020].
 
 {{< game invest-or-wait title="Invest or Wait" height="900" >}}
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+These are the sources the Week 15 notes will draw on.
+
+- **Ethics.** The NSPE Code of Ethics is a widely used code for U.S. engineers [@nspe2019code]. For cases and methods, see @harris2019ethics. Herkert separates the ethics of individual decisions from the ethics of the profession's effect on society [@herkert2005].
+- **Sustainability.** *Our Common Future* gave the standard definition of sustainable development [@wced1987]. For manufacturing, see @garetti2012.
+- **Circular economy.** Kirchherr, Reike, and Hekkert analyze 114 definitions [@kirchherr2017]. Geissdoerfer and colleagues compare the circular economy with sustainability [@geissdoerfer2017].
+- **Industry 4.0, IoT, and AI.** For reviews see @atzori2010 on the Internet of Things, @kusiak2018 on smart manufacturing, and @wuest2016 on machine learning in manufacturing. The European Commission's Industry 5.0 paper argues for a human-centric, sustainable, and resilient industry [@breque2021].
+- **Machine learning (Draw the Boundary).** The textbook to start with is @james2021, and the advanced reference is @hastie2009. Carvalho and colleagues review machine learning for predictive maintenance, the setting of the game [@carvalho2019].
+- **Engineering economics (Invest or Wait).** Two standard textbooks are @park2023 and @newnan2020.
