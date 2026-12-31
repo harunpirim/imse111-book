@@ -1,38 +1,387 @@
 ---
-description: "Week 7 lecture notes (planned)."
+description: "Why and when factories automate, the three types of automation, and how sensors, controllers, and actuators work together in a control system."
+image: ../images/week07/banner.jpg
 ---
 
-# Quality and Statistical Thinking {#sec-week-07}
+# Automation, Robots, and Control {#sec-week-07}
 
 ::: chapter-meta
-[Week 7]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
+[Week 7]{.pill} [Draft v1]{.pill .pill-draft} [≈ 30 min read]{.pill}
 :::
 
-::: {.callout-important title="Learning objectives (tentative)" icon="false"}
+![Automation works best when people design the process first and then give the right jobs to machines.](../images/week07/banner.jpg){.chapter-banner fig-alt="Illustration of a bottling line. A filling machine fills bottles on a conveyor and a robot arm picks up a full bottle, while three engineers work at a control panel, a tablet, and the line."}
+
+::: {.callout-important title="Learning objectives" icon="false"}
 By the end of this week you should be able to:
 
-1. Summarize process data with descriptive statistics.
-2. Interpret a simple control chart.
+1. Give reasons companies automate and use a break-even calculation to judge when automation pays.
+2. Tell apart manual, worker-machine, and automated systems, and fixed, programmable, and flexible automation.
+3. Apply the USA Principle and describe the automation migration strategy.
+4. Name the three basic elements of an automated system and explain open-loop and closed-loop control.
+5. Describe what sensors, actuators, converters, and a PLC do in a control system.
 :::
 
-::: {.callout-note title="Coming soon"}
-These lecture notes will be written from the instructor's Week 7 draft. The topics below are a working outline.
+::: {.story title="The robot that took the job nobody wanted" source="https://www.thehenryford.org/collections/explore/artifact/183434" source-title="The Henry Ford"}
+In 1961 a General Motors plant in Trenton, New Jersey, put a new kind of machine to work. Its job was to unload a die-casting press. The machine was a Unimate, designed by George Devol and Joseph Engelberger and built by Unimation in Danbury, Connecticut. It was the first Unimate ever installed on an assembly line, and it is now in the collection of The Henry Ford museum [@henryford-unimate].
+
+The museum describes Unimates as the world's first successful industrial robots. They could do tasks that were difficult, dangerous, or monotonous for human workers [@henryford-unimate].
+
+The idea spread. In 2024 factories around the world installed 542,000 industrial robots, and about 4.66 million were in operation. Factories in the United States installed 34,200 of them [@ifr2025worldrobotics].
+
+**Why it matters:** The first robot wasn't installed to replace people for its own sake. It took over a job that was hard on people. Good automation still starts with that kind of question.
 :::
 
-## Planned topics
+## The world your factory competes in
 
-- What [quality]{.term} means to customers
-- [Variation]{.term} and [descriptive statistics]{.term}
-- [Statistical process control]{.term} and the [control chart]{.term}
-- [Six Sigma]{.term} and [DMAIC]{.term}
+Why do manufacturers care so much about automation? Look at the world they work in [@groover2019automation].
 
-## Play: Spot the Shift
+- **Globalization.** Countries that once did little manufacturing, such as China, India, and Mexico, are now major producers.
+- **International outsourcing.** Parts and products once made in the United States by American companies are now often made overseas or in nearby countries such as Mexico.
+- **Contract manufacturing.** Some companies specialize in making whole products, not only parts, under contract to other companies.
+- **A growing service sector.** More of the U.S. economy is services, and less is manufacturing.
+- **The need for efficiency.** U.S. manufacturers must run efficient operations to compete with countries where labor costs less.
 
-::: {.callout-tip title="Play: Spot the Shift (10 to 15 min)" icon="false"}
-Can you tell real trouble from normal [variation]{.term}? Watch a live [control chart]{.term} from a bottle-filling line and stop the line when you think the process has changed. False alarms cost money, and so does scrap from a late call. Afterwards, see which [control limits]{.term key="control-limits"} and run rules would have caught the change, and when.
+[Automation]{.term} is one of the main ways to get that efficiency. It is the technology by which a process or procedure is done without human assistance [@groover2019automation].
 
-{{< game spot-the-shift title="Spot the Shift" height="820" >}}
+## Why automate?
+
+Companies automate for many reasons, and cutting labor cost is only one of them. Groover lists nine [@groover2019automation].
+
+1. To increase labor productivity.
+2. To reduce labor cost.
+3. To reduce the effects of labor shortages.
+4. To reduce or remove routine manual and clerical tasks.
+5. To improve worker safety.
+6. To improve product quality.
+7. To reduce manufacturing lead time.
+8. To do what can't be done by hand.
+9. To avoid the high cost of *not* automating.
+
+Reason 8 covers jobs that need more precision, speed, or strength than a person has, such as placing tiny components on a circuit board. Reason 9 is about falling behind. A company that doesn't automate may lose on quality, delivery, and cost to competitors that do.
+
+## When to automate?
+
+Automation isn't always the right answer. Picture a line that fills bottles with juice. You could fill them by hand or buy an automatic filling machine. Three questions decide it.
+
+- **Quantity.** How many bottles will you make?
+- **Investment.** How much does the equipment cost?
+- **Labor cost.** How much labor does each bottle need?
+
+### Worked example: fill by hand or by machine?
+
+A small juice company compares two ways to fill bottles.
+
+| | Manual filling | Automated filling |
+|:--|--:|--:|
+| Fixed cost per year (equipment and upkeep) | \$10,000 | \$150,000 |
+| Variable cost per bottle (mostly labor) | \$0.50 | \$0.08 |
+
+: Two ways to fill bottles {#tbl-fill .striped}
+
+The total yearly cost of each method depends on the quantity $Q$, the number of bottles per year.
+
+$$
+\text{Total cost} = \text{fixed cost} + (\text{variable cost per bottle}) \times Q
+$$
+
+The manual line is cheap to set up but expensive per bottle. The automated line is the opposite. The [break-even point]{.term} is the quantity where the two cost the same.
+
+$$
+10{,}000 + 0.50\,Q = 150{,}000 + 0.08\,Q
+\quad\Rightarrow\quad
+Q = \frac{150{,}000 - 10{,}000}{0.50 - 0.08} \approx 333{,}000 \text{ bottles per year}
+$$
+
+Below about 333,000 bottles per year, fill by hand. Above it, automate. At 100,000 bottles, manual filling costs \$60,000 and the machine costs \$158,000. At 600,000 bottles, manual filling costs \$310,000 and the machine costs \$198,000.
+
+The lesson is general. Automation trades a high fixed cost for a low cost per unit, so it pays when the quantity is high. You'll study fixed and variable costs more closely in @sec-week-13.
+
+## Three kinds of production systems
+
+How much of the work do people do? There are three basic answers [@groover2019automation].
+
+- **Manual work system.** One or more workers do the job with hand tools and no powered equipment. Think of an inspector checking parts with a gauge.
+- **Worker-machine system.** A person operates powered equipment. A machinist running a lathe is the classic example. It is one of the most widely used kinds of system in manufacturing.
+- **Automated system.** A machine does the process without a person taking part directly. A person may still load it, watch over it, or program it.
+
+Automated manufacturing systems come in many forms.
+
+- Automated machine tools.
+- Transfer lines, which move a part through a fixed series of machining stations.
+- Automated assembly systems.
+- [Industrial robots]{.term key="industrial-robot"} that do processing or assembly operations.
+- Automated material handling and storage systems that connect operations.
+- Automatic inspection systems for quality control.
+
+## Three types of automation
+
+Automated manufacturing systems fall into three types. They differ in how much product variety they can handle and how many units they make [@groover2019automation].
+
+**[Fixed automation]{.term}.** The equipment itself fixes the sequence of operations. A bottling line or an engine block transfer line is built to do one thing, very fast.
+
+- Suited to high production quantities.
+- High first investment in custom equipment.
+- High production rates.
+- Little flexibility to handle product variety.
+
+**[Programmable automation]{.term}.** The equipment can change its sequence of operations to make different products. A program controls the sequence. A [CNC]{.term} machine tool or an industrial robot works this way.
+
+- High investment in general-purpose equipment.
+- Lower production rates than fixed automation.
+- Flexibility to deal with changes in the product.
+- Best suited to batch production.
+- The setup and the program must be changed between batches, and that takes time.
+
+**[Flexible automation]{.term}.** This is an extension of programmable automation. The system can switch from one product to the next with no time lost between them.
+
+- High investment in a custom-engineered system.
+- Continuous production of a mix of products.
+- Medium production rates.
+- Flexibility to deal with a limited range of similar products.
+
+@fig-automation-types shows where each type fits.
+
+![Where the three types of automation fit. More variety means lower quantity, and the reverse.](../images/week07/automation-types.png){#fig-automation-types fig-alt="A chart with production quantity on the horizontal axis and product variety on the vertical axis. Programmable automation sits at high variety and low quantity, flexible automation in the middle, and fixed automation at low variety and high quantity. Manual production sits at the lowest quantities."}
+
+## Automating the office side of the factory
+
+A production system has two parts, and both can be automated [@groover2019automation].
+
+1. **The manufacturing systems in the factory.** These are the machines, robots, and lines described above.
+2. **The manufacturing support systems.** These are the people and procedures that design the product, plan and control production, and run the business.
+
+The goal of computerizing the support systems is to reduce manual and clerical effort in design, planning, and business functions. Two terms describe it.
+
+- [CAD/CAM]{.term key="cad-cam"} joins computer-aided design and computer-aided manufacturing. The design in the computer drives the machines that make the part.
+- [Computer-integrated manufacturing]{.term}, or CIM, goes further. It includes CAD/CAM and also the business functions of the company.
+
+The two categories overlap, because the support systems are connected to the factory systems.
+
+## Understand, simplify, automate
+
+Before automating anything, good engineers follow the [USA Principle]{.term} [@groover2019automation].
+
+1. **U**nderstand the existing process. Study its inputs and outputs. Chart it. Model it. Find out what really adds value.
+2. **S**implify the process. Remove unnecessary steps and moves. Combine steps where you can.
+3. **A**utomate the process. Only now decide what a machine should do.
+
+The order matters. If you automate a wasteful process, you get waste at high speed. Sometimes steps 1 and 2 improve the process so much that automation isn't needed.
+
+::: {.story title="\"Humans are underrated\"" source="https://www.cnbc.com/2018/04/13/elon-musk-talks-to-gayle-king-about-meeting-tesla-goals.html" source-title="CNBC, transcript of a CBS This Morning interview"}
+In 2018 Tesla was struggling to build its Model 3 sedan. The company had said it would build 5,000 cars a week. In April it was building a little over 2,000 [@cnbc2018musk].
+
+The Fremont, California, factory relied heavily on robots. In an interview on the factory floor, chief executive Elon Musk told CBS that Tesla had put too much new technology into the Model 3 all at once. He described "this crazy, complex network of conveyor belts" and said, "it was not working, so we got rid of that whole thing" [@cnbc2018musk].
+
+On the day the interview aired, he wrote on Twitter, "Yes, excessive automation at Tesla was a mistake. To be precise, my mistake. Humans are underrated" [@geggel2018humans].
+
+**Why it matters:** Tesla automated before the process was understood and simplified. Even a company with famous engineers can skip the U and the S.
+:::
+
+### Ten strategies for automation and process improvement
+
+Once a process is understood and simplified, these ten strategies suggest where automation or other improvements can help [@groover2019automation].
+
+| Strategy | What it means |
+|:--|:--|
+| 1. Specialization of operations | Use special-purpose equipment that does one operation very efficiently |
+| 2. Combined operations | Do more than one operation at a single machine |
+| 3. Simultaneous operations | Do several operations on the part at the same time |
+| 4. Integration of operations | Link workstations into one system with automatic handling between them |
+| 5. Increased flexibility | Use equipment that can make several products |
+| 6. Improved material handling and storage | Move and store work with automated systems |
+| 7. On-line inspection | Inspect during the process, not after it |
+| 8. Process control and optimization | Use control systems to run each process at its best |
+| 9. Plant operations control | Coordinate operations across the whole plant |
+| 10. Computer-integrated manufacturing | Connect factory operations with design and business functions |
+
+: Ten strategies for automation and process improvement {#tbl-ten-strategies .striped}
+
+### Automation migration strategy
+
+New products rarely start out automated. Demand is uncertain at first, and the company wants to get to market quickly. A sensible plan moves toward automation in phases as demand grows [@groover2019automation].
+
+```{mermaid}
+%%| label: fig-migration
+%%| fig-cap: "The automation migration strategy. A company moves to the next phase when demand grows enough to justify the investment."
+flowchart LR
+  A["Phase 1<br/>Manual production<br/>Independent manual stations"] --> B["Phase 2<br/>Automated production<br/>Independent automated stations"]
+  B --> C["Phase 3<br/>Automated integrated production<br/>Linked stations with automatic transfer"]
+  style A fill:#f4f1e6,stroke:#0a5640
+  style B fill:#ffe9a8,stroke:#0a5640
+  style C fill:#ffc82e,stroke:#0a5640,stroke-width:2px
+```
+
+- **Phase 1, manual production.** Single stations with workers, each working on its own. They are quick to set up and need only low-cost tooling.
+- **Phase 2, automated production.** Single automated stations, each still working on its own. The company adds them as demand grows and automation can be justified.
+- **Phase 3, automated integrated production.** A multi-station system does the operations in series, and work moves between stations automatically.
+
+This is the break-even idea again, applied over time.
+
+## Inside an automated system
+
+Every automated system has three basic elements [@groover2019automation].
+
+1. **Power** to carry out the process and run the system.
+2. **A program of instructions** to direct the process.
+3. **A control system** to carry out the instructions.
+
+**Power.** Power does two jobs. It drives the process itself, loads and unloads the work, and moves it between operations. It also runs the automation, which includes the controller, the control signals, and the collection and processing of data. Most of this power is electrical.
+
+**Program of instructions.** The program is the set of commands that defines each step of the work cycle. A part program for a CNC machine is one example. During each step, one or more process parameters change. A furnace changes its temperature setting. A positioning table moves to a new axis position. A motor turns on or off.
+
+**Control system.** The [control system]{.term} makes the process do what the program says. There are two types.
+
+### Open-loop and closed-loop control
+
+A [closed-loop control]{.term} system measures its own output and compares it with the value it wants. If there is a difference, it acts to remove it. This is also called feedback control. The wanted value is called the set point.
+
+```{mermaid}
+%%| label: fig-feedback
+%%| fig-cap: "A closed-loop, or feedback, control system. The sensor closes the loop. Remove the sensor path and you have an open-loop system."
+flowchart LR
+  SP([Set point]) --> C["Controller<br/>compares and decides"]
+  C --> A["Actuator<br/>acts on the process"]
+  A --> P["Process"]
+  P --> O([Output])
+  P --> S["Sensor<br/>measures the output"]
+  S -->|feedback| C
+  style S fill:#ffc82e,stroke:#0a5640,stroke-width:2px
+```
+
+A home thermostat is a closed-loop system. You set 70°F. A sensor measures the room temperature. If the room is colder than 70°F, the controller turns the furnace on. When the room reaches 70°F, it turns the furnace off.
+
+An [open-loop control]{.term} system has no feedback. It acts without checking the result. A toaster with a timer is an open-loop system. It heats for a set time whether the bread is thick, thin, or frozen.
+
+Open-loop control is simpler and cheaper. Its risk is that the actuator may not have the effect you expected, and the system never finds out.
+
+Think about the bottle filler. An open-loop filler opens the valve for exactly 2 seconds. If the juice flows a little slower today, every bottle is underfilled. A closed-loop filler has a sensor that watches the level and closes the valve when the bottle is full. Slow flow just means the valve stays open a little longer. You'll simulate both fillers in this week's notebook.
+
+## Sensors, actuators, and converters
+
+To control a process, a computer must collect data from it and send signals back to it. That takes four kinds of hardware [@groover2019automation].
+
+- Sensors to measure the process.
+- Actuators to act on the process.
+- Converters between analog and digital signals.
+- Input and output devices for on/off data.
+
+### Sensors
+
+A [transducer]{.term} is a device that converts one type of energy or signal into another. A [sensor]{.term} is a transducer used to measure something. It converts a physical quantity, such as temperature or force, into a more useful form, usually an electrical voltage.
+
+Sensors come in two basic categories.
+
+- An **analog** sensor produces a continuous signal, such as a voltage that rises smoothly with temperature.
+- A **discrete** sensor produces a signal that can have only certain values. A *binary* sensor has two values, on or off. A *digital* sensor produces a set of bits or a count of pulses.
+
+| Sensor | Type | What it does |
+|:--|:--|:--|
+| Accelerometer | Analog | Measures vibration and shock |
+| Ammeter | Analog | Measures the strength of an electrical current |
+| Bimetallic switch | Binary | Two bonded metal strips expand by different amounts when heated, which bends the strip and opens or closes a contact |
+| DC tachometer | Analog | A small generator whose voltage is proportional to rotational speed |
+| Dynamometer | Analog | Measures force, power, or torque |
+| Float transducer | Analog or binary | A float on a lever arm measures liquid level or trips a switch |
+| Photoelectric sensor | Binary | A light source and a receiver. An object that breaks the beam triggers it |
+| Photoelectric sensor array | Digital | A row of photoelectric sensors. The number of beams broken shows the height or size of an object |
+
+: Common sensors in automation {#tbl-sensors .striped}
+
+Photoelectric sensors come in two common types. In the transmitted type, the object passes between the light source and the receiver. In the retroreflective type, the source and receiver sit in one unit and the beam bounces off a reflector. You walk through one every time an automatic door opens for you.
+
+### Actuators
+
+An [actuator]{.term} is the muscle of an automated system. It converts a controller's command into a physical action, such as a movement or a force.
+
+- **Electrical actuators** are the most common. They include DC motors, AC motors, stepper motors, linear motors, and solenoids. Some produce rotation and some produce straight-line motion.
+- **Hydraulic actuators** use pressurized oil. They produce both linear and rotary motion and are chosen when large forces are needed.
+- **Pneumatic actuators** use compressed air. They suit light, fast motions, such as pushing a box off a conveyor.
+
+### From analog to digital and back
+
+The physical world is mostly analog. Computers are digital. Two devices connect them.
+
+An [analog-to-digital converter]{.term}, or ADC, turns a continuous signal from a sensor into a number the computer can use. A [digital-to-analog converter]{.term}, or DAC, does the reverse. It turns the computer's number into a continuous signal that drives an analog actuator.
+
+An ADC can't represent every possible value. An ADC with $n$ bits divides its range into $2^n$ levels. Its resolution, the smallest change it can detect, is
+
+$$
+\text{Resolution} = \frac{\text{full-scale range}}{2^n - 1} .
+$$
+
+An 8-bit ADC reading a 0 to 10 volt sensor has $2^8 = 256$ levels and a resolution of $10 / 255 \approx 0.039$ volts. A 12-bit ADC has 4,096 levels and a resolution of about 0.0024 volts [@groover2019automation].
+
+## Levels of automation
+
+Automation appears at five levels in a company. Each level is built from the one below it [@groover2019automation].
+
+| Level | What is controlled | Example |
+|:--|:--|:--|
+| 5. Enterprise | The whole company | Sales, design, purchasing, and production share one information system |
+| 4. Plant | A factory | Production schedules, inventory, and quality data for the plant |
+| 3. Cell or system | A group of machines | A robot cell or a production line |
+| 2. Machine | One machine | A CNC machine tool or an industrial robot |
+| 1. Device | One control loop | A sensor and an actuator, such as one axis of a robot |
+
+: The five levels of automation {#tbl-levels .striped}
+
+As a rough guide, manufacturing engineers spend more of their time at levels 1 to 3 and industrial engineers at levels 3 to 5. The levels only work when they fit together, which is one reason the two fields share a department.
+
+## The PLC: the factory's workhorse controller
+
+A [programmable logic controller]{.term}, or [PLC]{.term key="programmable-logic-controller"}, is a rugged industrial computer. It runs a program of instructions to carry out logic, sequencing, counting, and arithmetic functions that control machines and processes [@groover2019automation].
+
+Before PLCs, machines were controlled by panels of electromechanical relays. Changing the logic meant rewiring the panel. The PLC was introduced around 1970 to replace those panels in factories that make discrete products. To change the logic, you change the program.
+
+Today's PLCs handle both on/off control and continuous control. You'll find them in discrete product industries, such as cars and appliances, and in process industries, such as food and chemicals.
+
+At NDSU you can go deeper in IMSE 482, Automated Manufacturing Systems, which covers numerical control, flexible manufacturing systems, and computer-integrated manufacturing [@ndsu-catalog-imse].
+
+{{< colab week07_automation_and_control.ipynb title="When to automate, and how a feedback loop works" >}}
+
+::: {.activity title="Find the loop (10 minutes, groups of three)"}
+For each system below, decide whether it is **open-loop** or **closed-loop**. If it is closed-loop, name the sensor, the controller's decision, and the actuator.
+
+1. A car's cruise control.
+2. A microwave oven set for 2 minutes.
+3. An automatic door at a grocery store.
+4. A lawn sprinkler on a timer.
+5. A refrigerator.
+
+Then pick one open-loop system from the list. What sensor would you add to close the loop? What would it cost, and what would it improve?
+:::
+
+## Key takeaways
+
+- Companies automate for productivity, cost, safety, quality, and lead time, and sometimes because a task **can't be done by hand**.
+- Automation trades a high fixed cost for a low cost per unit. It pays above the **break-even quantity**.
+- **Fixed** automation suits high quantity and low variety. **Programmable** automation suits batches. **Flexible** automation makes a mix with no changeover time.
+- Follow the **USA Principle**. Understand and simplify a process before you automate it.
+- An automated system needs **power**, a **program of instructions**, and a **control system**.
+- **Closed-loop** control uses feedback from a sensor to correct itself. **Open-loop** control doesn't.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **Identify the type of automation: (a) a line that fills two million identical cans of soda per day, (b) a CNC machine that makes 50 brackets, is set up again, and then makes 80 housings, (c) a cell of machines and robots that makes any of six similar gearbox parts in any order with no setup between them.**
+   *(a) Fixed automation. (b) Programmable automation. (c) Flexible automation.*
+
+2. **A manual process has a fixed cost of \$20,000 per year and a variable cost of \$4.00 per unit. An automated process has a fixed cost of \$200,000 per year and a variable cost of \$1.00 per unit. What is the break-even quantity? Which process is better at 40,000 units per year?**
+   *$Q = (200{,}000 - 20{,}000) / (4.00 - 1.00) = 60{,}000$ units per year. At 40,000 units, the manual process is cheaper (\$180,000 against \$240,000).*
+
+3. **What do the letters in the USA Principle stand for, and why does the order matter?**
+   *Understand, Simplify, Automate. Automating a process you don't understand or haven't simplified locks in its waste and adds cost.*
+
+4. **A toaster uses a timer. Is this open-loop or closed-loop control? How could you close the loop?**
+   *Open-loop. Add a sensor that measures the color or surface temperature of the bread, and stop heating when it reaches the set point.*
+
+5. **A 10-bit ADC reads a 0 to 5 volt signal. How many levels does it have, and what is its resolution?**
+   *$2^{10} = 1{,}024$ levels. Resolution is $5 / 1{,}023 \approx 0.0049$ volts.*
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+- Groover's *Automation, Production Systems, and Computer-Integrated Manufacturing* is the standard textbook for this topic. Most of this chapter's framework comes from it [@groover2019automation].
+- The International Federation of Robotics publishes yearly statistics on robots in factories around the world [@ifr2025worldrobotics].
+- For the manufacturing processes that automation controls, see @sec-week-06 and Groover's *Fundamentals of Modern Manufacturing* [@groover2019].

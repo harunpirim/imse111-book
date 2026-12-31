@@ -40,7 +40,7 @@ book:
     - index.qmd
     - how-to-use.qmd
 
-    - part: "Part I · Discovering IME"
+    - part: "Part I · Discovering IMSE"
       chapters:
         - chapters/week-01.qmd
         - chapters/week-02.qmd
@@ -55,14 +55,17 @@ book:
         - chapters/week-08.qmd
         - chapters/week-09.qmd
         - chapters/week-10.qmd
-
-    - part: "Part III · The Engineer's Toolkit"
-      chapters:
         - chapters/week-11.qmd
         - chapters/week-12.qmd
         - chapters/week-13.qmd
+
+    - part: "Part III · The Engineer's Toolkit"
+      chapters:
         - chapters/week-14.qmd
         - chapters/week-15.qmd
+        - chapters/week-16.qmd
+        - chapters/week-17.qmd
+        - chapters/week-18.qmd
 
   appendices:
     - notebooks.qmd

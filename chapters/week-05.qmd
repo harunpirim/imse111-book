@@ -1,38 +1,291 @@
 ---
-description: "Week 5 lecture notes (planned)."
+description: "How systems engineers turn a need into a working system, from stakeholders and requirements to interfaces, trade studies, and the V-model."
+image: ../images/week05/banner.jpg
 ---
 
-# Manufacturing Processes and Production Systems {#sec-week-05}
+# Systems Engineering: From a Need to a Working System {#sec-week-05}
 
 ::: chapter-meta
-[Week 5]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
+[Week 5]{.pill} [Draft v1]{.pill .pill-draft} [≈ 30 min read]{.pill}
 :::
 
-::: {.callout-important title="Learning objectives (tentative)" icon="false"}
+![Systems engineers keep the whole system in view while specialists design its parts.](../images/week05/banner.jpg){.chapter-banner fig-alt="Illustration of four engineers around a board that shows a large V-shaped diagram. A light bulb on the left stands for the idea, and a bike-share station on the right is the finished system."}
+
+::: {.callout-important title="Learning objectives" icon="false"}
 By the end of this week you should be able to:
 
-1. Classify common manufacturing processes.
-2. Relate WIP, throughput, and flow time with Little's Law.
+1. Define systems engineering and explain how it builds on systems thinking.
+2. Draw a system's boundary and list its stakeholders, elements, and interfaces.
+3. Describe the stages of a system's life cycle and explain why early decisions matter most.
+4. Write a clear requirement that can be verified.
+5. Use the V-model to tell verification from validation.
+6. Compare design options with a weighted decision matrix.
 :::
 
-::: {.callout-note title="Coming soon"}
-These lecture notes will be written from the instructor's Week 5 draft. The topics below are a working outline.
+::: {.story title="Lost in translation at Mars" source="https://www.jpl.nasa.gov/news/mars-climate-orbiter-team-finds-likely-cause-of-loss/" source-title="NASA Jet Propulsion Laboratory"}
+NASA launched the Mars Climate Orbiter on December 11, 1998. It was designed to study Mars from orbit and to relay messages for a lander that would follow. The last contact with the spacecraft came on September 23, 1999, as it arrived at Mars. It had flown too close to the planet and burned up in the atmosphere [@nasa-mco].
+
+The cause was small. Software on the ground used English units, and the software on the spacecraft worked in metric units [@nasa-mco]. One team's numbers were in pounds of force. The other team's software read them as newtons, so the values were off by a factor of 4.45. The spacecraft was aimed at a point 226 km above Mars. Later estimates put it at about 57 km [@nasa2009lost]. A reporter for *IEEE Spectrum* called it a US \$125 million debacle [@oberg1999mars].
+
+NASA's own leaders didn't blame the mistake itself. "People sometimes make errors," said Edward Weiler, NASA's Associate Administrator for Space Science. "The problem here was not the error, it was the failure of NASA's systems engineering, and the checks and balances in our processes to detect the error" [@jpl1999mco].
+
+**Why it matters:** Both teams did their own part correctly. The failure was in the connection between the parts. Looking after those connections is the job of systems engineering.
 :::
 
-## Planned topics
+## From systems thinking to systems engineering
 
-- [Subtractive manufacturing]{.term}, forming, joining, and [additive manufacturing]{.term}
-- [CNC]{.term} machines and [automation]{.term}
-- Job shops, flow lines, and [capacity]{.term}
-- [Work-in-process]{.term} and [Little's Law]{.term}
+In @sec-week-04 you practiced [systems thinking]{.term}. You learned to ask how a change in one place ripples through the whole. Systems thinking is a way of seeing. [Systems engineering]{.term} is a way of building.
 
-## Play: Line Balancer
+The International Council on Systems Engineering (INCOSE) defines it as "a transdisciplinary and integrative approach to enable the successful realization, use, and retirement of engineered systems" [@incose-se-definition]. NASA describes it as a methodical approach, across many disciplines, to the design, realization, technical management, operation, and retirement of a system [@nasa2016sehandbook].
 
-::: {.callout-tip title="Play: Line Balancer (10 to 15 min)" icon="false"}
-How should the work on a flow line be split up? Assign each task to a [workstation]{.term} so the line keeps pace with customer demand, without breaking the order the tasks must follow. Then compare your line with the best possible one. The game previews [line balancing]{.term}, [takt time]{.term}, and the [bottleneck]{.term}.
+Both definitions say three things.
 
-{{< game line-balancer title="Line Balancer" height="760" >}}
+- **It crosses disciplines.** Mechanical, electrical, software, and human parts must work together.
+- **It covers the whole life.** The work runs from the first idea to the day the system is retired.
+- **It is about the whole.** INCOSE describes a [system]{.term} as a set of elements that work together to produce results the elements couldn't achieve alone [@incose-se-definition].
+
+Systems engineering is part of your field's name. This course belongs to a department of Industrial and Manufacturing *Systems* Engineering, and the professional society is the Institute of Industrial and *Systems* Engineers. It is also on the Fundamentals of Engineering exam for industrial and systems engineers, where 8 to 12 of the 110 questions cover systems engineering, analysis, and design [@ncees2020fe].
+
+We'll follow one example through this chapter. Your university wants a **campus bike-share system** so students can ride between residence halls, classrooms, and downtown.
+
+## Draw the boundary first
+
+The first step is to decide what is inside the system and what is outside. The line between them is the [system boundary]{.term}.
+
+- **Elements** are the parts inside the boundary. For the bike share, these are the bikes, the docking stations, the phone app, the payment service, and the maintenance crew.
+- The **environment** is everything outside that affects the system. Weather, streets, city rules, and the campus calendar are examples.
+- A [stakeholder]{.term} is any person or group with an interest in the system. Riders are stakeholders. So are the university, the city, the maintenance crew, and people walking on the sidewalk.
+- An [interface]{.term} is a place where two elements, or the system and its environment, meet and exchange something. The app and the dock exchange an unlock signal. The bike and the dock connect through a physical lock.
+
+```{mermaid}
+%%| label: fig-context
+%%| fig-cap: "A context diagram for the campus bike-share system. The box is the system boundary. Every arrow that crosses it is an external interface."
+flowchart LR
+  R([Riders]) <-->|unlock, ride, pay| S
+  U([University]) -->|funding, rules| S
+  subgraph S[Campus bike-share system]
+    direction TB
+    APP[Phone app] <--> DOCK[Docking stations]
+    DOCK <--> BIKE[Bikes]
+    APP <--> PAY[Payment service]
+    CREW[Maintenance crew] --> BIKE
+  end
+  S <-->|streets, sidewalks, permits| C([City])
+  W([Weather]) --> S
+  style S fill:#f4f1e6,stroke:#0a5640,stroke-width:2px
+```
+
+A diagram like @fig-context looks simple. Drawing it forces useful questions. Is the payment service part of our system, or do we buy it from a bank? Who moves bikes from full stations to empty ones? Does the system run in January?
+
+## Every system has a life
+
+A system isn't finished when it is built. It has a [life cycle]{.term} that runs from the first idea to disposal. A widely used standard, ISO/IEC/IEEE 15288, gives the common language for it [@iso15288]. The INCOSE handbook describes six generic stages [@incose2023handbook].
+
+| Stage | Main question | Bike-share example |
+|:--|:--|:--|
+| Concept | What is needed, and what could meet the need? | Survey students. Compare docked and dockless ideas |
+| Development | What exactly will we build? | Write requirements. Design stations and the app. Test a pilot |
+| Production | How do we make and install it? | Buy 100 bikes. Install 10 stations |
+| Utilization | How do we operate it? | Students ride. Staff rebalance bikes |
+| Support | How do we keep it working? | Repair bikes. Update the app |
+| Retirement | How do we end it responsibly? | Recycle bikes. Remove stations. Close accounts |
+
+: Generic life cycle stages of a system {#tbl-lifecycle .striped}
+
+Why think about retirement before anything is built? Because early decisions are the powerful ones. NASA's handbook notes that life cycle costs tend to get "locked in" early. During design, only about 15% of a project's cost might have been spent, but the design itself commits about 75% of the life cycle cost [@nasa2016sehandbook]. The total cost of owning a system over its whole life is its [life cycle cost]{.term}.
+
+Changes also get more expensive with time [@nasa2016sehandbook]. Moving a station on a drawing costs an hour of work. Moving it after the concrete is poured costs thousands of dollars.
+
+## Say what the system must do
+
+Stakeholders speak in needs and wishes. "I want to get to class faster." "Bikes shouldn't block the sidewalk." Engineers can't design or test against a wish. They turn each need into a [requirement]{.term}, a statement of what the system must do or how well it must do it.
+
+A good requirement has a few properties [@nasa2016sehandbook].
+
+- It uses the word **shall**. This marks it as binding.
+- It states **one** thing.
+- It is **clear**. Two readers understand it the same way.
+- It is **verifiable**. You can check it with a test, a measurement, or an inspection.
+- It says **what** is needed, not **how** to build it.
+
+| Weak requirement | What is wrong | Better requirement |
+|:--|:--|:--|
+| Unlocking should be fast. | "Fast" can't be tested | The system shall unlock a bike within 10 seconds of a valid request. |
+| The bikes should be reliable and comfortable. | Two things, and neither can be measured | A bike shall operate for at least 500 rides between repairs. |
+| Use a Bluetooth lock. | Says how, not what | The system shall unlock a bike when the rider's phone has no cellular signal. |
+| Stations must usually have bikes. | "Usually" is vague | Each station shall have at least one bike available 95% of the time between 7 a.m. and 7 p.m. |
+
+: Turning weak requirements into verifiable ones {#tbl-requirements .striped}
+
+Look at the third row. The weak version picks a solution. The better version states the real need and leaves the designers free to find the best way to meet it.
+
+The Mars Climate Orbiter story is partly a requirements story. The spacecraft and ground teams needed one shared, written agreement about units, and a check that both sides followed it.
+
+## The V-model
+
+How do you get from requirements to a finished system? Many projects follow the [V-model]{.term}, shown in @fig-v-model [@sebok].
+
+![The V-model. Work goes down the left side, across the bottom, and up the right side. Each level on the right checks the work at the same level on the left.](../images/week05/v-model.png){#fig-v-model fig-alt="A V-shaped diagram. The left arm goes down from stakeholder needs to system requirements to subsystem design to component design. The bottom is build. The right arm goes up from component tests to subsystem integration and tests to system verification to validation. Dashed horizontal arrows link each level on the right to the same level on the left."}
+
+**Down the left side, define and break down.** Start with stakeholder needs. Turn them into system requirements. Split the system into [subsystems]{.term key="subsystem"}, such as stations, bikes, and the app, and then into components.
+
+**At the bottom, build.** Make or buy the components.
+
+**Up the right side, integrate and check.** Test each component. Join the components into subsystems and test those. Join the subsystems into the whole system and test it. Joining and testing in steps like this is called [integration]{.term}.
+
+The horizontal arrows are the key idea. Every level of definition on the left has a matching check on the right. The plan for each check is written when the requirement is written, not at the end.
+
+Two of those checks have names that are easy to confuse.
+
+- [Verification]{.term} asks, **"Did we build the system right?"** It checks the system against its requirements. Does a bike unlock within 10 seconds?
+- [Validation]{.term} asks, **"Did we build the right system?"** It checks the system against the stakeholders' real needs. Do students actually get to class faster? [@nasa2016sehandbook; @sebok]
+
+A system can pass verification and fail validation. Suppose every requirement is met, but students don't ride because the stations are in the wrong places. The team built the system right. It wasn't the right system.
+
+## Mind the interfaces
+
+Every part can work and the system can still fail. The Mars Climate Orbiter showed that. The trouble is often in the connections.
+
+The number of possible connections grows quickly. If a system has $n$ elements, the number of possible pairs is
+
+$$
+\text{Possible interfaces} = \frac{n(n-1)}{2} .
+$$
+
+A system with 4 elements has up to 6 interfaces. With 10 elements it has up to 45. With 20 it has up to 190. Doubling the parts roughly quadruples the connections.
+
+Systems engineers manage this in three ways.
+
+1. **List every interface.** Use a diagram like @fig-context for the outside and a similar one for the inside.
+2. **Write down what crosses each one.** Record the signal, the data format, the units, the connector, and the timing.
+3. **Test the interfaces early.** Don't wait until the whole system is assembled.
+
+The second step is the one that failed for the Mars Climate Orbiter. One number crossed an interface without agreed units.
+
+## Choosing among designs
+
+Early in a project there are several ways to meet the need. A [trade study]{.term} is a structured comparison of the options. The simplest tool for it is a [decision matrix]{.term}.
+
+### Worked example: three bike-share designs
+
+The team has three concepts.
+
+- **Docked stations.** Bikes lock into fixed racks.
+- **Dockless.** Bikes have built-in locks and can be left anywhere.
+- **Docked e-bikes.** Electric bikes that charge at fixed racks.
+
+**Step 1. Choose criteria and weights.** The team asks stakeholders what matters and how much. The weights add up to 1.
+
+**Step 2. Score each option** on each criterion from 1 (poor) to 5 (excellent).
+
+**Step 3. Multiply and add.** Multiply each score by its weight and add up the column.
+
+| Criterion | Weight | Docked stations | Dockless | Docked e-bikes |
+|:--|:--:|:--:|:--:|:--:|
+| Cost per ride | 0.30 | 3 | 4 | 2 |
+| Bikes available when needed | 0.25 | 3 | 4 | 4 |
+| Ease of use | 0.20 | 4 | 5 | 4 |
+| Maintenance effort | 0.15 | 4 | 2 | 3 |
+| Keeps sidewalks clear | 0.10 | 5 | 1 | 5 |
+| **Weighted total** | **1.00** | **3.55** | **3.60** | **3.35** |
+
+: Decision matrix for three bike-share concepts {#tbl-trade .striped}
+
+For docked stations, the total is
+
+$$
+0.30(3) + 0.25(3) + 0.20(4) + 0.15(4) + 0.10(5) = 3.55 .
+$$
+
+Dockless wins, 3.60 to 3.55. But that is almost a tie, so don't stop here.
+
+**Step 4. Test the result.** How sure are you about the weights? Suppose the city says sidewalk clutter is a serious concern. The team raises that weight from 0.10 to 0.20 and lowers cost per ride from 0.30 to 0.20. Now docked stations score 3.75 and dockless scores 3.30. The winner changes.
+
+Checking how the answer moves when the inputs move is called sensitivity analysis. A decision matrix doesn't make the decision for you. It shows *why* one option leads and *what* would change the answer. That makes the conversation with stakeholders much better.
+
+{{< colab week05_trade_study.ipynb title="Trade study: choosing a design with a decision matrix" >}}
+
+## Will it work when it's needed?
+
+In @sec-week-04 you played Build for Uptime and saw how the arrangement of parts sets a system's [reliability]{.term}. Systems engineers use the same two rules.
+
+When every part must work, the parts form a [series system]{.term}. Multiply the reliabilities. A rental needs the app (0.99), the dock (0.97), and the bike (0.95) to all work.
+
+$$
+R_\text{series} = 0.99 \times 0.97 \times 0.95 = 0.912
+$$
+
+About 1 rental in 11 fails, even though every part looks good on its own.
+
+When a backup can take over, the parts form a [parallel system]{.term}. The stage fails only if all of its parts fail. If two bikes are waiting at the station and each works with probability 0.95, the chance that at least one works is
+
+$$
+R_\text{parallel} = 1 - (1 - 0.95)^2 = 0.9975 .
+$$
+
+Adding backup parts is called [redundancy]{.term}. It raises reliability, and it costs money. Deciding where redundancy is worth its cost is a trade study of its own.
+
+## Systems engineers at work
+
+Systems engineers work wherever products are complex, such as aircraft, cars, medical devices, hospitals, power grids, and space missions. Industrial engineers are well prepared for the role, because they are trained to see the whole.
+
+On a large project the systems engineer rarely designs a part. The job is to keep the requirements, the interfaces, the schedule of tests, and the trade studies in order, so that hundreds of specialists build one system and not hundreds of parts.
+
+At NDSU you can study this further in IMSE 450, Systems Engineering and Management [@ndsu-catalog-imse].
+
+::: {.activity title="Fix the requirement (10 minutes, pairs)"}
+A coffee shop wants a mobile ordering system. A manager wrote these requirements.
+
+1. The app should be easy to use.
+2. Orders must be ready quickly and correctly.
+3. The system shall use QR codes for pickup.
+4. The system should handle a lot of orders.
+
+For each one:
+
+1. Say what is wrong with it. Is it vague, does it state two things, or does it say how and not what?
+2. Rewrite it as one or more requirements with "shall" that you could verify.
+3. Say how you would verify it. Would you use a test, a measurement, or an inspection?
+
+Then list three stakeholders of the system other than the customer.
+:::
+
+## Key takeaways
+
+- Systems engineering turns a need into a working system and looks after it over its **whole life cycle**.
+- Draw the **boundary** first. Then list the stakeholders, the elements, and the **interfaces**.
+- Early decisions commit most of the life cycle cost, and changes get more expensive later.
+- A good **requirement** uses "shall," states one thing, and can be verified.
+- **Verification** asks whether you built the system right. **Validation** asks whether you built the right system.
+- A **decision matrix** makes a trade study visible. Always test how the result changes with the weights.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **In the Mars Climate Orbiter story, each team's software worked as that team intended. Where was the failure?**
+   *At the interface between the two teams' software. The units of the data passed between them weren't agreed and checked, and the project's reviews didn't catch it.*
+
+2. **Rewrite this requirement so it can be verified: "The bike-share app should respond quickly."**
+   *One good answer is "The app shall display the nearest three stations within 2 seconds of opening." Any answer works if it uses "shall," states one thing, and gives a number you can test.*
+
+3. **A team tests a new hospital check-in kiosk and confirms it meets all 40 of its requirements. Patients still line up at the front desk and ignore it. Did the kiosk pass verification? Did it pass validation?**
+   *It passed verification, because it meets its requirements. It failed validation, because it doesn't meet the real need.*
+
+4. **A system has 6 elements. What is the largest number of interfaces between pairs of elements?**
+   *$6 \times 5 / 2 = 15$.*
+
+5. **Options A and B are scored on cost (weight 0.6) and safety (weight 0.4). A scores 5 on cost and 2 on safety. B scores 3 on cost and 5 on safety. Which has the higher weighted total? What if the weights are swapped?**
+   *A scores $0.6(5) + 0.4(2) = 3.8$. B scores $0.6(3) + 0.4(5) = 3.8$. It is a tie. With the weights swapped, A scores 3.2 and B scores 4.2, so B wins. The weights decide the outcome.*
+
+6. **A checkout needs a scanner (0.98), a payment terminal (0.96), and a receipt printer (0.90) to all work. What is its reliability? What is it if a second printer is added in parallel?**
+   *In series, $0.98 \times 0.96 \times 0.90 = 0.847$. Two printers in parallel have reliability $1 - 0.10^2 = 0.99$, so the system becomes $0.98 \times 0.96 \times 0.99 = 0.931$.*
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+- The *NASA Systems Engineering Handbook* is free online and readable. Start with Chapter 2 [@nasa2016sehandbook].
+- The *INCOSE Systems Engineering Handbook* is the profession's standard reference [@incose2023handbook].
+- The *Guide to the Systems Engineering Body of Knowledge* (SEBoK) is a free online reference with articles on every topic in this chapter [@sebok].
+- Blanchard and Fabrycky's *Systems Engineering and Analysis* is a classic textbook that ties systems engineering to the analysis tools in this book [@blanchard2011].
+- NASA's own case study of the Mars Climate Orbiter is short and worth reading in full [@nasa2009lost].

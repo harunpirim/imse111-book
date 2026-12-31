@@ -1,38 +1,354 @@
 ---
-description: "Week 13 lecture notes (planned)."
+description: "How engineers decide whether a project is worth the money, using the time value of money, payback, present worth, and annual worth."
+image: ../images/week13/banner.jpg
 ---
 
-# Planning and Managing Engineering Projects {#sec-week-13}
+# Engineering Economics: Is It Worth It? {#sec-week-13}
 
 ::: chapter-meta
-[Week 13]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
+[Week 13]{.pill} [Draft v1]{.pill .pill-draft} [≈ 30 min read]{.pill}
 :::
 
-::: {.callout-important title="Learning objectives (tentative)" icon="false"}
+![Every engineering proposal ends with the same question. Is it worth the money?](../images/week13/banner.jpg){.chapter-banner fig-alt="Illustration of an old gray machine and a new green machine, with stacks of coins growing along a timeline between them and a balance scale above. Three engineers compare the two options."}
+
+::: {.callout-important title="Learning objectives" icon="false"}
 By the end of this week you should be able to:
 
-1. Build a work breakdown structure and Gantt chart.
-2. Find the critical path of a small project.
+1. Explain the time value of money and compute compound interest.
+2. Move a sum of money forward or backward in time and draw a cash flow diagram.
+3. Classify a cost as fixed, variable, incremental, sunk, direct, indirect, or overhead.
+4. Judge a project by its payback period and by its present worth at the MARR.
+5. Compare two alternatives with annual worth, using standard factor notation.
 :::
 
-::: {.callout-note title="Coming soon"}
-These lecture notes will be written from the instructor's Week 13 draft. The topics below are a working outline.
+::: {.story title="The foundry that fixed its air" source="https://betterbuildingssolutioncenter.energy.gov/showcase-projects/waupaca-foundry-inc-plant-1-compressed-air-system-optimization" source-title="U.S. Department of Energy, Better Buildings Solution Center"}
+Waupaca Foundry makes cast iron parts for cars and industrial machines. At its Plant 1 in Waupaca, Wisconsin, compressed air used 10% of the plant's electricity. An audit of the air system found waste on both sides. The compressors were old, and the plant was leaking air and running at a higher pressure than it needed [@doe2023waupaca].
+
+The team replaced two old water-cooled compressors with one air-cooled unit with a variable speed drive. They repaired leaks and lowered the system pressure from 95 psi to 87 psi. The project cost \$325,000. It saves about 1,100,000 kWh of electricity and \$185,000 every year. A state energy efficiency program paid rebates equal to 28% of the cost, and the project paid for itself in 1.24 years [@doe2023waupaca].
+
+**Why it matters:** Nobody spends \$325,000 on a good feeling. Someone had to estimate the costs and the savings and show that the money would come back. This week you learn how to make that case.
 :::
 
-## Planned topics
+## Why engineers need economics
 
-- [Project management]{.term} fundamentals
-- [Work breakdown structure]{.term}
-- [Gantt charts]{.term} and the [critical path]{.term}
-- Teams, roles, and communication
+Engineers design, build, and manage things. Every one of those jobs involves spending money. A stronger material costs more. A faster machine costs more. A safer layout may need a bigger building.
 
-## Play: Crash the Project
+Companies rarely choose a project because the technology is impressive. They choose it because the return is good enough. If you can't explain what your idea costs and what it earns, it won't get funded [@blank2024].
 
-::: {.callout-tip title="Play: Crash the Project (10 to 15 min)" icon="false"}
-Every day a project runs costs money. Find the [critical path]{.term}, then pay to shorten the right activities. Shorten an activity that has [slack]{.term key="activity-slack"} and you waste the money. Shorten the cheapest critical one and you save. Afterwards, see the whole [time-cost trade-off]{.term} and the schedule with the lowest total cost. The game practices [crashing]{.term} a project against its [indirect cost]{.term}.
+[Engineering economics]{.term} is the set of tools for comparing engineering choices in terms of money. It is an old part of the profession. Arthur Wellington, a railway engineer, wrote about choosing railway routes by their costs in the 1880s. He is regarded as the father of engineering economy and was apparently the first to argue for present value analysis of capital investments [@lewis2024wellington]. You'll meet present value later in this chapter.
 
-{{< game crash-the-project title="Crash the Project" height="900" >}}
+It is also a tested skill. The Fundamentals of Engineering exam for industrial and systems engineers has 110 questions, and 9 to 14 of them are on engineering economics [@ncees2020fe].
+
+## Money has a time value
+
+Would you rather have \$1,000 today or \$1,000 one year from now?
+
+Take it today. You could put it in a savings account and have more than \$1,000 in a year. A company could invest it in a machine that earns money. This idea is the [time value of money]{.term}. A dollar today is worth more than a dollar later. It is the most important idea in engineering economics [@blank2024].
+
+### Interest and interest rate
+
+[Interest]{.term} is the fee you pay to use someone else's money. It is the difference between what you owe at the end and what you borrowed. The amount you borrowed is called the [principal]{.term}.
+
+$$
+\text{Interest} = \text{amount owed now} - \text{principal}
+$$
+
+The [interest rate]{.term} expresses interest as a percentage of the principal for one time period, usually a year.
+
+$$
+\text{Interest rate (\%)} = \frac{\text{interest accrued per time unit}}{\text{principal}} \times 100\%
+$$
+
+Suppose you borrow \$1,000 and owe \$1,100 one year later. The interest is \$100, and the interest rate is $100 / 1{,}000 = 10\%$ per year.
+
+The same number has two names. The borrower calls it the interest rate paid. The lender or investor calls it the [rate of return]{.term} earned.
+
+### Compound interest
+
+In engineering economics we almost always use [compound interest]{.term}. Each period you earn interest on the principal *and* on the interest you earned before. @tbl-compound shows \$1,000 earning 10% per period.
+
+| Period | Beginning balance | Interest earned | Amount at end |
+|:--:|--:|--:|--:|
+| 1 | \$1,000 | \$100 | \$1,100 |
+| 2 | \$1,100 | \$110 | \$1,210 |
+| 3 | \$1,210 | \$121 | \$1,331 |
+
+: Compound interest at 10% per period {#tbl-compound .striped}
+
+The interest grows every period, from \$100 to \$110 to \$121, because the balance it is charged on keeps growing.
+
+## Moving money through time
+
+Four symbols describe most problems in this chapter.
+
+- $P$ is the present value, an amount of money now.
+- $F$ is the future value, an amount of money at a later time.
+- $i$ is the interest rate per period, written as a decimal in formulas.
+- $N$ is the number of periods.
+
+### Future value
+
+Look at @tbl-compound again. Each period multiplies the balance by $(1 + i)$. After $N$ periods the [future value]{.term} is
+
+$$
+F = P(1 + i)^N .
+$$
+
+**Example.** You deposit \$1,000 today in a savings account that pays 3% per year and leave it for 2 years. Then $P = 1{,}000$, $i = 0.03$, and $N = 2$.
+
+$$
+F = 1{,}000 \times (1 + 0.03)^2 = \$1{,}060.90
+$$
+
+### The Rule of 72
+
+How long does money take to double? The [Rule of 72]{.term} gives a quick estimate. Divide 72 by the interest rate in percent.
+
+Invest \$1,000 at 8% per year. The rule says it doubles in about $72 / 8 = 9$ years. Check it with the formula.
+
+$$
+F = 1{,}000 \times (1 + 0.08)^9 = \$1{,}999.00
+$$
+
+That is very close to \$2,000. The rule is a [heuristic]{.term}, a rule of thumb. Use it for quick estimates and use the formula for real decisions.
+
+### Present value
+
+Often you know a future amount and want to know what it is worth today. Solve the same formula for $P$. The result is the [present value]{.term}.
+
+$$
+P = \frac{F}{(1 + i)^N}
+$$
+
+**Example.** You believe an ounce of gold will be worth \$1,060.90 in 2 years. You also believe gold will gain 3% per year until then. What should you be willing to pay today?
+
+$$
+P = \frac{1{,}060.90}{(1 + 0.03)^2} = \$1{,}000
+$$
+
+Moving a future amount back to today is called [discounting]{.term}.
+
+### Economic equivalence
+
+Different amounts of money at different times can have the same value. At an interest rate of 10% per year, \$100 now and \$110 one year from now are equivalent. If you had the \$100, you could invest it and have the \$110.
+
+This is [economic equivalence]{.term}. The amounts are equivalent, not equal, and only at that interest rate. At 5% per year they would no longer be equivalent.
+
+Equivalence is what makes comparison possible. You can't fairly add a cost paid today to a saving received in year 5. First move both to the same point in time, then compare.
+
+## Know your costs
+
+Before you can analyze a project, you need to know what kind of costs you are looking at [@sullivan2019].
+
+| Cost type | Meaning | Example |
+|:--|:--|:--|
+| [Fixed cost]{.term} | Doesn't change with the amount of activity, within a normal range | Your car insurance for the next 6 months costs the same whether you drive 5,000 or 8,000 miles |
+| [Variable cost]{.term} | Changes with the quantity of output | You spend more on gasoline if you drive 8,000 miles than 5,000 miles |
+| [Incremental cost]{.term} | The extra cost of making one more unit | See the example below |
+| [Sunk cost]{.term} | Already spent and can't be recovered | See the example below |
+| [Direct cost]{.term} | Material or labor that goes straight into the product | The wood in a wooden pencil, and the time of the worker who makes it |
+| Indirect cost | Material or labor that supports production but isn't in the product | Sweeping compound for the floor, and the time of supervisors and inspectors |
+| [Overhead]{.term} | Everything that isn't direct material or direct labor | Rent, utilities, and the indirect costs above |
+
+: Cost vocabulary for engineers {#tbl-costs .striped}
+
+**Incremental cost example.** One more unit costs \$50 in material and \$50 in labor, so \$100. A second extra unit needs overtime at 1.5 times normal pay, so it costs \$50 in material and \$75 in labor. Two more units cost \$225, not \$200. The cost of the next unit isn't always the cost of the last one.
+
+**Sunk cost example.** You put a \$1,000 down payment on a used molding machine priced at \$25,000. If you back out, you lose the down payment. Then you find an equally good machine from another seller for \$22,000.
+
+The \$1,000 is gone whichever machine you buy. It is a sunk cost, so leave it out. Compare only the money you still have to spend.
+
+- Option A: pay the remaining \$24,000 for the first machine.
+- Option B: pay \$22,000 for the second machine.
+
+Option B is \$2,000 cheaper. People often get this wrong. They feel they must "use" the down payment. Engineers compare future costs only.
+
+## Is the project worth it?
+
+In this class you'll use two methods to judge a project. There are several more, and you'll study them in IMSE 440, Engineering Economy [@ndsu-catalog-imse].
+
+### Simple payback period
+
+The [payback period]{.term} is the number of years until the money coming in equals the money spent.
+
+**Example.** A high-efficiency furnace costs \$20,000 and saves \$8,000 per year.
+
+$$
+\text{Payback period} = \frac{20{,}000}{8{,}000} = 2.5 \text{ years}
+$$
+
+Payback is easy to compute and easy to explain. It also tells you about risk. A project that pays back quickly returns your cash sooner, so it is usually seen as less risky than one that pays back slowly.
+
+It has two weaknesses. It ignores the time value of money, and it ignores everything that happens after the payback date. A project that saves money for 15 more years looks the same as one that breaks the day after it pays back.
+
+### The MARR, or hurdle rate
+
+Every company has a minimum return it expects from an investment. This is the [minimum attractive rate of return]{.term}, or [MARR]{.term key="minimum-attractive-rate-of-return"}. Many people call it the hurdle rate, because a project has to clear it.
+
+The MARR is specific to each company. It depends on what the company's money could earn elsewhere and how much risk it is willing to take.
+
+### Cash flow diagrams
+
+A [cash flow diagram]{.term} is a picture of a project's money over time. Time runs left to right. An arrow pointing down is money going out. An arrow pointing up is money coming in.
+
+**Example.** A project needs \$10,000 today. It produces \$4,000 of revenue at the end of each year for 3 years. At the end of year 3 the equipment can be sold for \$1,000. This last amount is the [salvage value]{.term}. The company's MARR is 10%. @fig-cashflow shows the diagram.
+
+![Cash flow diagram for the \$10,000 project. In year 3 the \$4,000 revenue and the \$1,000 salvage value arrive together.](../images/week13/cash-flow-diagram.png){#fig-cashflow fig-alt="A timeline from year 0 to year 3. A long arrow points down at year 0, labeled 10,000 dollars. Arrows point up at years 1, 2, and 3, each labeled 4,000 dollars, with an extra 1,000 dollar salvage arrow on top at year 3."}
+
+### Worked example: the present worth method
+
+The [present worth]{.term} method discounts every cash flow back to today at the MARR and adds them up. Use $P = F / (1 + i)^N$ for each year.
+
+| Year | Cash flow | Discount factor $1/(1.10)^N$ | Present value |
+|:--:|--:|--:|--:|
+| 0 | −\$10,000 | 1.0000 | −\$10,000.00 |
+| 1 | +\$4,000 | 0.9091 | +\$3,636.36 |
+| 2 | +\$4,000 | 0.8264 | +\$3,305.79 |
+| 3 | +\$5,000 | 0.7513 | +\$3,756.57 |
+| | | **Present worth** | **+\$698.72** |
+
+: Present worth of the \$10,000 project at a MARR of 10% {#tbl-pw .striped}
+
+The present worth (PW) is positive. What does that mean?
+
+- **PW > 0.** The project earns more than the MARR. It is worth considering.
+- **PW < 0.** The project doesn't earn the return the company requires. Reject it.
+- **PW = 0.** The project earns exactly the MARR.
+
+Notice what the method did. The project brings in \$13,000 and costs \$10,000, so it looks like a \$3,000 gain. After discounting at 10%, the gain is only \$698.72. Money that arrives later is worth less.
+
+Present worth has other names. Finance courses and spreadsheets call it [net present value]{.term}, or NPV. They are the same thing.
+
+::: {.callout-note title="A positive PW isn't the whole decision"}
+A positive present worth says the project is financially sound. It doesn't say the company should do it. Safety, quality, the environment, the people affected, and other projects competing for the same money all matter too. You'll come back to these questions in @sec-week-18.
+:::
+
+One more measure appears in the game below. The [internal rate of return]{.term}, or IRR, is the interest rate that makes the present worth exactly zero. For this project the IRR is about 13.8%. It is above the 10% MARR, which agrees with the positive PW.
+
+## Factors and notation
+
+So far you have moved single amounts. Real projects also have a series of equal payments, such as a yearly operating cost. A third symbol handles those.
+
+- $A$ is a uniform amount at the end of every period, for $N$ periods.
+
+Engineers move between $P$, $F$, and $A$ with six standard factors [@blank2024]. The notation looks odd at first, but it reads like a sentence. $(F/P, i, N)$ means "find $F$, given $P$, at interest rate $i$ for $N$ periods."
+
+| Factor | Find | Given | Formula | Value at 10%, 8 periods |
+|:--|:--:|:--:|:--|--:|
+| $(F/P, i, N)$ | $F$ | $P$ | $(1+i)^N$ | 2.1436 |
+| $(P/F, i, N)$ | $P$ | $F$ | $1/(1+i)^N$ | 0.4665 |
+| $(P/A, i, N)$ | $P$ | $A$ | $\dfrac{(1+i)^N - 1}{i(1+i)^N}$ | 5.3349 |
+| $(A/P, i, N)$ | $A$ | $P$ | $\dfrac{i(1+i)^N}{(1+i)^N - 1}$ | 0.18744 |
+| $(F/A, i, N)$ | $F$ | $A$ | $\dfrac{(1+i)^N - 1}{i}$ | 11.4359 |
+| $(A/F, i, N)$ | $A$ | $F$ | $\dfrac{i}{(1+i)^N - 1}$ | 0.08744 |
+
+: The six basic interest factors {#tbl-factors .striped}
+
+To use a factor, multiply. The equivalence example from earlier becomes
+
+$$
+F = 100\,(F/P, 10\%, 1) = 100 \times 1.10 = \$110 .
+$$
+
+Textbooks print tables of factor values for many interest rates and periods. Today most engineers use a spreadsheet or a few lines of Python, and you'll do both in this course. The notation is still worth learning. It is how engineers write down and check an economic analysis, and it is what you'll see on the FE exam.
+
+## Comparing alternatives with annual worth
+
+Most real decisions aren't "do it or don't." They are "which one?" A good way to compare options is [annual worth]{.term}, or AW. It converts everything about an option into one equivalent amount per year.
+
+Annual worth is linked to present worth and future worth by the factors above.
+
+$$
+\text{AW} = \text{PW}\,(A/P, i, N) = \text{FW}\,(A/F, i, N)
+$$
+
+An option usually has three kinds of money.
+
+- The first cost $P$, paid at the start.
+- The annual operating cost, paid every year. It is already an $A$.
+- The salvage value $S$, received at the end.
+
+Spread the first cost over the years with $(A/P)$, and spread the salvage value over the years with $(A/F)$.
+
+$$
+\text{AW} = -P\,(A/P, i, N) - \text{annual operating cost} + S\,(A/F, i, N)
+$$
+
+### Worked example: electric or propane?
+
+A warehouse needs a new lift truck and will keep it for 8 years. The MARR is 10%.
+
+| | Electric | Propane |
+|:--|--:|--:|
+| First cost | \$42,000 | \$30,000 |
+| Annual operating cost | \$6,500 | \$9,800 |
+| Salvage value after 8 years | \$6,000 | \$3,000 |
+
+: Two lift trucks {#tbl-trucks .striped}
+
+The propane truck is \$12,000 cheaper to buy. The electric truck is \$3,300 per year cheaper to run. Which matters more? From @tbl-factors, $(A/P, 10\%, 8) = 0.18744$ and $(A/F, 10\%, 8) = 0.08744$.
+
+$$
+\begin{aligned}
+\text{AW}_\text{electric} &= -42{,}000(0.18744) - 6{,}500 + 6{,}000(0.08744) = -\$13{,}847.84 \text{ per year} \\
+\text{AW}_\text{propane} &= -30{,}000(0.18744) - 9{,}800 + 3{,}000(0.08744) = -\$15{,}160.88 \text{ per year}
+\end{aligned}
+$$
+
+Both numbers are negative because both trucks are costs. Choose the one that costs less per year. The **electric truck** wins by about \$1,313 per year, even though it costs more to buy.
+
+Annual worth has one more advantage. It lets you compare options with different lives, such as a 10-year machine and a 20-year machine, as long as you assume each can be replaced with a similar one when it wears out.
+
+{{< colab week13_time_value_of_money.ipynb title="Is it worth it? Time value of money in Python" >}}
+
+::: {.callout-tip title="Play: Invest or Wait (10 to 15 min)" icon="false"}
+Should a plant spend money now to save money later? Read each project's [cash flow diagram]{.term}, then invest or wait. Your analyst can work out a [payback period]{.term}, a [net present value]{.term}, or an IRR, but there are never enough hours to check everything. Afterwards, compare your choices with the best value at the [MARR]{.term key="minimum-attractive-rate-of-return"} and see where payback alone goes wrong.
+
+{{< game invest-or-wait title="Invest or Wait" height="900" >}}
+:::
+
+::: {.activity title="The LED retrofit (15 minutes, pairs)"}
+A residence hall can replace its hallway lights with LEDs. The retrofit costs \$12,000 today. It saves \$3,200 per year for 5 years. There is no salvage value.
+
+1. Draw the cash flow diagram.
+2. Find the simple payback period.
+3. The university's MARR is 8%. Find the present worth. Should the project go ahead?
+4. Repeat step 3 with a MARR of 12%. Does your answer change? Explain why to another pair.
+
+*Hint:* $(P/A, 8\%, 5) = 3.9927$ and $(P/A, 12\%, 5) = 3.6048$.
+:::
+
+## Key takeaways
+
+- A dollar today is worth more than a dollar later. This is the **time value of money**.
+- Move money through time with $F = P(1+i)^N$ and $P = F/(1+i)^N$. Compare amounts only after moving them to the same point in time.
+- Ignore **sunk costs**. Compare the money you still have to spend or will receive.
+- **Payback** is quick and says something about risk, but it ignores the time value of money and everything after the payback date.
+- **Present worth** discounts every cash flow at the **MARR**. A positive value means the project clears the hurdle.
+- **Annual worth** turns each option into one cost per year, so you can compare them directly.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **You invest \$5,000 at 6% per year for 10 years. What is it worth at the end? How long would it take to double?**
+   *$F = 5{,}000 \times 1.06^{10} = \$8{,}954.24$. By the Rule of 72, about $72 / 6 = 12$ years.*
+
+2. **You will need \$20,000 in 5 years. How much must you deposit today at 7% per year?**
+   *$P = 20{,}000 / 1.07^5 = \$14{,}259.72$.*
+
+3. **A company paid \$40,000 last year for a market study. The study now suggests the new product will lose money. A manager says, "We have to launch it, or the \$40,000 is wasted." What is wrong with this argument?**
+   *The \$40,000 is a sunk cost. It is gone whether the product launches or not. The decision should rest only on future costs and revenues.*
+
+4. **A machine costs \$50,000 and saves \$15,000 per year for 4 years. It can then be sold for \$5,000. The MARR is 12%. Find the payback period and the present worth. Should the company buy it?**
+   *Payback is $50{,}000 / 15{,}000 = 3.33$ years. $\text{PW} = -50{,}000 + 15{,}000/1.12 + 15{,}000/1.12^2 + 15{,}000/1.12^3 + 20{,}000/1.12^4 = -\$1{,}262.17$. The present worth is negative, so the machine doesn't earn 12%. Don't buy it. Payback alone would have missed this.*
+
+5. **In the lift truck example, why are both annual worth values negative?**
+   *Both trucks only have costs in the analysis, since both do the same job. The better choice is the one with the smaller cost per year, which is the value closer to zero.*
 :::
 
 ::: keyterms
 :::
+
+## Further reading
+
+- Blank and Tarquin's *Engineering Economy* is a standard textbook with many worked examples [@blank2024].
+- Newnan and coauthors cover the same ground with a focus on decision making [@newnan2020].
+- The U.S. Department of Energy's Better Buildings Solution Center publishes real projects with their costs, savings, and payback. They make good practice problems [@doe2023waupaca].

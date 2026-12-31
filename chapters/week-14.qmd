@@ -2,7 +2,7 @@
 description: "Week 14 lecture notes (planned)."
 ---
 
-# Technical Reports and Professional Presentations {#sec-week-14}
+# Working with Data: Spreadsheets and Python {#sec-week-14}
 
 ::: chapter-meta
 [Week 14]{.pill} [Planned, awaiting draft]{.pill .pill-planned}
@@ -11,8 +11,8 @@ description: "Week 14 lecture notes (planned)."
 ::: {.callout-important title="Learning objectives (tentative)" icon="false"}
 By the end of this week you should be able to:
 
-1. Write a short technical memo.
-2. Deliver a clear, well-structured presentation.
+1. Build a well-structured engineering spreadsheet.
+2. Load, clean, and summarize a dataset in Python.
 :::
 
 ::: {.callout-note title="Coming soon"}
@@ -21,10 +21,18 @@ These lecture notes will be written from the instructor's Week 14 draft. The top
 
 ## Planned topics
 
-- Structure of a technical report
-- Writing clearly for engineers and managers
-- Figures, tables, and citations
-- Designing and delivering a presentation
+- Organizing engineering data
+- Spreadsheet formulas, references, and pivot tables
+- Python, pandas, and Colab for [data analytics]{.term}
+- Cleaning and validating data
+
+## Play: Data Sense
+
+::: {.callout-tip title="Play: Data Sense (10 to 15 min)" icon="false"}
+How good is your eye for data? In **Guess r** you estimate the [correlation coefficient]{.term} from a [scatter plot]{.term} and learn its traps. In **Find the Outlier** you tap the points a rule would flag as an [outlier]{.term}, then see how much they move the mean and r. Use it to practice looking at data before you summarize it.
+
+{{< game data-sense title="Data Sense" height="860" >}}
+:::
 
 ::: keyterms
 :::

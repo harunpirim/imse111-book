@@ -13,7 +13,7 @@ createGame({
   objective:
     "find the critical path and slack of a project network, shorten the project by crashing the cheapest critical activities first, and stop when another day costs more than it saves.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-13.html", label: "Week 13 · Planning and Managing Engineering Projects" },
+  chapter: { href: "../../chapters/week-16.html", label: "Week 16 · Planning and Managing Engineering Projects" },
   howToPlay: [
     "The diagram shows a project. Each box is an activity, and an arrow means the first activity must finish before the next can start.",
     "The longest path through the diagram is the <b>critical path</b>. It sets the project's length. Other activities have <b>slack</b>: spare days.",

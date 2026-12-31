@@ -39,7 +39,7 @@ createGame({
   objective:
     "read an X-bar and R control chart, apply run rules to spot a process change, and weigh false alarms (Type I errors) against late detection (Type II errors).",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-07.html", label: "Week 7 · Quality and Statistical Thinking" },
+  chapter: { href: "../../chapters/week-09.html", label: "Week 9 · Quality and Statistical Thinking" },
   howToPlay: [
     "A filling line puts 500 mL in each bottle. Every 15 minutes, 5 bottles are measured and plotted: their average (x̄) on the top chart and their range (R) on the bottom chart.",
     "At a hidden moment in every round, something goes wrong. It might be a jump, a spread, or a slow drift.",

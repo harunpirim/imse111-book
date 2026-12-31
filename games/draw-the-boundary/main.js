@@ -814,7 +814,7 @@ createGame({
   tagline: "Split the machines that failed from the ones that didn't. Then meet the machines you haven't seen.",
   objective: "tell training error from test error, spot overfitting, and explain why a model must be judged on data it has never seen.",
   minutes: "10-20",
-  chapter: { href: "../../chapters/week-15.html", label: "Week 15 · Ethics, Sustainability, and the Future of IME" },
+  chapter: { href: "../../chapters/week-18.html", label: "Week 18 · Ethics, Sustainability, and the Future of IMSE" },
   howToPlay: [
     "Each point is one machine from last year's maintenance records, placed by its vibration and bearing temperature. A circle stayed healthy; a triangle failed within a month.",
     "Draw the <b>boundary</b>: above it you predict a failure, below it a healthy machine. Drag the two end handles, and tap the plot (or press <b>Add bend</b>) to add a bend you can drag.",

@@ -40,7 +40,7 @@ createGame({
   objective:
     "build delivery routes that visit every customer, respect truck capacity, and explain why a quick rule of thumb (a heuristic) can miss the shortest route.",
   minutes: "10-15",
-  chapter: { href: "../../chapters/week-09.html", label: "Week 9 · Supply Chains, Logistics, and Facilities" },
+  chapter: { href: "../../chapters/week-11.html", label: "Week 11 · Supply Chains, Logistics, and Facilities" },
   howToPlay: [
     "Trucks leave the <b>depot</b> (the dark square with a house), visit customers, and drive back. Your goal is the <b>shortest total distance</b>.",
     "Tap a customer to add it as the next stop of the active truck. Tap a routed customer to take it off its route.",

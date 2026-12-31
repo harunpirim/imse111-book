@@ -18,6 +18,9 @@ Click **Download .ipynb** instead and open the file in [Jupyter](https://jupyter
 | Week | Notebook | Open |
 |:----:|:---------|:-----|
 | 1 | IE by the numbers: throughput, bottlenecks, and takt time | {{< colab week01_ie_by_the_numbers.ipynb style="badge" >}} |
+| 5 | Trade study: choosing a design with a decision matrix | {{< colab week05_trade_study.ipynb style="badge" >}} |
+| 7 | When to automate, and how a feedback loop works | {{< colab week07_automation_and_control.ipynb style="badge" >}} |
+| 13 | Is it worth it? Time value of money in Python | {{< colab week13_time_value_of_money.ipynb style="badge" >}} |
 | -- | Template for new notebooks | {{< colab _template.ipynb style="badge" >}} |
 
 : Companion notebooks {.striped}
