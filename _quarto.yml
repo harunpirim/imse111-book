@@ -67,6 +67,7 @@ book:
   appendices:
     - notebooks.qmd
     - games.qmd
+    - visual-guide.qmd
     - glossary.qmd
     - references.qmd
 
@@ -76,13 +77,18 @@ colab:
   branch: "main"
   notebooks-dir: "notebooks"
 
-bibliography: references.bib
+bibliography:
+  - references.bib
+  - visuals/visuals.bib
 csl: apa.csl
 link-citations: true
 
 filters:
   - lua/ie-terms.lua
   - lua/boxes.lua
+  # Runs after Quarto's own filters so it can tidy the click-to-enlarge titles.
+  - path: lua/lightbox-title.lua
+    at: post-render
 shortcodes:
   - lua/colab.lua
   - lua/game.lua

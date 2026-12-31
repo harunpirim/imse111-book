@@ -33,4 +33,5 @@ This repository is a Quarto book of IMSE 111 (Introduction to Industrial and Man
 - Cross-references: `@sec-week-03`, `@fig-...`, `@tbl-...`.
 - Colab URLs come from `colab:` in `_quarto.yml`. Don't hard-code GitHub URLs.
 - Don't edit `lua/` or `styles/` unless the task is about the build or design.
+- Reusable teaching figures and tables live in `visuals/` (see `visuals/README.md` and `visuals/INDEX.md`). Before you draw a new diagram, check whether the library already has it, and place it with its include line, for example `{{< include /visuals/_fig-eoq-cost-curves.qmd >}}`.
 - Learning games live in `games/<slug>/` as static HTML, CSS, and JavaScript with no build step. Follow `games/README.md` to add one, run `node --test "games/**/*.test.js"` before committing, and list the game in `games.qmd`.

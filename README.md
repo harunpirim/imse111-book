@@ -35,6 +35,8 @@ games.qmd                Index page listing every learning game
 data/glossary.yml        IE terms: the single source for highlights and the glossary
 references.bib, apa.csl  Bibliography (APA 7)
 images/                  Cover and per-week illustrations (images/weekXX/)
+visuals/                 Reusable teaching figures and tables (see visuals/README.md)
+visual-guide.qmd         Visual Study Guide appendix, generated from visuals/catalog.yml
 styles/                  NDSU-branded theme, dark mode, term hover cards
 lua/                     Quarto filters/shortcodes powering the features below
 templates/               chapter-template.qmd for new weeks
@@ -58,6 +60,7 @@ AGENTS.md                Step-by-step instructions for draft → chapter convers
 | `{{< game line-balancer title="Line Balancer" >}}` | Embedded learning game from `games/line-balancer/` (auto-resizing iframe) |
 | `[@taylor1911]` | APA citation, added to References automatically |
 | ` ```{mermaid} ` | Process diagram / flowchart |
+| `{{< include /visuals/_fig-eoq-cost-curves.qmd >}}` | A figure or table from the visual library, with caption, alt text, and source (list in `visuals/INDEX.md`) |
 
 New terms go in `data/glossary.yml`. A term that isn't in the glossary shows a wavy red underline and a render warning.
 
