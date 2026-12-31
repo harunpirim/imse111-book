@@ -33,7 +33,7 @@ The team replaced two old water-cooled compressors with one air-cooled unit with
 
 Engineers design, build, and manage things. Every one of those jobs involves spending money. A stronger material costs more. A faster machine costs more. A safer layout may need a bigger building.
 
-Companies rarely choose a project because the technology is impressive. They choose it because the return is good enough. If you can't explain what your idea costs and what it earns, it won't get funded [@blank2018].
+Companies rarely choose a project because the technology is impressive. They choose it because the return is good enough. If you can't explain what your idea costs and what it earns, it won't get funded [@blank2024].
 
 [Engineering economics]{.term} is the set of tools for comparing engineering choices in terms of money. It is an old part of the profession. Arthur Wellington, a railway engineer, wrote about choosing railway routes by their costs in the 1880s. He is regarded as the father of engineering economy and was apparently the first to argue for present value analysis of capital investments [@lewis2024wellington]. You'll meet present value later in this chapter.
 
@@ -43,7 +43,7 @@ It is also a tested skill. The Fundamentals of Engineering exam for industrial a
 
 Would you rather have \$1,000 today or \$1,000 one year from now?
 
-Take it today. You could put it in a savings account and have more than \$1,000 in a year. A company could invest it in a machine that earns money. This idea is the [time value of money]{.term}. A dollar today is worth more than a dollar later. It is the most important idea in engineering economics [@blank2018].
+Take it today. You could put it in a savings account and have more than \$1,000 in a year. A company could invest it in a machine that earns money. This idea is the [time value of money]{.term}. A dollar today is worth more than a dollar later. It is the most important idea in engineering economics [@blank2024].
 
 ### Interest and interest rate
 
@@ -231,7 +231,7 @@ So far you have moved single amounts. Real projects also have a series of equal 
 
 - $A$ is a uniform amount at the end of every period, for $N$ periods.
 
-Engineers move between $P$, $F$, and $A$ with six standard factors [@blank2018]. The notation looks odd at first, but it reads like a sentence. $(F/P, i, N)$ means "find $F$, given $P$, at interest rate $i$ for $N$ periods."
+Engineers move between $P$, $F$, and $A$ with six standard factors [@blank2024]. The notation looks odd at first, but it reads like a sentence. $(F/P, i, N)$ means "find $F$, given $P$, at interest rate $i$ for $N$ periods."
 
 | Factor | Find | Given | Formula | Value at 10%, 8 periods |
 |:--|:--:|:--:|:--|--:|
@@ -349,6 +349,6 @@ A residence hall can replace its hallway lights with LEDs. The retrofit costs \$
 
 ## Further reading
 
-- Blank and Tarquin's *Engineering Economy* is a standard textbook with many worked examples [@blank2018].
-- Newnan and coauthors cover the same ground with a focus on decision making [@newnan2019].
+- Blank and Tarquin's *Engineering Economy* is a standard textbook with many worked examples [@blank2024].
+- Newnan and coauthors cover the same ground with a focus on decision making [@newnan2020].
 - The U.S. Department of Energy's Better Buildings Solution Center publishes real projects with their costs, savings, and payback. They make good practice problems [@doe2023waupaca].

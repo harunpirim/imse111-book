@@ -33,7 +33,7 @@ The idea spread. In 2024 factories around the world installed 542,000 industrial
 
 ## The world your factory competes in
 
-Why do manufacturers care so much about automation? Look at the world they work in [@groover2018automation].
+Why do manufacturers care so much about automation? Look at the world they work in [@groover2019automation].
 
 - **Globalization.** Countries that once did little manufacturing, such as China, India, and Mexico, are now major producers.
 - **International outsourcing.** Parts and products once made in the United States by American companies are now often made overseas or in nearby countries such as Mexico.
@@ -41,11 +41,11 @@ Why do manufacturers care so much about automation? Look at the world they work 
 - **A growing service sector.** More of the U.S. economy is services, and less is manufacturing.
 - **The need for efficiency.** U.S. manufacturers must run efficient operations to compete with countries where labor costs less.
 
-[Automation]{.term} is one of the main ways to get that efficiency. It is the technology by which a process or procedure is done without human assistance [@groover2018automation].
+[Automation]{.term} is one of the main ways to get that efficiency. It is the technology by which a process or procedure is done without human assistance [@groover2019automation].
 
 ## Why automate?
 
-Companies automate for many reasons, and cutting labor cost is only one of them. Groover lists nine [@groover2018automation].
+Companies automate for many reasons, and cutting labor cost is only one of them. Groover lists nine [@groover2019automation].
 
 1. To increase labor productivity.
 2. To reduce labor cost.
@@ -98,7 +98,7 @@ The lesson is general. Automation trades a high fixed cost for a low cost per un
 
 ## Three kinds of production systems
 
-How much of the work do people do? There are three basic answers [@groover2018automation].
+How much of the work do people do? There are three basic answers [@groover2019automation].
 
 - **Manual work system.** One or more workers do the job with hand tools and no powered equipment. Think of an inspector checking parts with a gauge.
 - **Worker-machine system.** A person operates powered equipment. A machinist running a lathe is the classic example. It is one of the most widely used kinds of system in manufacturing.
@@ -115,7 +115,7 @@ Automated manufacturing systems come in many forms.
 
 ## Three types of automation
 
-Automated manufacturing systems fall into three types. They differ in how much product variety they can handle and how many units they make [@groover2018automation].
+Automated manufacturing systems fall into three types. They differ in how much product variety they can handle and how many units they make [@groover2019automation].
 
 **[Fixed automation]{.term}.** The equipment itself fixes the sequence of operations. A bottling line or an engine block transfer line is built to do one thing, very fast.
 
@@ -145,7 +145,7 @@ Automated manufacturing systems fall into three types. They differ in how much p
 
 ## Automating the office side of the factory
 
-A production system has two parts, and both can be automated [@groover2018automation].
+A production system has two parts, and both can be automated [@groover2019automation].
 
 1. **The manufacturing systems in the factory.** These are the machines, robots, and lines described above.
 2. **The manufacturing support systems.** These are the people and procedures that design the product, plan and control production, and run the business.
@@ -159,7 +159,7 @@ The two categories overlap, because the support systems are connected to the fac
 
 ## Understand, simplify, automate
 
-Before automating anything, good engineers follow the [USA Principle]{.term} [@groover2018automation].
+Before automating anything, good engineers follow the [USA Principle]{.term} [@groover2019automation].
 
 1. **U**nderstand the existing process. Study its inputs and outputs. Chart it. Model it. Find out what really adds value.
 2. **S**implify the process. Remove unnecessary steps and moves. Combine steps where you can.
@@ -179,7 +179,7 @@ On the day the interview aired, he wrote on Twitter, "Yes, excessive automation 
 
 ### Ten strategies for automation and process improvement
 
-Once a process is understood and simplified, these ten strategies suggest where automation or other improvements can help [@groover2018automation].
+Once a process is understood and simplified, these ten strategies suggest where automation or other improvements can help [@groover2019automation].
 
 | Strategy | What it means |
 |:--|:--|
@@ -198,7 +198,7 @@ Once a process is understood and simplified, these ten strategies suggest where 
 
 ### Automation migration strategy
 
-New products rarely start out automated. Demand is uncertain at first, and the company wants to get to market quickly. A sensible plan moves toward automation in phases as demand grows [@groover2018automation].
+New products rarely start out automated. Demand is uncertain at first, and the company wants to get to market quickly. A sensible plan moves toward automation in phases as demand grows [@groover2019automation].
 
 ```{mermaid}
 %%| label: fig-migration
@@ -219,7 +219,7 @@ This is the break-even idea again, applied over time.
 
 ## Inside an automated system
 
-Every automated system has three basic elements [@groover2018automation].
+Every automated system has three basic elements [@groover2019automation].
 
 1. **Power** to carry out the process and run the system.
 2. **A program of instructions** to direct the process.
@@ -258,7 +258,7 @@ Think about the bottle filler. An open-loop filler opens the valve for exactly 2
 
 ## Sensors, actuators, and converters
 
-To control a process, a computer must collect data from it and send signals back to it. That takes four kinds of hardware [@groover2018automation].
+To control a process, a computer must collect data from it and send signals back to it. That takes four kinds of hardware [@groover2019automation].
 
 - Sensors to measure the process.
 - Actuators to act on the process.
@@ -309,11 +309,11 @@ $$
 \text{Resolution} = \frac{\text{full-scale range}}{2^n - 1} .
 $$
 
-An 8-bit ADC reading a 0 to 10 volt sensor has $2^8 = 256$ levels and a resolution of $10 / 255 \approx 0.039$ volts. A 12-bit ADC has 4,096 levels and a resolution of about 0.0024 volts [@groover2018automation].
+An 8-bit ADC reading a 0 to 10 volt sensor has $2^8 = 256$ levels and a resolution of $10 / 255 \approx 0.039$ volts. A 12-bit ADC has 4,096 levels and a resolution of about 0.0024 volts [@groover2019automation].
 
 ## Levels of automation
 
-Automation appears at five levels in a company. Each level is built from the one below it [@groover2018automation].
+Automation appears at five levels in a company. Each level is built from the one below it [@groover2019automation].
 
 | Level | What is controlled | Example |
 |:--|:--|:--|
@@ -329,7 +329,7 @@ As a rough guide, manufacturing engineers spend more of their time at levels 1 t
 
 ## The PLC: the factory's workhorse controller
 
-A [programmable logic controller]{.term}, or [PLC]{.term key="programmable-logic-controller"}, is a rugged industrial computer. It runs a program of instructions to carry out logic, sequencing, counting, and arithmetic functions that control machines and processes [@groover2018automation].
+A [programmable logic controller]{.term}, or [PLC]{.term key="programmable-logic-controller"}, is a rugged industrial computer. It runs a program of instructions to carry out logic, sequencing, counting, and arithmetic functions that control machines and processes [@groover2019automation].
 
 Before PLCs, machines were controlled by panels of electromechanical relays. Changing the logic meant rewiring the panel. The PLC was introduced around 1970 to replace those panels in factories that make discrete products. To change the logic, you change the program.
 
@@ -382,6 +382,6 @@ Then pick one open-loop system from the list. What sensor would you add to close
 
 ## Further reading
 
-- Groover's *Automation, Production Systems, and Computer-Integrated Manufacturing* is the standard textbook for this topic. Most of this chapter's framework comes from it [@groover2018automation].
+- Groover's *Automation, Production Systems, and Computer-Integrated Manufacturing* is the standard textbook for this topic. Most of this chapter's framework comes from it [@groover2019automation].
 - The International Federation of Robotics publishes yearly statistics on robots in factories around the world [@ifr2025worldrobotics].
 - For the manufacturing processes that automation controls, see @sec-week-06 and Groover's *Fundamentals of Modern Manufacturing* [@groover2019].
