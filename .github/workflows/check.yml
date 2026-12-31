@@ -31,3 +31,10 @@ jobs:
           test -f _book/games/pay-for-info/index.html
           test -f _book/games/shared/shell.js
           test -f _book/games.html
+
+  core-numbers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Worked numbers in the Quantitative Core match the arithmetic
+        run: python3 core/check_numbers.py

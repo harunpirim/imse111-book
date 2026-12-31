@@ -1,0 +1,370 @@
+---
+description: "Machine learning from first principles for IMSE: a model, a loss function, and an optimizer; gradient descent worked by hand; overfitting and test data; classification with nearest neighbors and logistic regression; and how to judge a classifier honestly."
+---
+
+# Machine Learning: Models That Learn from Data {#sec-core-ml}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 40 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. Describe a supervised learning problem with features, labels, a model, and a loss function.
+2. Explain training as an optimization problem and carry out two steps of gradient descent by hand.
+3. Explain overfitting and why a model must be judged on data it hasn't seen.
+4. Classify a new point with the nearest neighbors rule and with a logistic model.
+5. Build a confusion matrix and compute accuracy, precision, and recall, and say when accuracy misleads.
+6. Name three ways a machine learning project fails that have nothing to do with the algorithm.
+:::
+
+::: {.story title="A program that learned to beat its author" source="https://www.ibm.com/history/early-games" source-title="IBM, The games that helped AI evolve"}
+Arthur Samuel joined IBM in 1949. Working on the IBM 701, one of the company's early computers, he developed a program to play checkers. He didn't try to program in every good move. He made the program improve with experience. It recorded the positions it saw and whether each one eventually led to a win or a loss, and it used that record to choose its later moves [@ibm-early-games].
+
+Samuel called the idea "machine learning", and his 1959 paper put the term in its title [@samuel1959]. In 1962, after it had played thousands of games against itself, the program defeated a self-described checkers master, Robert Nealey. Its later record against human players was mixed [@ibm-early-games].
+
+**Why it matters:** Samuel's program contained everything in this chapter: data from experience, a way to score a choice, and a rule for adjusting itself to score better. Today the same recipe predicts machine failures, inspects parts, and forecasts demand.
+:::
+
+## What "learning" means
+
+In the earlier chapters of the Quantitative Core, *you* supplied the model. You wrote the EOQ cost function, or assumed arrivals were Poisson. In [machine learning]{.term} you supply a flexible family of models and let data choose among them.
+
+::: {#def-supervised}
+## Supervised learning
+
+You are given $n$ examples $(\mathbf{x}_1, y_1), \ldots, (\mathbf{x}_n, y_n)$. Each $\mathbf{x}_i$ is a vector of [features]{.term key="feature"}, the measured inputs. Each $y_i$ is a [label]{.term}, the output you want to predict. A [model]{.term key="ml-model"} is a function $f_{\theta}$ with adjustable numbers $\theta$, called its **parameters**. A [loss function]{.term} $\ell(y, \hat{y})$ measures how bad the prediction $\hat{y}$ is when the truth is $y$. **Training** means choosing the parameters that make the average loss on the examples as small as possible.
+
+$$
+\text{minimize over } \theta \qquad J(\theta) = \frac{1}{n}\sum_{i=1}^{n} \ell\big(y_i,\; f_{\theta}(\mathbf{x}_i)\big)
+$$ {#eq-erm}
+:::
+
+If the label is a number, such as hours until failure, the task is **regression**. If the label is a category, such as "fails" or "runs", the task is **classification**.
+
+Look at what @eq-erm is. It is an optimization problem in the sense of @sec-core-optimization, with the model's parameters as decision variables and the average loss as the objective. The data come from a probability distribution (@sec-core-probability), and the answer is a statistic computed from a sample (@sec-core-statistics). Machine learning is these three subjects working together.
+
+| Ingredient | In a predictive maintenance project |
+|:--|:--|
+| Example | One machine observed for one week |
+| Features $\mathbf{x}$ | Vibration level, bearing temperature, hours since last service |
+| Label $y$ | Did it fail within the next 30 days? (1 = yes, 0 = no) |
+| Model $f_\theta$ | A rule that turns the features into a probability of failure |
+| Loss $\ell$ | A penalty that is large when the rule is confidently wrong |
+| Training | Find the parameters with the smallest average loss on past machines |
+
+: The vocabulary on one example {#tbl-core-ml-vocab .striped}
+
+## Training is optimization
+
+The simplest model is a straight line with one feature, $f(x) = wx + b$. Its parameters are the slope $w$, called a weight, and the intercept $b$. The usual loss for regression is the squared error $\ell(y, \hat{y}) = (y - \hat{y})^2$, so the objective is the [mean squared error]{.term},
+
+$$
+J(w, b) = \frac{1}{n}\sum_{i=1}^{n} (w x_i + b - y_i)^2 .
+$$
+
+This is the least squares problem of @thm-least-squares, divided by $n$. You already know its exact solution. But most models have no formula for the best parameters, so you need a method that works without one.
+
+### Gradient descent
+
+Picture $J$ as a landscape over the $(w, b)$ plane. You stand at some point and want to reach the lowest valley, but you can only feel the slope under your feet. A natural plan is to step downhill, look again, and repeat.
+
+The slope in each direction is a **partial derivative**, the derivative with respect to one parameter with the others held fixed. The vector of all of them is the [gradient]{.term}, written $\nabla J$. It points in the direction of steepest increase, so you step the opposite way.
+
+::: {#def-gradient-descent}
+## Gradient descent
+
+Start from an initial guess $\theta_0$. Repeat
+
+$$
+\theta_{k+1} = \theta_k - \alpha\,\nabla J(\theta_k),
+$$
+
+where the step size $\alpha > 0$ is called the [learning rate]{.term}. Stop when the loss no longer improves.
+:::
+
+For the straight-line model, the power rule of @sec-core-models gives the two partial derivatives.
+
+$$
+\frac{\partial J}{\partial w} = \frac{2}{n}\sum_{i=1}^{n} (w x_i + b - y_i)\,x_i, \qquad
+\frac{\partial J}{\partial b} = \frac{2}{n}\sum_{i=1}^{n} (w x_i + b - y_i)
+$$
+
+Each is an average of the prediction errors. In the first one the errors are weighted by the inputs.
+
+::: {#exm-gradient-descent}
+## Two steps by hand
+
+Use the five orders of @exm-regression, with order size measured in tens of units so the numbers stay small: $x = 1, 2, 3, 4, 5$ and $y = 3.4, 4.6, 7.5, 8.4, 11.1$ hours. Start from $w = 0$ and $b = 0$ with learning rate $\alpha = 0.05$.
+
+**Start.** Every prediction is 0, so the errors are $-3.4, -4.6, -7.5, -8.4, -11.1$ and the loss is $J = 56.5$.
+
+**Step 1.** The gradient is
+
+$$
+\begin{aligned}
+\frac{\partial J}{\partial w} &= \frac{2}{5}\big[(-3.4)(1) + (-4.6)(2) + (-7.5)(3) \\
+&\qquad\; {} + (-8.4)(4) + (-11.1)(5)\big] \\[4pt]
+&= \frac{2}{5}(-124.2) = -49.68 \\[4pt]
+\frac{\partial J}{\partial b} &= \frac{2}{5}(-35.0) = -14.0
+\end{aligned}
+$$
+
+Both are negative, so raising $w$ and $b$ lowers the loss.
+
+$$
+\begin{gathered}
+w = 0 - 0.05(-49.68) = 2.484, \\[6pt]
+b = 0 - 0.05(-14.0) = 0.700, \\[6pt]
+J = 2.14
+\end{gathered}
+$$
+
+One step cut the loss from 56.5 to 2.14.
+
+**Step 2.** The new gradient is $(9.17,\; 2.30)$. It is positive this time because step 1 overshot a little. Then $w = 2.484 - 0.05(9.17) = 2.026$ and $b = 0.700 - 0.05(2.30) = 0.585$, with $J = 0.312$.
+
+**After 1,000 steps** the parameters settle at $w = 1.920$ and $b = 1.240$, with $J = 0.175$. That is the least squares line $\hat{y} = 1.24 + 0.192x$ from @exm-regression, since 1.92 hours per ten units is 0.192 hours per unit. Gradient descent found by repeated small steps what the formula found in one (@fig-core-gd).
+:::
+
+![Gradient descent on the five orders. The first two steps do most of the work, and the loss then creeps toward its lowest possible value.](../images/core/gradient-descent.png){#fig-core-gd fig-alt="Two panels. On the left, a scatter plot of five points with four lines: a flat starting line at zero, a line after step 1 that is too steep, and lines after step 2 and step 1,000 that pass close to the points. On the right, the loss on a logarithmic scale against the step number. It falls from 56.5 at the start to 2.14 after step 1 and 0.312 after step 2, then decreases slowly toward a dashed line at the lowest possible loss, 0.175."}
+
+Three facts about gradient descent are worth knowing.
+
+- **The learning rate matters.** If $\alpha$ is too small, progress is slow. If it is too large, each step overshoots and the loss can grow. With $\alpha = 0.1$ in this example, the loss increases at every step.
+- **Convexity decides what you get.** The squared-error loss of a linear model is convex, so by @thm-convex the only valley is the global minimum. The loss of a large neural network isn't convex, and gradient descent finds a good valley with no guarantee that it is the best.
+- **It scales.** The method needs only derivatives, and it works the same way with two parameters or two billion. That is why it trains nearly every modern model [@deisenroth2020].
+
+## The real goal is new data
+
+A model that predicts its own training examples perfectly can still be useless. The purpose of a model is to predict cases it has *not* seen. Its performance on new data is called [generalization]{.term}.
+
+::: {#def-overfitting}
+## Training error, test error, overfitting
+
+The [training error]{.term} is the average loss on the examples used to fit the model. The [test error]{.term} is the average loss on examples that were held back and never used in fitting. A model [overfits]{.term key="overfitting"} when it has learned the random noise in its training examples. Its training error is low and its test error is much higher.
+:::
+
+@fig-core-overfit shows an experiment. Fifteen points were generated from a smooth curve plus random noise. Polynomials of degree 1 to 9 were fitted to them, and each was tested on 500 fresh points from the same source.
+
+![Overfitting. A more flexible model always fits the training points better. On new data it improves only up to a point and then gets worse. The data are simulated.](../images/core/overfitting.png){#fig-core-overfit fig-alt="Two panels. On the left, 15 data points with three fitted curves: a straight line that misses the curved pattern, a degree 3 polynomial that follows the dashed true relationship closely, and a degree 9 polynomial that swings wildly between the points. On the right, error against polynomial degree on a logarithmic scale. Training error falls steadily from 0.35 at degree 1 to 0.04 at degree 9. Test error falls from 0.60 at degree 1 to its lowest value, 0.16, at degree 3, then rises, reaching 46 at degree 9."}
+
+| Model | Training error | Test error | What happened |
+|:--|:--:|:--:|:--|
+| Degree 1 (a line) | 0.35 | 0.60 | Too simple to follow the curve. It **underfits**. |
+| Degree 3 | 0.06 | 0.16 | Follows the pattern and ignores the noise. |
+| Degree 9 | 0.04 | 46 | Bends to pass near every point, noise included. It **overfits**. |
+
+: Mean squared error on training and test data {#tbl-core-overfit .striped}
+
+The training error falls every time the model gets more flexible. It has to. A more flexible model can do everything a simpler one can, and more. So training error can't tell you when to stop. Only held-back data can.
+
+The noise in this experiment has variance $0.35^2 = 0.12$. No model, however clever, can have an expected test error below that. The degree 3 model, at 0.16, is close to the best that is possible.
+
+::: {.callout-note title="Going deeper: the bias-variance decomposition" collapse="true"}
+Suppose the truth is $y = g(x) + \varepsilon$, where the noise $\varepsilon$ has mean 0 and variance $\sigma^2$. Train a model $\hat{f}$ on a random training set and predict at a point $x$. Averaged over training sets and noise, the expected squared error splits into three parts [@hastie2009].
+
+$$
+E\big[(y - \hat{f}(x))^2\big] = \underbrace{\big(g(x) - E[\hat{f}(x)]\big)^2}_{\text{bias}^2} \;+\; \underbrace{\operatorname{Var}\big(\hat{f}(x)\big)}_{\text{variance}} \;+\; \underbrace{\sigma^2}_{\text{noise}}
+$$
+
+**Bias** is the error of the average model, and it is high when the model is too simple (degree 1). **Variance** is how much the fitted model changes from one training set to another, and it is high when the model is too flexible (degree 9). The noise term can't be reduced. The proof uses the same step as the variance shortcut in @sec-core-probability. Add and subtract $E[\hat{f}(x)]$ inside the square, and the cross terms have expected value zero.
+:::
+
+### How to hold data back
+
+- **Split once.** Set aside part of the data, often 20%, as a **test set** before you do anything else. Fit on the rest.
+- **Tune on a third set.** If you compare several models, compare them on a **validation set** taken from the training data. Use the test set only once, at the very end. Otherwise you have picked the model that fits the test set best, and its score is too optimistic.
+- **Cross-validate when data are scarce.** Split the data into $k$ parts. Train on $k - 1$ of them, score on the one left out, rotate through all $k$, and average the scores.
+
+A test score is a statistic from a sample, so it has a standard error like any other (@sec-core-statistics). A model that scores 91% on 100 test cases hasn't been shown to beat one that scores 89%.
+
+## Classification
+
+Now let the label be a category. Two classic methods show the range of ideas.
+
+### Nearest neighbors
+
+The [k-nearest neighbors]{.term key="k-nearest-neighbors"} rule has no training step. To classify a new point, find the $k$ training examples closest to it and take a majority vote of their labels [@cover1967]. "Closest" means the smallest distance, and for two features that is $d = \sqrt{(x_1 - x_1')^2 + (x_2 - x_2')^2}$.
+
+Features must be on comparable scales first. If temperature runs from 40 to 90 and vibration from 0 to 5, temperature would dominate every distance. The usual fix is to **standardize** each feature to a $z$-score by subtracting its mean and dividing by its standard deviation.
+
+::: {#exm-knn}
+## Will this machine fail?
+
+Five machines have standardized vibration and temperature readings and a known outcome. A new machine reads $(0.4,\; 0.3)$.
+
+| Machine | Vibration ($z$) | Temperature ($z$) | Outcome | Distance to new machine |
+|:--:|:--:|:--:|:--:|:--:|
+| A | 0.5 | 0.2 | failed | 0.14 |
+| B | −0.4 | 0.1 | ran | 0.82 |
+| C | 0.9 | 1.0 | failed | 0.86 |
+| D | −1.0 | −0.8 | ran | 1.78 |
+| E | 0.1 | −0.3 | ran | 0.67 |
+
+: Five known machines and a new one {#tbl-core-knn .striped}
+
+For machine A, $d = \sqrt{(0.5 - 0.4)^2 + (0.2 - 0.3)^2} = \sqrt{0.02} = 0.14$.
+
+With $k = 1$ the nearest machine is A, so the prediction is "fail". With $k = 3$ the three nearest are A (failed), E (ran), and B (ran), so the vote is 2 to 1 for "run".
+:::
+
+The answer changed with $k$. A small $k$ follows every quirk of the training data and overfits. A large $k$ averages over distant points and underfits. You choose $k$ by validation, exactly as you chose the polynomial degree above. The Draw the Boundary game lets you see this trade-off.
+
+### Logistic regression
+
+A second approach returns a *probability*. Compute a score $z = w_1x_1 + \cdots + w_px_p + b$, which is linear in the features, and squeeze it into the range from 0 to 1 with the **sigmoid** function.
+
+$$
+\hat{p} = \sigma(z) = \frac{1}{1 + e^{-z}}
+$$
+
+When $z = 0$, $\hat{p} = 0.5$. Large positive scores give probabilities near 1, and large negative scores give probabilities near 0. This model is called [logistic regression]{.term}. The points where $\hat{p} = 0.5$, that is, where $w_1x_1 + \cdots + w_px_p + b = 0$, form a line or plane called the [decision boundary]{.term}.
+
+Squared error isn't a good loss for probabilities. The standard choice is the **log loss**,
+
+$$
+\ell(y, \hat{p}) = -\big[\,y \ln \hat{p} + (1 - y)\ln(1 - \hat{p})\,\big],
+$$
+
+which equals $-\ln \hat{p}$ when the true label is 1 and $-\ln(1 - \hat{p})$ when it is 0. It is small when the model gives the true outcome a high probability, and it grows without limit as the model becomes confidently wrong. The average log loss of a logistic model is convex in the weights, so gradient descent reaches its global minimum [@hastie2009].
+
+::: {#exm-logistic}
+## A one-feature failure model
+
+A trained model for a pump is $z = -6 + 0.8v$, where $v$ is the vibration in mm/s.
+
+- At $v = 5$: $z = -2$ and $\hat{p} = 1/(1 + e^{2}) = 0.12$.
+- At $v = 10$: $z = 2$ and $\hat{p} = 1/(1 + e^{-2}) = 0.88$.
+- The decision boundary is where $z = 0$, at $v = 7.5$ mm/s.
+
+Suppose the model says $\hat{p} = 0.88$. If the pump does fail, the loss is $-\ln 0.88 = 0.13$. If it doesn't, the loss is $-\ln 0.12 = 2.13$. Being confidently wrong costs 17 times as much.
+:::
+
+## Is the classifier any good?
+
+A classifier's results on test data are summarized in a [confusion matrix]{.term}, a table of predicted against actual labels.
+
+::: {#def-classification-metrics}
+## Accuracy, precision, and recall
+
+Call the class you are looking for "positive". Let TP, FP, FN, and TN be the numbers of true positives, false positives, false negatives, and true negatives. Then
+
+$$
+\begin{gathered}
+\text{accuracy} = \frac{TP + TN}{\text{all cases}}, \\[6pt]
+\text{precision} = \frac{TP}{TP + FP}, \\[6pt]
+\text{recall} = \frac{TP}{TP + FN} .
+\end{gathered}
+$$
+:::
+
+Precision answers "when the model raises an alarm, how often is it right?" Recall answers "of the real problems, how many did the model catch?" A false positive is a Type I error and a false negative is a Type II error, in the language of @sec-core-statistics.
+
+::: {#exm-confusion}
+## Ninety-five percent accurate, and useless
+
+A plant has 1,000 machines, and 50 of them will fail this month. A model flags 80 machines. Of those, 40 really fail.
+
+| | Actually fails | Actually runs | Total |
+|:--|:--:|:--:|:--:|
+| **Model says "fail"** | 40 (TP) | 40 (FP) | 80 |
+| **Model says "run"** | 10 (FN) | 910 (TN) | 920 |
+| **Total** | 50 | 950 | 1,000 |
+
+: Confusion matrix for the failure model {#tbl-core-confusion .striped}
+
+$$
+\begin{gathered}
+\text{accuracy} = \frac{40 + 910}{1{,}000} = 95\%, \\[6pt]
+\text{precision} = \frac{40}{80} = 50\%, \\[6pt]
+\text{recall} = \frac{40}{50} = 80\%
+\end{gathered}
+$$
+
+Now consider a "model" that always says "run". It is right about all 950 healthy machines and wrong about the 50 that fail, so its accuracy is also 95%. Its recall is zero. It never catches a failure.
+
+When one class is rare, accuracy says almost nothing. This is the base rate effect of @exm-bayes-inspection again. Always compare a model with the simplest possible baseline, and report precision and recall.
+:::
+
+Precision and recall pull against each other. A logistic model flags a machine when $\hat{p}$ is above a threshold. Lower the threshold and you catch more failures, so recall rises, but you raise more false alarms, so precision falls. Where to set it is an engineering and economic decision. Compare the cost of a missed failure with the cost of an unnecessary inspection, just as the newsvendor compared $c_u$ with $c_o$ in @thm-newsvendor.
+
+## Learning without labels
+
+Sometimes there is no label to predict, and you only want to find structure in the data. This is **unsupervised learning**. The best-known method is $k$-means [clustering]{.term}, which splits the data into $k$ groups so that points are close to the center of their own group [@lloyd1982]. It minimizes
+
+$$
+\sum_{j=1}^{k}\;\sum_{\mathbf{x}_i \text{ in group } j} \lVert \mathbf{x}_i - \mathbf{c}_j \rVert^2 ,
+$$
+
+the total squared distance from each point to its group's center $\mathbf{c}_j$. The algorithm repeats two steps. Assign every point to its nearest center, then move each center to the mean of its points. Neither step can increase the objective, so the method always settles. The problem isn't convex, so different starting centers can give different groupings. Industrial engineers use clustering to group parts into families with similar processing needs, or customers into segments with similar demand.
+
+## Where projects really fail
+
+The algorithm is rarely the weak point. Projects fail for reasons the mathematics doesn't show.
+
+- **The data don't represent the future.** A model trained on last year's products is tested by this year's. When the process changes, the model's accuracy decays, so it has to be monitored like any other process (@sec-core-statistics).
+- **Information leaks from the answer.** If a feature is recorded *after* the outcome, the model looks excellent in testing and fails in use. A "maintenance work order opened" field predicts failure perfectly and is useless for prediction.
+- **The labels are wrong or biased.** A model trained on past decisions learns to repeat them, including the unfair or mistaken ones.
+- **Nobody acts on the output.** A prediction creates value only when it changes a decision. Design the decision first.
+
+The U.S. National Institute of Standards and Technology publishes a framework for managing these risks, built around the idea that a trustworthy system must be valid and reliable, safe, accountable, and explainable, among other properties [@nist2023airmf]. As the engineer you are responsible for the decision, whatever the model says.
+
+{{< colab core_machine_learning.ipynb title="Machine learning from scratch: gradient descent, overfitting, and a classifier" >}}
+
+::: {.callout-tip title="Play: Draw the Boundary" icon="false"}
+In **Draw the Boundary**, one of the book's [learning games](../games.qmd), you draw a decision boundary by hand to predict which machines will fail. You'll find that a boundary with zero training error can do badly on new machines.
+:::
+
+::: {.activity title="Tune the alarm (15 minutes, pairs)"}
+Use the confusion matrix of @exm-confusion. Inspecting a flagged machine costs \$200. A failure that isn't caught costs \$5,000. A failure that is caught costs only the inspection.
+
+1. Compute the total monthly cost of using the model.
+2. Compute the total monthly cost of the "always run" rule and of an "inspect everything" rule.
+3. A lower threshold would flag 200 machines and catch 48 of the 50 failures. Is that better? Show the calculation.
+4. State in one sentence what precision and recall the plant *should* want, and why accuracy didn't help you decide.
+:::
+
+## Key takeaways
+
+- **Supervised learning** fits a model to labeled examples by minimizing an average **loss**. Training is an optimization problem.
+- **Gradient descent** repeats $\theta \leftarrow \theta - \alpha\nabla J(\theta)$. For a convex loss it reaches the global minimum.
+- Training error always falls as a model gets more flexible. **Test error** on held-back data is the only honest measure, and it reveals **overfitting**.
+- **Nearest neighbors** classifies by a vote of nearby examples. **Logistic regression** turns a linear score into a probability with the sigmoid function.
+- **Accuracy** misleads when one class is rare. Report **precision** and **recall**, and compare with a simple baseline.
+- Most failures come from the **data and the decision**, not from the algorithm.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **For each task, say whether it is regression, classification, or clustering: (a) predicting tomorrow's demand in units, (b) deciding whether a weld image shows a defect, (c) grouping 500 part numbers into families with no labels given.**
+   *(a) Regression. (b) Classification. (c) Clustering, which is unsupervised.*
+
+2. **A model $f(x) = wx$ is fitted to the single example $x = 2$, $y = 10$ with squared-error loss $J(w) = (2w - 10)^2$. Starting from $w = 0$ with $\alpha = 0.1$, do two steps of gradient descent.**
+   *$J'(w) = 4(2w - 10)$. Step 1: $J'(0) = -40$, so $w = 0 + 0.1(40) = 4$. Step 2: $J'(4) = -8$, so $w = 4 + 0.8 = 4.8$. The minimum is at $w = 5$.*
+
+3. **In question 2, what happens with $\alpha = 0.3$?**
+   *Step 1 gives $w = 0 + 0.3(40) = 12$, and step 2 gives $w = 12 - 0.3(56) = -4.8$. The steps overshoot farther each time and the loss grows. The learning rate is too large.*
+
+4. **A model has a training error of 0.02 and a test error of 0.45. What is happening, and what are two things you could try?**
+   *It is overfitting. Use a simpler model, or get more training data. Choosing the model's flexibility by validation would also help.*
+
+5. **In @exm-knn, what does the rule predict with $k = 5$?**
+   *All five machines vote. Three ran and two failed, so the prediction is "run".*
+
+6. **A logistic model has $z = -4 + 0.5x$. Find the predicted probability at $x = 10$ and the decision boundary.**
+   *At $x = 10$, $z = 1$ and $\hat{p} = 1/(1 + e^{-1}) = 0.73$. The boundary is where $z = 0$, at $x = 8$.*
+
+7. **A defect detector is tested on 500 parts, of which 25 are defective. It flags 30 parts, and 20 of those are defective. Find the accuracy, precision, and recall.**
+   *TP = 20, FP = 10, FN = 5, TN = 465. Accuracy $= 485/500 = 97\%$, precision $= 20/30 = 67\%$, recall $= 20/25 = 80\%$.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **A first textbook.** *An Introduction to Statistical Learning* is written for readers with one course in statistics. Its chapters 2 to 5 cover most of what is here, and the authors make it free to read online [@james2021].
+- **The mathematics.** *Mathematics for Machine Learning* builds the linear algebra, calculus, and probability that the field uses, and is also free online [@deisenroth2020]. *The Elements of Statistical Learning* is the advanced reference [@hastie2009].
+- **Where the name came from.** Samuel's checkers paper is the source of the term "machine learning" [@samuel1959].
+- **Nearest neighbors and clustering.** Cover and Hart proved the first guarantees for the nearest neighbor rule [@cover1967]. Lloyd's paper gives the $k$-means algorithm [@lloyd1982].
+- **Using models responsibly.** The NIST AI Risk Management Framework is short and written for practitioners [@nist2023airmf].

@@ -1,0 +1,399 @@
+---
+description: "Optimization for IMSE: decision variables, objectives, and constraints; the economic order quantity derived two ways; convexity; linear programming and why the best plan is at a corner; shadow prices; integer decisions and heuristics."
+---
+
+# Optimization: Finding the Best Decision {#sec-core-optimization}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 40 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. Write a decision problem as decision variables, an objective function, and constraints.
+2. Derive the economic order quantity with calculus and without it, and explain why the answer is robust.
+3. Say what makes a problem convex and why that matters.
+4. Formulate a two-variable linear program, solve it by graph, and explain why an optimal plan sits at a corner point.
+5. Identify binding constraints and compute a shadow price.
+6. Explain why integer decisions and routing problems are hard, and what a heuristic and an optimality gap are.
+:::
+
+::: {.story title="The best order for 160 stops" source="https://www.informs.org/Impact/O.R.-Analytics-Success-Stories/UPS-On-Road-Integrated-Optimization-and-Navigation-ORION-Project" source-title="INFORMS, O.R. and Analytics Success Stories"}
+A UPS driver serves an average of 160 customers a day. In what order should the stops be made? The number of possible orders for 160 stops is $160!$, which is about $4.7 \times 10^{284}$. No computer will ever check them all.
+
+UPS built a system called ORION, for On-Road Integrated Optimization and Navigation, to find a very good order anyway. Each morning it gives the driver an optimized sequence for the day's deliveries. ORION was more than 10 years in the making. By December 2015 more than 35,000 of the company's 55,000 U.S. drivers were using it. At full deployment it was expected to save \$300 to \$400 million a year and to cut fuel use by 10 million gallons and carbon dioxide emissions by 100,000 metric tons a year. The project won the 2016 Franz Edelman Award, the top prize for applied operations research [@informs2022orion; @holland2017].
+
+**Why it matters:** "Try a few options and pick the best" stops working when there are more options than atoms in the universe. Optimization replaces trial and error with mathematics that finds the best choice, or one that is provably close to it.
+:::
+
+## The anatomy of an optimization problem
+
+Every optimization problem has the same three parts.
+
+::: {#def-optimization}
+## Optimization problem
+
+An [optimization]{.term} problem asks for the values of the [decision variables]{.term key="decision-variable"} $x$ that make an [objective function]{.term} $f(x)$ as small (or as large) as possible, among the values that satisfy every [constraint]{.term}.
+
+$$
+\text{minimize } f(x) \quad \text{subject to } x \in F
+$$
+
+The set $F$ of values that satisfy all the constraints is the [feasible region]{.term}. A point $x^* \in F$ is an **optimal solution**, or **global minimum**, if $f(x^*) \le f(x)$ for every $x \in F$. It is a **local minimum** if that holds for the feasible points near $x^*$.
+:::
+
+Maximizing $f$ is the same as minimizing $-f$, so one theory covers both.
+
+Before any mathematics, answer three questions in plain words.
+
+1. **What can I choose?** These are the decision variables. Give each a symbol and a unit.
+2. **What am I trying to achieve?** This is the objective. It must be one number computed from the variables.
+3. **What limits me?** These are the constraints: capacity, budget, demand, physics, policy.
+
+Getting this formulation right is the engineering. Solving it is, more and more, the computer's job.
+
+## One variable, no constraints: the economic order quantity
+
+Start with the oldest model in industrial engineering [@harris1913]. A store sells $D$ units of an item per year at a steady rate. Each order costs $S$ dollars to place, whatever its size. Holding one unit in stock for a year costs $H$ dollars. How many units $Q$ should each order contain?
+
+**Assumptions.** Demand is constant and known. An order arrives all at once, just as the stock reaches zero. No shortages are allowed, and the price per unit doesn't depend on $Q$.
+
+**The model.** You place $D/Q$ orders per year, so ordering costs $(D/Q)\,S$ per year. Stock falls steadily from $Q$ to 0, so the average stock is $Q/2$ and holding costs $(Q/2)\,H$ per year. The total yearly cost is
+
+$$
+TC(Q) = \frac{D}{Q}S + \frac{Q}{2}H, \qquad Q > 0 .
+$$ {#eq-eoq-cost}
+
+*Units check:* (units/year ÷ units/order) × \$/order = \$/year, and units × \$/(unit·year) = \$/year.
+
+::: {#thm-eoq}
+## Economic order quantity
+
+Under the assumptions above, the order size that minimizes $TC(Q)$ and the minimum cost are
+
+$$
+Q^* = \sqrt{\frac{2DS}{H}}, \qquad TC(Q^*) = \sqrt{2DSH} .
+$$
+
+At $Q^*$ the yearly ordering cost equals the yearly holding cost.
+:::
+
+::: {.proof}
+*With calculus.* Differentiate @eq-eoq-cost and set the derivative to zero, as in @thm-first-order.
+
+$$
+TC'(Q) = -\frac{DS}{Q^2} + \frac{H}{2} = 0 \quad\Rightarrow\quad Q^2 = \frac{2DS}{H}
+$$
+
+The second derivative is $TC''(Q) = 2DS/Q^3$, which is positive for every $Q > 0$. So the curve bends upward everywhere and its only flat point is the global minimum. At $Q^*$, the ordering cost is $DS/Q^* = \sqrt{DSH/2}$ and the holding cost is $Q^*H/2 = \sqrt{DSH/2}$. They are equal, and they add to $\sqrt{2DSH}$.
+:::
+
+You don't need calculus to prove this. A fact from algebra does it.
+
+::: {.callout-note title="Going deeper: a proof with no calculus" collapse="true"}
+For any two positive numbers $a$ and $b$, $(\sqrt{a} - \sqrt{b})^2 \ge 0$. Expand the square to get $a + b \ge 2\sqrt{ab}$, with equality exactly when $a = b$. This is the inequality between the arithmetic and geometric means.
+
+Take $a = DS/Q$ and $b = QH/2$. Their product is $ab = DSH/2$, and it doesn't depend on $Q$. So for every $Q > 0$,
+
+$$
+TC(Q) = a + b \;\ge\; 2\sqrt{\frac{DSH}{2}} = \sqrt{2DSH},
+$$
+
+with equality exactly when $DS/Q = QH/2$, that is, when $Q = \sqrt{2DS/H}$. This proves at once that $\sqrt{2DSH}$ is the lowest possible cost, that only $Q^*$ achieves it, and that the two costs are equal there. The same argument explains @exm-cost-minimum.
+:::
+
+::: {#exm-eoq}
+## An order size for a campus store
+
+A campus store sells $D = 1{,}200$ notebooks a year. An order costs $S = \$5$ to place, and holding a notebook for a year costs $H = \$1.20$.
+
+$$
+\begin{gathered}
+Q^* = \sqrt{\frac{2(1{,}200)(5)}{1.20}} = \sqrt{10{,}000} = 100 \text{ notebooks}, \\[6pt]
+TC(Q^*) = \sqrt{2(1{,}200)(5)(1.20)} = \$120 \text{ per year}
+\end{gathered}
+$$
+
+The store orders $1{,}200/100 = 12$ times a year, once a month. Ordering costs $12 \times 5 = \$60$ and holding costs $50 \times 1.20 = \$60$, as the theorem promises (@fig-core-eoq).
+:::
+
+![Yearly cost against order size for the campus store. Holding cost rises, ordering cost falls, and their sum is lowest where the two are equal.](../images/figures/eoq-cost-curves.png){#fig-core-eoq fig-alt="A chart of cost per year against order size. Holding cost rises in a straight line. Ordering cost falls along a curve. Their sum, total cost, is U-shaped with its lowest point, 120 dollars a year, at an order size of 100 units. At that point ordering cost and holding cost are both 60 dollars."}
+
+### How wrong can you be? Sensitivity
+
+The inputs $D$, $S$, and $H$ are estimates. Does a poor estimate ruin the answer? Divide @eq-eoq-cost by the minimum cost and simplify.
+
+$$
+\frac{TC(Q)}{TC(Q^*)} = \frac{1}{2}\left(\frac{Q}{Q^*} + \frac{Q^*}{Q}\right)
+$$ {#eq-eoq-sensitivity}
+
+Ordering 20% too little ($Q = 80$) gives a ratio of $\tfrac{1}{2}(0.8 + 1.25) = 1.025$. The cost is only 2.5% above the minimum, \$123 instead of \$120. Ordering 20% too much ($Q = 120$) costs 1.7% more. Even doubling the order costs just 25% more. The cost curve is flat near its bottom, so the EOQ forgives errors. This is why a model with such simple assumptions has stayed useful for more than a century [@hopp2008].
+
+Checking how the answer changes when the inputs change is called [sensitivity analysis]{.term}. It belongs in every optimization study.
+
+## Convexity: when a local best is the global best
+
+The EOQ worked out cleanly because its cost curve has one valley. Some problems have many valleys, and a search that only looks nearby can stop in the wrong one. The property that rules this out has a name.
+
+::: {#def-convex}
+## Convex set and convex function
+
+A set $F$ is [convex]{.term key="convexity"} if, for any two points in $F$, the whole line segment between them is in $F$. A function $f$ is **convex** if, for any two points $x$ and $y$ and any $t$ between 0 and 1,
+
+$$
+f\big(tx + (1-t)y\big) \;\le\; t\,f(x) + (1-t)\,f(y) .
+$$
+
+In words, the chord between any two points on the graph lies on or above the graph. A smooth function of one variable is convex exactly when $f''(x) \ge 0$ everywhere.
+:::
+
+::: {#thm-convex}
+## Local is global for convex problems
+
+If $f$ is a convex function and the feasible region $F$ is a convex set, then every local minimum of $f$ over $F$ is a global minimum.
+:::
+
+::: {.proof}
+Suppose $x^*$ is a local minimum but some feasible $y$ has $f(y) < f(x^*)$. Because $F$ is convex, every point $z_t = t\,y + (1-t)\,x^*$ with $0 < t \le 1$ is feasible. By convexity of $f$,
+$f(z_t) \le t\,f(y) + (1-t)\,f(x^*) < f(x^*)$.
+Taking $t$ close to 0 puts $z_t$ as near to $x^*$ as you like, with a strictly smaller value of $f$. That contradicts the claim that $x^*$ is a local minimum. So no such $y$ exists.
+:::
+
+![A convex cost curve has one valley, so a search that goes downhill always ends at the best point. A non-convex curve can trap the same search in a valley that isn't the lowest.](../images/core/convex-vs-nonconvex.png){#fig-core-convex fig-alt="Two panels. On the left, a bowl-shaped convex curve with a chord drawn above it and a single lowest point marked global minimum. On the right, a wavy non-convex curve with two valleys. The shallower valley is marked local minimum and the deeper one is marked global minimum. A chord between two points on the curve passes below part of the curve."}
+
+The EOQ cost is convex, since $TC''(Q) > 0$. So is the least squares problem of @thm-least-squares. So is every linear program, which comes next. Convex problems with millions of variables are solved routinely. Non-convex problems of modest size can be very hard [@boyd2004].
+
+## Linear programming
+
+In a [linear program]{.term key="linear-programming"} (LP), the objective and every constraint are linear in the decision variables. George Dantzig developed the first general method for solving linear programs, the simplex method, in 1947 [@dantzig1963]. Linear programming is one of the most widely used tools in [operations research]{.term} [@hillier2021].
+
+### Formulating the model
+
+::: {#exm-lp-formulation}
+## A furniture shop's product mix
+
+A small shop makes chairs and tables. Each chair earns \$30 of profit and each table earns \$40. The work goes through three departments.
+
+| Department | Hours per chair | Hours per table | Hours available per week |
+|:--|:--:|:--:|:--:|
+| Finishing | 2 | 1 | 20 |
+| Assembly | 1 | 1 | 12 |
+| Cutting | 1 | 2 | 20 |
+
+: Resource use and capacity {#tbl-core-lp-data .striped}
+
+**Decision variables.** $x$ = chairs made per week, $y$ = tables made per week.
+
+**Objective.** Maximize weekly profit $Z = 30x + 40y$ dollars.
+
+**Constraints.** Each department can't use more hours than it has, and you can't make a negative number of anything.
+
+$$
+\begin{aligned}
+\text{maximize } \; & Z = 30x + 40y \\
+\text{subject to } \; & 2x + y \le 20 && \text{(finishing)} \\
+& x + y \le 12 && \text{(assembly)} \\
+& x + 2y \le 20 && \text{(cutting)} \\
+& x \ge 0,\; y \ge 0
+\end{aligned}
+$$
+:::
+
+**Assumptions of any linear program.** Profit and resource use are *proportional* to the amounts made, with no quantity discounts or setup costs. Contributions *add up*, with no interaction between products. Variables can take *fractional* values, so 4.5 chairs a week is allowed and is finished the next week. All the numbers are *known* [@hillier2021].
+
+### Solving by graph
+
+With two variables you can draw the problem. Each constraint is a line that cuts the plane in two, and the feasible region is the part that satisfies all of them. It is the shaded polygon in @fig-core-lp.
+
+![The feasible region for the furniture shop. Every plan in the shaded region obeys all three limits, and the best plan is at the corner (4, 8).](../images/figures/lp-feasible-region.png){#fig-core-lp fig-alt="A graph of chairs per week against tables per week. Three constraint lines (2x plus y at most 20, x plus y at most 12, x plus 2y at most 20) bound a shaded feasible region with corners at (0,0), (10,0), (8,4), (4,8), and (0,10). A dashed line for profit of 440 dollars touches the region at the corner (4,8), marked with a star as the best plan. A small table lists the profit at each corner, 0, 300, 400, 440, and 400 dollars."}
+
+All the plans with the same profit $Z$ lie on a line $30x + 40y = Z$. Raising $Z$ slides this line outward without turning it. The best plan is the last feasible point the line touches, and that point is a corner.
+
+To find the corners, solve pairs of constraint equations as in @exm-linear-system. Then evaluate the profit at each.
+
+| Corner $(x, y)$ | Lines that meet there | Profit $30x + 40y$ |
+|:--:|:--|--:|
+| $(0, 0)$ | $x = 0$, $y = 0$ | \$0 |
+| $(10, 0)$ | finishing, $y = 0$ | \$300 |
+| $(8, 4)$ | finishing, assembly | \$400 |
+| $(4, 8)$ | assembly, cutting | **\$440** |
+| $(0, 10)$ | cutting, $x = 0$ | \$400 |
+
+: Every corner of the feasible region {#tbl-core-lp-corners .striped}
+
+The best plan is 4 chairs and 8 tables a week, for a profit of \$440.
+
+### Why the answer is always at a corner
+
+Checking only the corners is justified by a theorem.
+
+::: {#thm-lp-corner}
+## Fundamental theorem of linear programming
+
+If a linear program has an optimal solution and its feasible region has at least one [corner point]{.term}, then some corner point is optimal.
+:::
+
+::: {.proof}
+This sketch covers a bounded feasible region. Each constraint keeps the points on one side of a line or plane, and such a set is convex. The feasible region is where these sets overlap, so it is convex too.
+
+Take any feasible point $P$ that isn't a corner. Then $P$ lies strictly inside some line segment that is contained in the feasible region. Move along that segment. Because the objective is linear, its value changes at a constant rate along a straight line. So it doesn't get worse in at least one of the two directions. Move in that direction until a constraint stops you. The new point is at least as good as $P$, and one more constraint holds with equality there.
+
+Repeat. Each step makes one more constraint hold with equality, and there are only finitely many constraints, so the process must end. It can only end at a point that isn't inside any feasible segment, which is a corner. That corner is at least as good as $P$. Since $P$ was any feasible point, the best corner is as good as every feasible point.
+:::
+
+The theorem turns an infinite problem into a finite one. The feasible region has infinitely many points and only a handful of corners. The simplex method moves from corner to neighboring corner, improving the objective at each step, and stops when no neighbor is better. By @thm-convex, a corner with no better neighbor is the global optimum [@dantzig1963].
+
+In matrix notation (@sec-core-models) every linear program has the same form,
+
+$$
+\text{maximize } \mathbf{c}^{\mathsf T}\mathbf{x} \quad \text{subject to } A\mathbf{x} \le \mathbf{b},\; \mathbf{x} \ge \mathbf{0},
+$$
+
+where $\mathbf{c}^{\mathsf T}\mathbf{x} = c_1x_1 + \cdots + c_nx_n$. For the furniture shop, $\mathbf{c} = (30, 40)$, $\mathbf{b} = (20, 12, 20)$, and $A$ holds the hours from @tbl-core-lp-data. A solver takes $\mathbf{c}$, $A$, and $\mathbf{b}$ as input, and the same code handles two variables or two million.
+
+### What is an extra hour worth?
+
+At the optimum $(4, 8)$, check each constraint.
+
+- Finishing: $2(4) + 8 = 16 \le 20$. Four hours are unused. This constraint has [slack]{.term}.
+- Assembly: $4 + 8 = 12$. All hours are used. This is a [binding constraint]{.term}.
+- Cutting: $4 + 2(8) = 20$. Also binding.
+
+::: {#exm-shadow-price}
+## The shadow price of assembly time
+
+Suppose the shop could get one more assembly hour, 13 instead of 12. The best corner is still where assembly and cutting meet.
+
+$$
+\begin{gathered}
+x + y = 13, \quad x + 2y = 20 \quad\Rightarrow\quad y = 7,\; x = 6, \\[6pt]
+Z = 30(6) + 40(7) = \$460
+\end{gathered}
+$$
+
+The new plan is feasible, since finishing uses $2(6) + 7 = 19 \le 20$ hours. Profit rose by \$20. The [shadow price]{.term} of assembly time is \$20 per hour. That is the most the shop should pay for an extra assembly hour.
+
+The same calculation for cutting (21 hours) gives the corner $(3, 9)$ and a profit of \$450, so the shadow price of cutting is \$10 per hour. An extra finishing hour is worth \$0, because the shop already has four it doesn't use.
+:::
+
+A shadow price holds only over a limited range. Past $13\tfrac{1}{3}$ assembly hours the finishing limit becomes binding instead, and more assembly time is worth nothing.
+
+::: {.callout-note title="Going deeper: the shadow prices add up to the profit" collapse="true"}
+Multiply each department's available hours by its shadow price and add.
+
+$$
+20(0) + 12(20) + 20(10) = \$440
+$$
+
+That is exactly the optimal profit. It isn't a coincidence. Every linear program has a partner problem, called its **dual**, whose variables are the shadow prices. The **strong duality theorem** says the two problems have the same optimal value. In economic terms, the profit is fully accounted for by the value of the scarce resources that produce it. You'll study duality in an operations research course [@hillier2021].
+:::
+
+## When the answer must be a whole number
+
+Half a chair this week can be finished next week. But you can't build half a warehouse or buy 1.5 machines. When variables must be whole numbers, the problem is an [integer program]{.term key="integer-programming"}.
+
+::: {#exm-integer}
+## Rounding can fail
+
+A shop is buying machines. A mill earns \$5,000 a day and a lathe earns \$4,000. A mill takes 600 square feet and a lathe 400, with 2,400 available. A mill needs 1 technician and a lathe needs 2, with 6 available. With $x$ mills and $y$ lathes, and money in thousands,
+
+$$
+\begin{gathered}
+\text{maximize } 5x + 4y \\[6pt]
+\text{subject to } 6x + 4y \le 24,\; x + 2y \le 6,\; x, y \ge 0 .
+\end{gathered}
+$$
+
+The LP optimum is the corner $(3, 1.5)$ with a value of 21. But 1.5 lathes isn't possible.
+
+- Round up to $(3, 2)$: floor space is $6(3) + 4(2) = 26 > 24$. Infeasible.
+- Round down to $(3, 1)$: feasible, value 19.
+- The true integer optimum is $(4, 0)$, with value 20.
+
+The best whole-number plan isn't next to the LP answer at all. It buys no lathes.
+:::
+
+Integer programs are much harder than linear programs. The feasible points are isolated dots, so there is no slope to follow and no neighboring corner to step to. Solvers work by solving many linear programs and ruling out regions that can't hold the best answer.
+
+### Too many possibilities
+
+Routing shows the difficulty most clearly. In the [traveling salesperson problem]{.term}, a vehicle must visit $n$ locations once each and return to the start by the shortest tour. With $n$ locations, fix the starting one. The other $n - 1$ can be ordered in $(n-1)!$ ways, and each tour is counted twice, once in each direction. So there are $(n-1)!/2$ different tours.
+
+| Locations $n$ | Number of tours $(n-1)!/2$ |
+|:--:|--:|
+| 5 | 12 |
+| 10 | 181,440 |
+| 15 | 43,589,145,600 |
+| 20 | about $6.1 \times 10^{16}$ |
+
+: The number of tours explodes {#tbl-core-tsp .striped}
+
+A computer checking a million tours a second would need about 1,900 years for 20 locations. Listing every option works for 5 stops and is hopeless for a delivery route.
+
+Engineers respond in two ways. **Exact methods** use mathematical structure to prove that most tours can't be best without listing them [@dantzig1954]. A [heuristic]{.term} is a fast rule that finds a good answer with no guarantee that it is the best. "Always drive to the nearest unvisited stop" is a heuristic. The quality of a heuristic answer is measured by its
+
+$$
+\text{optimality gap} = \frac{\text{heuristic value} - \text{optimal value}}{\text{optimal value}} .
+$$
+
+You usually don't know the optimal value, so the gap is measured against a bound that the optimum can't beat. A route that is proved to be within 2% of the best possible is a real engineering result. You can try both approaches in the Route Rush game.
+
+{{< colab core_optimization.ipynb title="Optimization in Python: the EOQ curve, a linear program, and a route heuristic" >}}
+
+::: {.callout-tip title="Play: Corner Hunter and Route Rush" icon="false"}
+Two of the book's [learning games](../games.qmd) practice this chapter. In **Corner Hunter** you drag a production plan around a feasible region and watch which constraints bind. In **Route Rush** you build delivery routes by hand and compare them with a heuristic and with the optimum.
+:::
+
+::: {.activity title="Formulate before you solve (15 minutes, pairs)"}
+A student club sells two kinds of coffee at a fundraiser. A large uses 20 g of beans and 2 minutes of barista time and earns \$3. A small uses 10 g and 2 minutes and earns \$2. The club has 2,000 g of beans and 300 minutes of barista time.
+
+1. Define the decision variables, with units.
+2. Write the objective function and the constraints.
+3. Sketch the feasible region and find its corners.
+4. Find the best plan. Which resource is binding? What would you pay for 10 more minutes of barista time?
+:::
+
+## Key takeaways
+
+- Every optimization problem has **decision variables**, an **objective function**, and **constraints**. Formulating them is the engineering.
+- The **EOQ** is $Q^* = \sqrt{2DS/H}$. At the optimum, ordering cost equals holding cost, and the cost curve is so flat that a 20% error in $Q$ costs about 2%.
+- For a **convex** problem, a local minimum is a global minimum. This is what makes large problems solvable.
+- A **linear program** has a linear objective and linear constraints. If it has an optimal solution, **a corner point is optimal**.
+- A **binding** constraint holds with equality at the optimum. Its **shadow price** is what one more unit of that resource is worth.
+- **Integer** decisions can't be found by rounding. Routing problems have too many options to list, so engineers use exact methods, **heuristics**, and the **optimality gap**.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **An item has $D = 3{,}600$ units per year, $S = \$20$ per order, and $H = \$4$ per unit per year. Find the EOQ, the minimum yearly cost, and the number of orders per year.**
+   *$Q^* = \sqrt{2(3{,}600)(20)/4} = \sqrt{36{,}000} = 190$ units. $TC^* = \sqrt{2(3{,}600)(20)(4)} = \$759$ per year. Orders per year $= 3{,}600/190 = 19$.*
+
+2. **By what percentage does the yearly cost rise if you order twice the EOQ?**
+   *From @eq-eoq-sensitivity, $\tfrac{1}{2}(2 + \tfrac{1}{2}) = 1.25$. The cost rises 25%.*
+
+3. **Is $f(x) = x^2 - 4x + 7$ convex? Where is its minimum?**
+   *$f''(x) = 2 > 0$, so it is convex. $f'(x) = 2x - 4 = 0$ gives $x^* = 2$, and $f(2) = 3$. By @thm-convex this is the global minimum.*
+
+4. **Solve by listing corners: maximize $20x + 30y$ subject to $x + 2y \le 16$, $x + y \le 10$, $x \le 8$, $x, y \ge 0$.**
+   *The corners are $(0,0)$, $(8,0)$, $(8,2)$, $(4,6)$, and $(0,8)$, with values 0, 160, 220, 260, and 240. The optimum is $(4, 6)$ with a value of 260. The first two constraints are binding, and $x \le 8$ has slack 4.*
+
+5. **In question 4, find the shadow price of the second constraint.**
+   *With $x + y \le 11$, the corner solves $x + 2y = 16$ and $x + y = 11$, giving $(6, 5)$ and a value of 270. The shadow price is $270 - 260 = 10$ per unit.*
+
+6. **How many different tours does a traveling salesperson problem with 6 locations have?**
+   *$(6-1)!/2 = 60$.*
+
+7. **A heuristic finds a route of 104 km. The shortest possible route is 100 km. What is the optimality gap?**
+   *$(104 - 100)/100 = 4\%$.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **A first textbook.** Hillier and Lieberman's *Introduction to Operations Research* covers formulation, the graphical method, the simplex method, sensitivity analysis, and integer programming [@hillier2021].
+- **Linear programming from its inventor.** Dantzig's *Linear Programming and Extensions* is the classic source [@dantzig1963].
+- **The EOQ.** Harris's original article [@harris1913], and Hopp and Spearman's discussion of what the model teaches and where its assumptions break down [@hopp2008].
+- **Convexity.** Boyd and Vandenberghe's *Convex Optimization* is the standard reference, and the authors make it free to read online [@boyd2004].
+- **Routing.** Dantzig, Fulkerson, and Johnson's 1954 paper solved a 49-city problem exactly and started the modern study of the traveling salesperson problem [@dantzig1954].
+- **Optimization at scale.** Holland and coauthors describe how UPS built and deployed ORION [@holland2017].

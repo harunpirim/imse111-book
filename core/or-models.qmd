@@ -1,0 +1,471 @@
+---
+description: "Operations research models for systems with randomness and networks: Little's law and the single-server queue, Monte Carlo simulation and its error, safety stock and the newsvendor model, the critical path method, and expected-value decisions."
+---
+
+# Operations Research Models: Queues, Simulation, Inventory, and Networks {#sec-core-or}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 45 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. State Little's law, explain why it holds, and use it.
+2. Derive the formulas for a single-server queue and explain why waiting explodes as utilization approaches 100%.
+3. Turn random numbers into simulated demand and state how accurate a simulation estimate is.
+4. Set a reorder point with safety stock, and find the best order size for a perishable item.
+5. Find the critical path of a project with a forward and a backward pass, and estimate the chance of meeting a deadline.
+6. Choose among actions by expected monetary value and compute the value of perfect information.
+:::
+
+::: {.story title="The mathematician at the telephone company" source="https://plus.maths.org/content/node/2154" source-title="Plus Magazine, University of Cambridge"}
+In 1908 the Danish mathematician Agner Krarup Erlang joined the Copenhagen Telephone Company, where he later became head of its laboratory. The company faced an expensive question. How many lines does an exchange need? With too few, callers find every line busy. With too many, costly equipment sits idle.
+
+Erlang saw that the answer depended on chance. In a 1909 paper he showed that telephone calls placed at random follow the Poisson distribution. In 1917 he published formulas for the fraction of calls that are lost and for how long callers wait [@plus1997erlang]. He was the first person to study the problem of telephone networks, and the unit of telephone traffic is named the erlang after him.
+
+**Why it matters:** Erlang's formulas now size call centers, hospital wards, and computer networks. A waiting line is the same mathematical object wherever it forms, and this chapter shows you how it behaves.
+:::
+
+## What operations research is
+
+[Operations research]{.term} (OR) is the use of mathematical models to make better decisions about how systems are designed and run [@hillier2021]. The optimization models of @sec-core-optimization are one half of OR. This chapter covers the other half, models of systems where chance and timing matter. These are waiting lines, simulation, inventory with uncertain demand, project networks, and decisions under uncertainty.
+
+Each section follows the same order: the assumptions, the result, why it is true, and a worked example.
+
+## Waiting lines
+
+A queueing system has customers who arrive, wait if all servers are busy, get served, and leave. The "customers" can be people, jobs, parts, or phone calls. Four numbers describe how the system performs in the long run.
+
+- $L$ is the average number of customers in the system, waiting or in service.
+- $L_q$ is the average number waiting in the queue.
+- $W$ is the average time a customer spends in the system.
+- $W_q$ is the average time a customer spends waiting in the queue.
+
+Two numbers describe the load. The [arrival rate]{.term} $\lambda$ is the average number of arrivals per unit time. The [service rate]{.term} $\mu$ is the average number of customers one server can finish per unit time when it is busy. So the mean service time is $1/\mu$.
+
+### Little's law
+
+::: {#thm-little}
+## Little's law
+
+In any queueing system that is stable in the long run,
+
+$$
+L = \lambda W \qquad\text{and}\qquad L_q = \lambda W_q .
+$$
+:::
+
+No assumption is made about the arrival pattern, the service times, the number of servers, or the order of service. That generality is what makes the law remarkable. John Little gave the first general proof in 1961 [@little1961].
+
+::: {.proof}
+This is a sketch of the idea. Watch the system for a long time $T$, and charge every customer \$1 for each hour they spend in the system. Count the total charge in two ways.
+
+*By the clock.* At each moment the system collects \$1 per hour from every customer present. On average $L$ customers are present, so the total is about $L \times T$.
+
+*By the customer.* About $\lambda T$ customers arrive during the period. Each stays $W$ hours on average and pays \$$W$, so the total is about $\lambda T \times W$.
+
+The two counts differ only by customers who were present at the very start or end, and that difference becomes negligible compared with $T$ as $T$ grows. So $LT = \lambda T W$. Divide by $T$. Charging only for time spent in the queue gives the second formula.
+:::
+
+Factory managers use the same law with other names. Work-in-process = throughput × flow time [@hopp2008].
+
+::: {#exm-little}
+## Reading a shop with Little's law
+
+A machine shop finishes 4 jobs a day, and on average 12 jobs are in the shop. By Little's law a job spends $W = L/\lambda = 12/4 = 3$ days in the shop. If the shop wants to promise one-day delivery at the same output, it must cut its work-in-process to 4 jobs. You don't need to follow a single job to know this.
+:::
+
+### The single-server queue
+
+To get actual numbers you need assumptions about the randomness. The simplest useful model is written M/M/1 in the notation of David Kendall [@kendall1953]. The first M says arrivals follow the Poisson model of @sec-core-probability. The second M says service times are exponential. The 1 says there is one server.
+
+Define the [utilization]{.term} $\rho = \lambda/\mu$. It is the fraction of time the server is busy. The queue is stable only if $\rho < 1$. If customers arrive faster than the server can serve them, the line grows without limit.
+
+::: {#thm-mm1}
+## The M/M/1 queue
+
+For an M/M/1 queue with $\rho = \lambda/\mu < 1$, the long-run probability of finding $n$ customers in the system is $p_n = (1 - \rho)\rho^n$ for $n = 0, 1, 2, \ldots$, and
+
+$$
+\begin{gathered}
+L = \frac{\rho}{1 - \rho}, \qquad W = \frac{1}{\mu - \lambda}, \\[6pt]
+W_q = \frac{\rho}{\mu - \lambda}, \qquad L_q = \frac{\rho^2}{1 - \rho} .
+\end{gathered}
+$$
+:::
+
+::: {.proof}
+*Balance.* In the long run the system moves up from $n$ customers to $n+1$ exactly as often as it moves back down, or the count would drift away. Moves up happen at rate $\lambda$ whenever the system holds $n$, and moves down happen at rate $\mu$ whenever it holds $n + 1$. So $\lambda p_n = \mu p_{n+1}$, which gives $p_{n+1} = \rho\,p_n$ and therefore $p_n = \rho^n p_0$.
+
+*Probabilities sum to 1.* By the geometric series of @thm-geometric, $\sum_{n=0}^{\infty} \rho^n p_0 = p_0/(1 - \rho) = 1$, so $p_0 = 1 - \rho$.
+
+*The averages.* $L = \sum_n n\,p_n = \rho/(1 - \rho)$. The sum is worked out in the box below. Little's law gives $W = L/\lambda = 1/(\mu - \lambda)$. Time in queue is time in system minus the mean service time, $W_q = W - 1/\mu = \rho/(\mu - \lambda)$. Little's law again gives $L_q = \lambda W_q = \rho^2/(1 - \rho)$.
+:::
+
+::: {.callout-note title="Going deeper: the sum for L" collapse="true"}
+You need $\sum_{n=0}^{\infty} n\rho^n$. Start from the geometric series $\sum_{n=0}^{\infty} \rho^n = 1/(1-\rho)$ and differentiate both sides with respect to $\rho$, term by term.
+
+$$
+\sum_{n=1}^{\infty} n\rho^{n-1} = \frac{1}{(1-\rho)^2}
+\quad\Rightarrow\quad
+\sum_{n=0}^{\infty} n\rho^{n} = \frac{\rho}{(1-\rho)^2}
+$$
+
+Multiply by $p_0 = 1 - \rho$ to get $L = \rho/(1-\rho)$. Your calculus course will show when a series may be differentiated term by term. It is allowed here because $|\rho| < 1$.
+:::
+
+```{mermaid}
+%%| label: fig-core-mm1
+%%| fig-cap: "States of the single-server queue. The number in the system moves up at rate λ and down at rate μ. In the long run the flow across each gap balances."
+flowchart LR
+  S0((0)) -- λ --> S1((1))
+  S1 -- μ --> S0
+  S1 -- λ --> S2((2))
+  S2 -- μ --> S1
+  S2 -- λ --> S3((3))
+  S3 -- μ --> S2
+  S3 -- λ --> S4((...))
+  S4 -- μ --> S3
+```
+
+::: {#exm-mm1}
+## The coffee cart, with randomness
+
+A coffee cart has one barista who takes 75 seconds per drink on average, so $\mu = 3600/75 = 48$ customers per hour. Customers arrive at $\lambda = 40$ per hour. The cart has more capacity than demand. Is there a line?
+
+$$
+\begin{gathered}
+\rho = \frac{40}{48} = 0.833, \\[6pt]
+L = \frac{0.833}{1 - 0.833} = 5 \text{ customers}, \\[6pt]
+W = \frac{1}{48 - 40} = 0.125 \text{ h} = 7.5 \text{ min}
+\end{gathered}
+$$
+
+A customer waits $W_q = 7.5 - 1.25 = 6.25$ minutes on average before the barista starts their drink, and $L_q = 4.2$ customers are waiting. *Check with Little's law:* $\lambda W = 40 \times 0.125 = 5 = L$.
+
+The barista is idle $1 - \rho = 17\%$ of the time, and customers still wait more than six minutes. Idle time and long lines exist together because arrivals come in bunches and some drinks take much longer than others. Averages alone would have predicted no line at all.
+:::
+
+### Why busy systems have long lines
+
+Since $1/\mu$ is the mean service time, @thm-mm1 says the average wait in queue is $\rho/(1-\rho)$ service times. That factor grows without limit as $\rho$ approaches 1 (@fig-core-queue).
+
+| Arrivals per hour $\lambda$ | Utilization $\rho$ | Wait in queue $W_q$ | Number in system $L$ |
+|:--:|:--:|:--:|:--:|
+| 24 | 50% | 1.25 min | 1 |
+| 36 | 75% | 3.75 min | 3 |
+| 40 | 83% | 6.25 min | 5 |
+| 43.2 | 90% | 11.25 min | 9 |
+| 45.6 | 95% | 23.75 min | 19 |
+
+: One barista with $\mu = 48$ per hour, as the cart gets busier {#tbl-core-queue .striped}
+
+![Average wait in the queue for one server with random arrivals and service times, measured in service times. A little more load near full utilization adds a lot of waiting.](../images/figures/queue-utilization-curve.png){#fig-core-queue fig-alt="A curve of average wait against utilization. The wait is 1 service time at 50 percent utilization, 4 at 80 percent, 9 at 90 percent, and 19 at 95 percent. The curve shoots upward as utilization approaches 100 percent. The region above 85 percent is shaded and labeled a little more load, a lot more waiting."}
+
+Going from 90% to 95% utilization adds only 2.4 customers an hour and doubles the wait. A system with variability must have spare capacity to give good service. A plan that schedules every resource at 100% will fail, and this is one of the most useful things an industrial engineer knows.
+
+A second server changes the picture. With two baristas sharing one line, the same method gives $L_q = 2\rho^3/(1 - \rho^2)$ with $\rho = \lambda/(2\mu) = 0.417$. That is $L_q = 0.175$ customers and an average wait of about 16 seconds, down from 6.25 minutes. The Open Counters game lets you explore this trade-off.
+
+**When the assumptions fail.** Real service times are often less variable than the exponential model, and real arrival rates change through the day. Then the M/M/1 formulas are only a rough guide, and you turn to a more general queueing formula [@shortle2018] or to simulation.
+
+## Monte Carlo simulation
+
+When a model is too complicated for a formula, imitate the system on a computer and watch what happens. A [simulation]{.term} that uses random numbers to do this is called a [Monte Carlo simulation]{.term}. The name was introduced in a 1949 paper by Nicholas Metropolis and Stanislaw Ulam [@metropolis1949].
+
+### Turning random numbers into random events
+
+A computer's random number generator produces numbers that behave like independent draws spread evenly between 0 and 1. To simulate a random variable $X$ with a given distribution, cut the interval from 0 to 1 into pieces whose lengths are the probabilities.
+
+::: {#exm-inverse-transform}
+## Simulating daily demand
+
+Take the daily demand of @exm-demand. Add up the probabilities to get the cumulative distribution $F(x) = P(X \le x)$, then assign each demand a range of two-digit random numbers.
+
+| Demand $x$ | $p(x)$ | $F(x)$ | Random numbers |
+|:--:|:--:|:--:|:--:|
+| 0 | 0.10 | 0.10 | 00 to 09 |
+| 1 | 0.16 | 0.26 | 10 to 25 |
+| 2 | 0.19 | 0.45 | 26 to 44 |
+| 3 | 0.30 | 0.75 | 45 to 74 |
+| 4 | 0.20 | 0.95 | 75 to 94 |
+| 5 | 0.05 | 1.00 | 95 to 99 |
+
+: Mapping random numbers to demand {#tbl-core-mapping .striped}
+
+The random numbers 34, 81, 07, 62, and 45 give demands of 2, 4, 0, 3, and 3. Each range holds a share of the hundred numbers equal to its probability, so over many draws the simulated demands follow the distribution.
+:::
+
+This is the **inverse transform method**. For a continuous distribution you solve $F(x) = u$ for $x$, where $u$ is the random number. For the exponential distribution, $1 - e^{-\lambda t} = u$ gives $t = -\ln(1 - u)/\lambda$.
+
+### A simulation result is a statistic
+
+Run a simulation twice with different random numbers and you get two different answers. A simulation output is a *sample*, and everything in @sec-core-statistics applies to it.
+
+::: {#thm-mc-error}
+## Accuracy of a Monte Carlo estimate
+
+Let $Y_1, \ldots, Y_n$ be the outputs of $n$ independent simulation runs, each with mean $\theta$ and standard deviation $\sigma$. Then the average $\bar{Y}$ converges to $\theta$ as $n$ grows, its standard error is $\sigma/\sqrt{n}$, and an approximate 95% confidence interval for $\theta$ is $\bar{Y} \pm 1.96\,s/\sqrt{n}$.
+:::
+
+::: {.proof}
+Convergence is the law of large numbers, @thm-lln. The standard error is @thm-standard-error. The interval is @thm-confidence-interval, using the central limit theorem for large $n$.
+:::
+
+For the demand example $\sigma = 1.37$. With 100 simulated days the standard error of the average demand is $1.37/\sqrt{100} = 0.137$. With 10,000 days it is 0.0137. Each extra decimal place of accuracy costs 100 times as many runs (@fig-core-mc).
+
+![A Monte Carlo estimate of mean daily demand. The running average settles toward the true value of 2.49 units, and the 95% band around it narrows in proportion to one over the square root of the number of days.](../images/core/monte-carlo-convergence.png){#fig-core-mc fig-alt="A line chart of the running average of simulated daily demand against the number of simulated days, on a logarithmic scale from 1 to 10,000. The line jumps around at first and then settles close to a horizontal line at the true mean of 2.49. A shaded band around the true mean narrows steadily as the number of days grows."}
+
+Three rules follow for any simulation study [@law2024].
+
+- **Report an interval, not a single number.** One run proves little.
+- **Verify** that the program does what you intended, and **validate** that the model behaves like the real system. Test it first on a case where you know the answer, such as @exm-mm1.
+- **State the assumptions**, above all the input distributions. A simulation is only as good as its inputs.
+
+## Inventory when demand is uncertain
+
+The EOQ model of @sec-core-optimization assumed that demand is known. When it isn't, two more questions arise.
+
+### When to reorder: safety stock
+
+An order takes a [lead time]{.term} to arrive. You reorder when the stock falls to the **reorder point** $R$. If $R$ equals the average demand during the lead time, you run out in about half of all cycles. So you add a buffer, called [safety stock]{.term}.
+
+::: {#thm-safety-stock}
+## Reorder point for a service level
+
+Suppose demand during the lead time is normal with mean $\mu_L$ and standard deviation $\sigma_L$. To have probability $\alpha$ of not running out before the order arrives, set
+
+$$
+R = \mu_L + z_\alpha\,\sigma_L,
+$$
+
+where $\Phi(z_\alpha) = \alpha$. The safety stock is $z_\alpha\sigma_L$. If daily demands are independent with mean $d$ and standard deviation $\sigma_d$, and the lead time is a fixed $\ell$ days, then $\mu_L = d\,\ell$ and $\sigma_L = \sigma_d\sqrt{\ell}$.
+:::
+
+::: {.proof}
+You don't run out if lead-time demand $X$ is at most $R$. Standardize: $P(X \le R) = \Phi\big((R - \mu_L)/\sigma_L\big)$. Setting this equal to $\alpha$ gives $(R - \mu_L)/\sigma_L = z_\alpha$. Lead-time demand is a sum of $\ell$ independent daily demands, so by @thm-linearity its mean is $d\,\ell$ and its variance is $\ell\sigma_d^2$.
+:::
+
+::: {#exm-safety-stock}
+## A reorder point for the spare part
+
+The spare part of @exm-demand has daily demand with mean 2.49 and standard deviation 1.37. The lead time is 4 days, and the crib wants a 95% chance of not running out during it, so $z_{0.95} = 1.645$.
+
+$$
+\begin{gathered}
+\mu_L = 2.49 \times 4 = 9.96, \\[6pt]
+\sigma_L = 1.37\sqrt{4} = 2.73, \\[6pt]
+R = 9.96 + 1.645(2.73) = 14.5
+\end{gathered}
+$$
+
+Reorder when the stock falls to 15 units. About 10 of those cover average demand and about 5 are safety stock. Raising the service level to 99% ($z = 2.326$) lifts the safety stock to 6.4 units. Each further step in service level costs more stock than the last.
+
+*A caution on the model:* four days of this demand isn't exactly normal. The central limit theorem makes the approximation better as the lead time gets longer.
+:::
+
+Note the square root. Halving the lead time doesn't halve the safety stock. It divides it by $\sqrt{2}$. Reducing the *variability* of demand or of the lead time is often the cheaper way to cut inventory.
+
+### How much to order once: the newsvendor model
+
+Some products can't be kept: today's newspaper, fresh food, a seasonal item. You order once, before you know the demand. Each unit you run short costs you $c_u$, the profit you missed. Each unit left over costs you $c_o$, what you paid minus what you can recover.
+
+::: {#thm-newsvendor}
+## Critical ratio
+
+Let demand $D$ have cumulative distribution $F(q) = P(D \le q)$. The order quantity that maximizes expected profit is the smallest $q$ for which
+
+$$
+F(q) \;\ge\; \frac{c_u}{c_u + c_o} .
+$$
+:::
+
+::: {.proof}
+Compare ordering $q + 1$ units with ordering $q$. The extra unit is sold only if demand is more than $q$, which has probability $1 - F(q)$, and then it gains $c_u$. Otherwise it is left over, with probability $F(q)$, and loses $c_o$. The expected gain from the extra unit is
+
+$$
+c_u\,(1 - F(q)) - c_o\,F(q),
+$$
+
+which is positive exactly when $F(q) < c_u/(c_u + c_o)$. So keep adding units while $F(q)$ is below the critical ratio, and stop at the first $q$ where it isn't. Because $F$ never decreases, the gain from further units stays zero or negative after that.
+:::
+
+This is **marginal analysis**. You find the best quantity by asking whether one more unit pays for itself. The model goes back to the early days of inventory theory [@arrow1951].
+
+::: {#exm-newsvendor}
+## Sandwiches at a campus kiosk
+
+A kiosk buys fresh sandwiches each morning for \$3 and sells them for \$7. Unsold sandwiches are thrown away. So $c_u = 7 - 3 = \$4$ and $c_o = \$3$, and the critical ratio is $4/7 = 0.571$. Sandwiches come in trays of 10.
+
+| Demand | 10 | 20 | 30 | 40 | 50 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Probability | 0.10 | 0.20 | 0.35 | 0.25 | 0.10 |
+| $F(q)$ | 0.10 | 0.30 | 0.65 | 0.90 | 1.00 |
+| Expected profit if you order $q$ | \$40 | \$73 | **\$92** | \$86.50 | \$63.50 |
+
+: Demand distribution and expected profit for each order size {#tbl-core-newsvendor .striped}
+
+The first $q$ with $F(q) \ge 0.571$ is 30. The last row confirms it by brute force. For example, ordering 30 sells 10 with probability 0.10, 20 with probability 0.20, and 30 otherwise, an average of 26 sandwiches. Expected profit is $7(26) - 3(30) = \$92$.
+
+The best order, 30, happens to equal the most likely demand here. That changes with the costs. If the sandwiches sold for \$15, the ratio would be $12/15 = 0.80$ and the best order would be 40, because running short would cost much more than throwing a sandwich away.
+:::
+
+## Project networks: the critical path
+
+A project is a set of activities, some of which must finish before others can start. The [critical path]{.term} method (CPM) finds how long the project takes and which activities control that time [@kelley1959].
+
+::: {#def-cpm}
+## Earliest and latest times, slack
+
+For each activity with duration $t$:
+
+- its **earliest start** ES is the largest earliest finish among its predecessors (0 if it has none), and its **earliest finish** is $\text{EF} = \text{ES} + t$;
+- its **latest finish** LF is the smallest latest start among its successors (the project length if it has none), and its **latest start** is $\text{LS} = \text{LF} - t$;
+- its [slack]{.term key="activity-slack"} is $\text{LS} - \text{ES}$, the delay it can absorb without delaying the project.
+:::
+
+The ES and EF values are found by a **forward pass** from the start of the project, and the LF and LS values by a **backward pass** from the end.
+
+::: {#thm-cpm}
+## The critical path is the longest path
+
+The shortest possible project length equals the length of the longest path through the network. The activities on that path have zero slack.
+:::
+
+::: {.proof}
+Every path is a chain of activities that must be done one after another, so the project can't finish sooner than the length of any path, including the longest. The forward pass builds a schedule that achieves this. Each activity starts as soon as its last predecessor finishes, so its EF is the length of the longest chain ending at that activity. An activity on the longest path has $\text{ES} = \text{LS}$, because any delay to it would lengthen that path and so the project.
+:::
+
+::: {#exm-cpm}
+## A seven-activity project
+
+| Activity | Predecessors | Duration (weeks) | ES | EF | LS | LF | Slack |
+|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| A | none | 2 | 0 | 2 | 0 | 2 | **0** |
+| B | A | 3 | 2 | 5 | 3 | 6 | 1 |
+| C | A | 4 | 2 | 6 | 2 | 6 | **0** |
+| D | A | 2 | 2 | 4 | 6 | 8 | 4 |
+| E | B, C | 2 | 6 | 8 | 6 | 8 | **0** |
+| F | D, E | 1 | 8 | 9 | 8 | 9 | **0** |
+| G | F | 1 | 9 | 10 | 9 | 10 | **0** |
+
+: Forward and backward pass {#tbl-core-cpm .striped}
+
+*Forward pass.* E needs both B and C, so its ES is $\max(5, 6) = 6$. F needs D and E, so its ES is $\max(4, 8) = 8$. The project takes 10 weeks.
+
+*Backward pass.* A is followed by B, C, and D, so its LF is $\min(3, 2, 6) = 2$.
+
+The critical path is A, C, E, F, G, with length $2 + 4 + 2 + 1 + 1 = 10$ weeks. D can slip 4 weeks without harm. C can't slip at all.
+:::
+
+### When durations are uncertain
+
+Real durations are estimates. The PERT method, developed for the U.S. Navy's Polaris program [@malcolm1959], asks for three numbers per activity: an optimistic time $a$, a most likely time $m$, and a pessimistic time $b$. It then uses
+
+$$
+t_e = \frac{a + 4m + b}{6} \qquad\text{and}\qquad \sigma^2 = \left(\frac{b - a}{6}\right)^2
+$$
+
+as the mean and variance of the duration. If the activities on the critical path are independent, the path length has mean $\sum t_e$ and variance $\sum \sigma^2$ by @thm-linearity. By the central limit theorem it is roughly normal.
+
+::: {#exm-pert}
+## Will the project meet an 11-week deadline?
+
+Suppose the critical activities have these estimates in weeks: A (1, 2, 3), C (2, 4, 6), E (1, 2, 3), F (0.5, 1, 1.5), and G (0.5, 1, 1.5). The expected times are 2, 4, 2, 1, and 1, a total of 10 weeks as before. The variances are 0.111, 0.444, 0.111, 0.028, and 0.028, a total of 0.722, so the standard deviation of the path is 0.85 weeks.
+
+$$
+P(\text{finish within 11 weeks}) = \Phi\!\left(\frac{11 - 10}{0.85}\right) = \Phi(1.18) = 0.88
+$$
+
+*A caution on the model:* this looks only at the path that is critical on average. A path with slack can become the longest when its activities run late, so the true probability is lower than 0.88. Here the difference is small, because path B is a full week shorter than path C. When two paths are nearly tied the difference is large. A Monte Carlo simulation of the whole network handles both cases, and the notebook runs one.
+:::
+
+## Decisions under uncertainty
+
+Sometimes you must choose an action before you know which state of the world will occur. A [payoff table]{.term} lists the result of each action in each state.
+
+::: {#def-emv}
+## Expected monetary value and the value of perfect information
+
+The [expected monetary value]{.term} (EMV) of an action is the sum of its payoffs, each weighted by the probability of its state. The EMV rule chooses the action with the best EMV. The [expected value of perfect information]{.term} (EVPI) is the expected payoff you would get if you could learn the state before choosing, minus the best EMV.
+:::
+
+::: {#exm-emv}
+## Small machine or large machine?
+
+A plant must buy a machine before it knows next year's demand. Payoffs are in thousands of dollars.
+
+| Action | Low demand (probability 0.4) | High demand (probability 0.6) | EMV |
+|:--|:--:|:--:|:--:|
+| Small machine | 50 | 70 | $0.4(50) + 0.6(70) = 62$ |
+| Large machine | $-20$ | 150 | $0.4(-20) + 0.6(150) = 82$ |
+
+: Payoff table {#tbl-core-payoff .striped}
+
+The EMV rule picks the large machine, with an EMV of \$82,000. If you could know the demand in advance, you would buy small when demand is low and large when it is high, for an expected payoff of $0.4(50) + 0.6(150) = 110$. So $\text{EVPI} = 110 - 82 = 28$. No forecast, however good, is worth more than \$28,000 for this decision.
+:::
+
+The EMV rule is right for a decision you make many times, because by the law of large numbers your average result approaches the expected value. For a single decision that could ruin the company, also look at the worst case. The large machine loses money 40% of the time. Decision theory treats this in depth [@raiffa1961], and the Pay for Info? game lets you practice it.
+
+{{< colab core_or_models.ipynb title="OR models in Python: simulate a queue, a newsvendor, and a project" >}}
+
+::: {.callout-tip title="Play: Open Counters, Order Chain, Crash the Project, and Pay for Info?" icon="false"}
+Four of the book's [learning games](../games.qmd) practice this chapter. **Open Counters** is the staffing side of queueing. **Order Chain** shows what uncertain demand does to a supply chain. **Crash the Project** starts from the critical path. **Pay for Info?** is expected value and the value of information.
+:::
+
+::: {.activity title="Be the random number generator (15 minutes, groups of four)"}
+Simulate ten customers at a one-server help desk by hand. Roll a die for each customer.
+
+- Time between arrivals: 1 or 2 means 1 minute, 3 or 4 means 2 minutes, 5 or 6 means 3 minutes.
+- Service time: 1 to 3 means 1 minute, 4 or 5 means 2 minutes, 6 means 4 minutes.
+
+1. Compute the mean time between arrivals and the mean service time. What is the utilization $\rho$?
+2. Build a table with arrival time, service start, service end, and wait for each of the ten customers.
+3. Compute the average wait. Compare it with the other groups. Why are the answers different?
+4. How many customers would you have to simulate to trust the average to within 10%?
+:::
+
+## Key takeaways
+
+- **Little's law**, $L = \lambda W$, holds for any stable system. Inventory equals throughput times flow time.
+- In a **single-server queue**, the average wait is $\rho/(1-\rho)$ service times. It explodes as utilization nears 100%, so systems with variability need spare capacity.
+- **Monte Carlo simulation** turns random numbers into events. Its error shrinks like $1/\sqrt{n}$, so report a confidence interval.
+- **Safety stock** is $z\sigma_L$, and it grows with the square root of the lead time. The **newsvendor** orders up to the critical ratio $c_u/(c_u + c_o)$.
+- The **critical path** is the longest path through a project network. Activities on it have zero slack.
+- **Expected monetary value** suits repeated decisions. **EVPI** is the most any information can be worth.
+- Every result here depends on stated **assumptions**. When they fail, the formula is a rough guide and simulation takes over.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **A tool crib has one attendant. Workers arrive at 10 per hour and service takes 5 minutes on average. Treat it as an M/M/1 queue. Find $\rho$, $L$, $W$, and $W_q$.**
+   *$\mu = 12$ per hour, so $\rho = 10/12 = 0.833$. $L = 0.833/0.167 = 5$ workers. $W = 1/(12 - 10) = 0.5$ h $= 30$ min. $W_q = 30 - 5 = 25$ min.*
+
+2. **In question 1 a better layout cuts the service time to 4 minutes. What is the new average wait in queue?**
+   *$\mu = 15$ per hour. $W = 1/(15 - 10) = 0.2$ h $= 12$ min, so $W_q = 12 - 4 = 8$ min. A 20% faster service cuts the wait by two thirds.*
+
+3. **A clinic sees 6 patients an hour, and on average 9 patients are in the building. How long does a patient spend there?**
+   *By Little's law, $W = L/\lambda = 9/6 = 1.5$ hours.*
+
+4. **Daily demand has mean 20 and standard deviation 5. The lead time is 9 days. Find the reorder point for a 97.7% service level ($z = 2$).**
+   *$\mu_L = 180$ and $\sigma_L = 5\sqrt{9} = 15$. $R = 180 + 2(15) = 210$ units, of which 30 are safety stock.*
+
+5. **A seasonal item costs \$4, sells for \$10, and has a salvage value of \$2. Demand is normal with mean 100 and standard deviation 20. How many should you order?**
+   *$c_u = 10 - 4 = 6$ and $c_o = 4 - 2 = 2$. The critical ratio is $6/8 = 0.75$, and $\Phi(z) = 0.75$ at $z = 0.674$. Order $100 + 0.674(20) = 113.5$, so about 114.*
+
+6. **In @exm-cpm, activity B is delayed by 2 weeks. What happens to the project?**
+   *B has 1 week of slack. A 2-week delay uses it up and delays the project by 1 week, to 11 weeks. The critical path becomes A, B, E, F, G.*
+
+7. **A simulation of 400 runs gives a 95% confidence interval of $\pm 2.0$ minutes. About how many runs are needed for $\pm 0.5$ minutes?**
+   *The half-width shrinks like $1/\sqrt{n}$. A quarter of the width needs 16 times the runs, so about 6,400.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **The whole field.** Hillier and Lieberman's *Introduction to Operations Research* has chapters on queueing, inventory, project networks, decision analysis, and simulation [@hillier2021].
+- **Queues.** Little's paper proves the law that carries his name [@little1961]. Shortle and coauthors' *Fundamentals of Queueing Theory* covers many servers and general service times [@shortle2018]. Hopp and Spearman connect queueing to factory performance [@hopp2008].
+- **Simulation.** Law's *Simulation Modeling and Analysis* is the standard text on building, verifying, and analyzing simulations [@law2024]. Metropolis and Ulam's paper introduced the Monte Carlo method [@metropolis1949].
+- **Inventory.** Silver, Pyke, and Thomas treat safety stock and single-period models in detail [@silver2017]. Arrow, Harris, and Marschak's paper is an early source [@arrow1951].
+- **Projects.** Kelley and Walker introduced the critical path method [@kelley1959], and Malcolm and coauthors introduced PERT [@malcolm1959].
+- **Decisions.** Raiffa and Schlaifer's book founded modern decision analysis [@raiffa1961].

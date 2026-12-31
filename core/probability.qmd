@@ -1,0 +1,475 @@
+---
+description: "Probability from its three axioms to the distributions IMSE uses every day: conditional probability and Bayes' theorem, reliability, expected value and variance, and the binomial, Poisson, exponential, and normal models."
+---
+
+# Probability: The Mathematics of Uncertainty {#sec-core-probability}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 40 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. Describe a random experiment with a sample space and events, and state the three axioms of probability.
+2. Compute conditional probabilities, test for independence, and apply Bayes' theorem.
+3. Compute the reliability of series and parallel systems.
+4. Find the expected value, variance, and standard deviation of a discrete random variable.
+5. Choose among the binomial, Poisson, exponential, and normal models and compute probabilities with each.
+6. State the law of large numbers and the central limit theorem and say why they matter.
+:::
+
+::: {.story title="One in a hundred, or one in a hundred thousand?" source="https://www.nasa.gov/history/rogersrep/v2appf.htm" source-title="NASA, Report of the Presidential Commission on the Space Shuttle Challenger Accident, Appendix F"}
+After the space shuttle Challenger was lost in January 1986, the physicist Richard Feynman served on the commission that investigated. He asked people at NASA a simple question. What is the probability that a flight fails with the loss of the vehicle and its crew?
+
+The answers ranged from roughly 1 in 100 to 1 in 100,000. The higher figures came from the working engineers and the very low ones from management. Feynman pointed out what the low number would mean. You could launch a shuttle every day for 300 years and expect to lose only one [@feynman1986]. You can check his arithmetic: 300 years of daily launches is about 110,000 flights.
+
+He ended his report with a sentence engineers still quote: "For a successful technology, reality must take precedence over public relations, for nature cannot be fooled" [@feynman1986].
+
+**Why it matters:** A probability is a claim about the world, and it has consequences you can compute and test. This chapter gives you the rules for making such claims carefully.
+:::
+
+## Why IMSE needs probability
+
+Almost nothing in a real system is perfectly predictable. Customers arrive in bunches. Two parts from the same machine differ by a few microns. A supplier is sometimes late. Demand next week is unknown.
+
+You can't remove this [variation]{.term}, but you can describe it with numbers and design a system that works well in spite of it. Probability is the language for that description. The rest of the Quantitative Core depends on it. Statistics (@sec-core-statistics) runs probability backwards, from data to conclusions. Queueing, simulation, and inventory models (@sec-core-or) are probability models. Machine learning (@sec-core-ml) predicts under uncertainty.
+
+## Sample spaces and events
+
+::: {#def-sample-space}
+## Random experiment, sample space, event
+
+A **random experiment** is a process whose result isn't known in advance. Its [sample space]{.term} $S$ is the set of all possible outcomes. An [event]{.term} is a set of outcomes, that is, a subset of $S$.
+:::
+
+Inspect one part and record whether it is good ($G$) or defective ($D$). Then $S = \{G, D\}$. Inspect two parts in order, and $S = \{GG, GD, DG, DD\}$. The event "exactly one defective" is $A = \{GD, DG\}$.
+
+Events combine like sets.
+
+- $A \cup B$ ("$A$ or $B$") holds the outcomes in $A$, in $B$, or in both.
+- $A \cap B$ ("$A$ and $B$") holds the outcomes in both.
+- $A^c$ ("not $A$") holds the outcomes of $S$ that aren't in $A$.
+- $A$ and $B$ are **mutually exclusive** when $A \cap B$ is empty. They can't both happen.
+
+## The three axioms
+
+What is a probability? In 1933 the mathematician Andrey Kolmogorov answered with three short rules, and all of probability theory follows from them [@kolmogorov1956].
+
+::: {#def-probability}
+## Probability
+
+A [probability]{.term} assigns to every event $A$ a number $P(A)$ such that
+
+1. $P(A) \ge 0$ for every event $A$,
+2. $P(S) = 1$,
+3. if $A_1, A_2, \ldots$ are mutually exclusive events, then $P(A_1 \cup A_2 \cup \cdots) = P(A_1) + P(A_2) + \cdots$.
+:::
+
+The axioms don't tell you *what* the probability of an event is. That comes from symmetry (a fair die), from data (2% of parts have been defective), or from judgment. The axioms say how probabilities must fit together. Everything else in this chapter is proved from them.
+
+::: {#thm-basic-rules}
+## Complement and addition rules
+
+For any events $A$ and $B$,
+
+$$
+\begin{gathered}
+P(A^c) = 1 - P(A) \\[6pt]
+P(A \cup B) = P(A) + P(B) - P(A \cap B) .
+\end{gathered}
+$$
+:::
+
+::: {.proof}
+*Complement.* $A$ and $A^c$ are mutually exclusive and together they make up $S$. By axioms 3 and 2, $P(A) + P(A^c) = P(S) = 1$.
+
+*Addition.* Split $A \cup B$ into three mutually exclusive pieces: outcomes in $A$ only, in $B$ only, and in both. By axiom 3, $P(A \cup B) = P(A \text{ only}) + P(B \text{ only}) + P(A \cap B)$. Also by axiom 3, $P(A) = P(A \text{ only}) + P(A \cap B)$ and $P(B) = P(B \text{ only}) + P(A \cap B)$. Add these two and you have counted $P(A \cap B)$ twice, so subtract it once.
+:::
+
+The complement rule is the most used shortcut in the subject. The probability of "at least one" is 1 minus the probability of "none".
+
+## Conditional probability and independence
+
+New information changes probabilities. If you learn that a part came from the night shift, the chance that it is defective may go up.
+
+::: {#def-conditional}
+## Conditional probability and independence
+
+For events $A$ and $B$ with $P(B) > 0$, the [conditional probability]{.term} of $A$ given $B$ is
+
+$$
+P(A \mid B) = \frac{P(A \cap B)}{P(B)} .
+$$
+
+Events $A$ and $B$ are [independent]{.term key="independence"} when $P(A \cap B) = P(A)\,P(B)$. When $P(B) > 0$ this is the same as $P(A \mid B) = P(A)$. Knowing that $B$ happened tells you nothing about $A$.
+:::
+
+Rearranging the definition gives the multiplication rule, $P(A \cap B) = P(A \mid B)\,P(B)$.
+
+Independence is an *assumption about the system*, not a fact of mathematics. Two machines that share a power supply don't fail independently. Check the assumption before you multiply.
+
+### Reliability of systems
+
+[Reliability]{.term} is the probability that a component or system works for a stated time under stated conditions [@rausand2021]. Suppose components fail independently and component $j$ has reliability $R_j$.
+
+::: {#thm-reliability}
+## Series and parallel systems
+
+A [series system]{.term} works only if every component works. A [parallel system]{.term} works if at least one component works. With $n$ independent components,
+
+$$
+\begin{gathered}
+R_\text{series} = R_1 R_2 \cdots R_n \\[6pt]
+R_\text{parallel} = 1 - (1 - R_1)(1 - R_2)\cdots(1 - R_n) .
+\end{gathered}
+$$
+:::
+
+::: {.proof}
+For the series system, "all work" is the intersection of independent events, so the probabilities multiply. For the parallel system, use the complement rule. The system fails only if *all* components fail. Those failures are independent, with probabilities $1 - R_j$, so $P(\text{system fails}) = \prod_j (1 - R_j)$. Subtract from 1.
+:::
+
+::: {#exm-reliability}
+## Why redundancy works
+
+Three pumps in series, each with reliability 0.95, give $0.95^3 = 0.857$. The system is weaker than any one of its parts. Two such pumps in parallel give $1 - 0.05^2 = 0.9975$. Adding a spare cut the failure probability from 5% to 0.25%. You can try this in the Build for Uptime game.
+:::
+
+### Bayes' theorem: reasoning backwards
+
+Often you know how likely the evidence is given the cause, and you want the reverse. A sensor flags a part. How likely is it that the part is really defective?
+
+::: {#thm-bayes}
+## Law of total probability and Bayes' theorem
+
+Let $B_1, \ldots, B_k$ be mutually exclusive events that together cover $S$, each with $P(B_j) > 0$. For any event $A$ with $P(A) > 0$,
+
+$$
+\begin{gathered}
+P(A) = \sum_{j=1}^{k} P(A \mid B_j)\,P(B_j) \\[6pt]
+P(B_m \mid A) = \frac{P(A \mid B_m)\,P(B_m)}{\sum_{j=1}^{k} P(A \mid B_j)\,P(B_j)} .
+\end{gathered}
+$$
+:::
+
+::: {.proof}
+The pieces $A \cap B_1, \ldots, A \cap B_k$ are mutually exclusive and together make up $A$. Axiom 3 gives $P(A) = \sum_j P(A \cap B_j)$, and the multiplication rule turns each term into $P(A \mid B_j) P(B_j)$. That is the first formula. For the second, start from the definition $P(B_m \mid A) = P(A \cap B_m) / P(A)$. Rewrite the top with the multiplication rule and the bottom with the first formula.
+:::
+
+The result is named for Thomas Bayes, whose essay on the problem was published in 1763 [@bayes1763]. In the formula, $P(B_m)$ is called the **prior** probability, the one you held before the evidence. $P(B_m \mid A)$ is the **posterior**, the one you hold after.
+
+::: {#exm-bayes-inspection}
+## How good is the camera?
+
+A vision system inspects molded parts. From past data, 2% of parts are defective. The camera flags 95% of the defective parts. It also flags 3% of the good parts by mistake. A part has just been flagged. What is the probability that it is defective?
+
+Let $D$ be "defective" and $F$ be "flagged". Then $P(D) = 0.02$, $P(F \mid D) = 0.95$, and $P(F \mid D^c) = 0.03$.
+
+$$
+\begin{aligned}
+P(D \mid F) &= \frac{0.95 \times 0.02}{0.95 \times 0.02 + 0.03 \times 0.98} \\[4pt]
+&= \frac{0.0190}{0.0190 + 0.0294} = 0.393
+\end{aligned}
+$$
+
+Only 39% of flagged parts are defective, even though the camera is "95% accurate". Counting parts shows why.
+
+| Out of 10,000 parts | Flagged | Not flagged | Total |
+|:--|--:|--:|--:|
+| Defective | 190 | 10 | 200 |
+| Good | 294 | 9,506 | 9,800 |
+| Total | 484 | 9,516 | 10,000 |
+
+: The same calculation with counts {#tbl-core-bayes .striped}
+
+Good parts are so common that even a 3% false alarm rate produces more flags (294) than the real defects do (190). Of 484 flagged parts, $190/484 = 39.3\%$ are defective. Forgetting how rare the condition is, the [base rate]{.term}, is the most common error in reasoning with probabilities. It returns in @sec-core-ml when you evaluate a failure-prediction model.
+:::
+
+## Random variables
+
+Outcomes like $GD$ are awkward to compute with. A [random variable]{.term} turns each outcome into a number.
+
+::: {#def-random-variable}
+## Random variable, distribution, expected value, variance
+
+A **random variable** $X$ is a function that assigns a number to every outcome in $S$. It is **discrete** if its possible values can be listed, and **continuous** if it can take any value in an interval.
+
+For a discrete $X$, the [probability mass function]{.term} is $p(x) = P(X = x)$. The [expected value]{.term} (or mean) and the [variance]{.term} of $X$ are
+
+$$
+\begin{gathered}
+\mu = E[X] = \sum_x x\,p(x), \\[6pt]
+\sigma^2 = \operatorname{Var}(X) = E\big[(X - \mu)^2\big] = \sum_x (x - \mu)^2\,p(x) .
+\end{gathered}
+$$
+
+The [standard deviation]{.term} is $\sigma = \sqrt{\operatorname{Var}(X)}$. It has the same units as $X$.
+:::
+
+The expected value is the long-run average of $X$ over many repetitions. It is a weighted average of the possible values, with the probabilities as weights. The variance measures spread. It is the average squared distance from the mean.
+
+A shortcut saves work: $\operatorname{Var}(X) = E[X^2] - \mu^2$. To see why, expand the square. $E[(X-\mu)^2] = E[X^2] - 2\mu E[X] + \mu^2 = E[X^2] - \mu^2$.
+
+::: {#exm-demand}
+## Daily demand for a spare part
+
+A maintenance crib records how many units of a spare part are requested each day.
+
+| Demand $x$ | 0 | 1 | 2 | 3 | 4 | 5 |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|
+| $p(x)$ | 0.10 | 0.16 | 0.19 | 0.30 | 0.20 | 0.05 |
+
+: Probability mass function of daily demand {#tbl-core-demand .striped}
+
+*Check first:* the probabilities add to 1.
+
+$$
+\begin{aligned}
+E[X] &= 0(0.10) + 1(0.16) + 2(0.19) \\
+&\quad {} + 3(0.30) + 4(0.20) + 5(0.05) \\
+&= 2.49 \text{ units} \\
+E[X^2] &= 0(0.10) + 1(0.16) + 4(0.19) \\
+&\quad {} + 9(0.30) + 16(0.20) + 25(0.05) \\
+&= 8.07 \\
+\operatorname{Var}(X) &= 8.07 - 2.49^2 = 1.87, \qquad \sigma = \sqrt{1.87} = 1.37 \text{ units}
+\end{aligned}
+$$
+
+Demand averages about 2.5 units a day. Notice that 2.49 isn't a possible demand. An expected value is a long-run average, not the value you expect to see on any one day.
+:::
+
+### Rules for means and variances
+
+::: {#thm-linearity}
+## Linearity of expectation, and the variance of a sum
+
+For random variables $X$ and $Y$ and constants $a$ and $b$,
+
+$$
+\begin{gathered}
+E[aX + b] = a\,E[X] + b, \\[6pt]
+E[X + Y] = E[X] + E[Y], \\[6pt]
+\operatorname{Var}(aX + b) = a^2 \operatorname{Var}(X) .
+\end{gathered}
+$$
+
+If $X$ and $Y$ are independent, then also $\operatorname{Var}(X + Y) = \operatorname{Var}(X) + \operatorname{Var}(Y)$.
+:::
+
+The rule $E[X+Y] = E[X] + E[Y]$ holds *always*, even when $X$ and $Y$ depend on each other. The variance rule needs independence. Note also that standard deviations don't add. Variances do.
+
+::: {.callout-note title="Going deeper: proofs of the rules" collapse="true"}
+*Linear change.* $E[aX + b] = \sum_x (ax + b)p(x) = a\sum_x x\,p(x) + b\sum_x p(x) = aE[X] + b$, because the probabilities sum to 1. Then $aX + b$ differs from its mean by $a(X - \mu)$, so its variance is $E[a^2 (X - \mu)^2] = a^2 \operatorname{Var}(X)$.
+
+*Sum of means.* Let $p(x, y) = P(X = x \text{ and } Y = y)$. Then
+$E[X + Y] = \sum_x \sum_y (x + y)\,p(x, y) = \sum_x x \sum_y p(x, y) + \sum_y y \sum_x p(x, y)$.
+The inner sums are $P(X = x)$ and $P(Y = y)$ by the law of total probability, which gives $E[X] + E[Y]$. Independence was never used.
+
+*Sum of variances.* Write $\mu_X$ and $\mu_Y$ for the means. Then
+$\operatorname{Var}(X+Y) = E[((X - \mu_X) + (Y - \mu_Y))^2] = \operatorname{Var}(X) + \operatorname{Var}(Y) + 2E[(X - \mu_X)(Y - \mu_Y)]$.
+The last expectation is called the covariance. If $X$ and $Y$ are independent, then $p(x, y) = P(X = x)P(Y = y)$, the double sum factors into $E[X - \mu_X] \times E[Y - \mu_Y] = 0 \times 0$, and the covariance is 0.
+:::
+
+These rules have a consequence that drives all of statistics. Let $X_1, \ldots, X_n$ be independent measurements, each with mean $\mu$ and variance $\sigma^2$, and let $\bar{X} = (X_1 + \cdots + X_n)/n$ be their average. By @thm-linearity,
+
+$$
+\begin{gathered}
+E[\bar{X}] = \mu \qquad\text{and}\qquad \operatorname{Var}(\bar{X}) = \frac{1}{n^2}\,(n\sigma^2) = \frac{\sigma^2}{n}, \\[6pt]
+\text{so the standard deviation of } \bar{X} \text{ is } \frac{\sigma}{\sqrt{n}} .
+\end{gathered}
+$$ {#eq-sqrt-n}
+
+An average of $n$ measurements is less variable than one measurement, by a factor of $\sqrt{n}$. To cut the uncertainty in half you need four times as much data.
+
+## Four distributions every IMSE engineer uses
+
+A few probability models come up so often that they have names. Each one comes with assumptions. Use a model only when its assumptions fit the system.
+
+### Binomial: counting defectives
+
+Inspect $n$ parts. Assume each one is defective with the same probability $p$, independently of the others. The number of defectives $X$ has the [binomial distribution]{.term},
+
+$$
+\begin{gathered}
+P(X = k) = \binom{n}{k} p^k (1-p)^{n-k}, \quad k = 0, 1, \ldots, n, \\[6pt]
+\binom{n}{k} = \frac{n!}{k!\,(n-k)!},
+\end{gathered}
+$$
+
+with $E[X] = np$ and $\operatorname{Var}(X) = np(1-p)$. The term $p^k(1-p)^{n-k}$ is the probability of one particular sequence with $k$ defectives, by independence. The count $\binom{n}{k}$ is the number of such sequences. The mean and variance follow from @thm-linearity, because $X$ is a sum of $n$ independent 0-or-1 variables, each with mean $p$ and variance $p(1-p)$.
+
+::: {#exm-binomial}
+## Will a sample catch a problem?
+
+A process makes 2% defectives. You inspect a sample of 20 parts. The chance of finding no defectives is $0.98^{20} = 0.668$, so the chance of finding at least one is $1 - 0.668 = 0.332$. Two times out of three, a sample of 20 from a 2%-defective process looks perfect. Small samples are weak evidence that a process is good.
+:::
+
+### Poisson: counting arrivals
+
+Count the events that happen in a fixed stretch of time or space: calls in 10 minutes, flaws on a panel, trucks in an hour. Assume events happen one at a time, independently of each other, at a constant average rate. Then the count $X$ has the [Poisson distribution]{.term},
+
+$$
+\begin{gathered}
+P(X = k) = \frac{e^{-\lambda}\lambda^k}{k!}, \quad k = 0, 1, 2, \ldots, \\[6pt]
+E[X] = \lambda, \quad \operatorname{Var}(X) = \lambda,
+\end{gathered}
+$$
+
+where $\lambda$ is the average number of events in the interval.
+
+::: {#exm-poisson}
+## Calls to a help desk
+
+A help desk gets 3 calls per 10 minutes on average. The probability of no calls in the next 10 minutes is $e^{-3} = 0.050$. The probability of 6 or more is $1 - \sum_{k=0}^{5} e^{-3}3^k/k! = 0.084$. A burst of double the average happens about once in every 12 intervals. Staffing for the average would leave callers waiting.
+:::
+
+### Exponential: time between arrivals
+
+When arrivals follow the Poisson model at rate $\lambda$ per unit time, the *time* $T$ between two arrivals is a continuous random variable with the [exponential distribution]{.term},
+
+$$
+P(T > t) = e^{-\lambda t}, \quad t \ge 0, \qquad E[T] = \frac{1}{\lambda}, \quad \operatorname{Var}(T) = \frac{1}{\lambda^2} .
+$$
+
+A continuous random variable has a [probability density function]{.term} $f(t)$ in place of a mass function. Probabilities are areas under the curve of $f$. For the exponential, $f(t) = \lambda e^{-\lambda t}$.
+
+::: {#thm-memoryless}
+## The exponential distribution has no memory
+
+If $T$ is exponential, then for all $s, t \ge 0$, $\;P(T > s + t \mid T > s) = P(T > t)$.
+:::
+
+::: {.proof}
+The event "$T > s + t$" is contained in "$T > s$", so their intersection is "$T > s+t$". By the definition of conditional probability,
+$P(T > s + t \mid T > s) = \dfrac{e^{-\lambda(s+t)}}{e^{-\lambda s}} = e^{-\lambda t} = P(T > t)$.
+:::
+
+In words, if you have already waited $s$ minutes for the next arrival, the remaining wait has the same distribution as if you had just started. This is a reasonable model for arrivals of independent customers. It is a poor model for the life of a part that wears out, because a worn part is more likely to fail soon.
+
+::: {#exm-exponential}
+## A long drink order
+
+A barista's service time is modeled as exponential with a mean of 75 seconds, so $\lambda = 1/75$ per second. The probability that an order takes more than 2 minutes is $e^{-120/75} = 0.202$. One order in five takes more than 2 minutes, even though the average is 75 seconds.
+:::
+
+### Normal: measurements and averages
+
+The [normal distribution]{.term} with mean $\mu$ and standard deviation $\sigma$ has the bell-shaped density
+
+$$
+f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right), \qquad -\infty < x < \infty .
+$$
+
+It describes quantities that are the sum of many small independent effects, such as a dimension, a fill weight, or a measurement error.
+
+Areas under this curve have no simple formula, so every problem is converted to the **standard normal** $Z$, which has mean 0 and standard deviation 1. If $X$ is normal, then
+
+$$
+Z = \frac{X - \mu}{\sigma}
+$$
+
+is standard normal. The $z$-value says how many standard deviations $x$ is from the mean. The area to the left of $z$ is written $\Phi(z)$ and comes from a table, a spreadsheet (`NORM.S.DIST`), or Python (`scipy.stats.norm.cdf`).
+
+![The normal distribution. About 68% of values fall within one standard deviation of the mean, 95% within two, and 99.7% within three.](../images/core/normal-curve.png){#fig-core-normal fig-alt="A bell-shaped curve centered at the mean. The region within one standard deviation of the mean is shaded dark and labeled 68.3 percent. The region within two standard deviations is labeled 95.4 percent, and within three is labeled 99.7 percent. The horizontal axis is marked from mean minus three sigma to mean plus three sigma."}
+
+@fig-core-normal shows the numbers worth memorizing: $P(|Z| \le 1) = 0.6827$, $P(|Z| \le 2) = 0.9545$, and $P(|Z| \le 3) = 0.9973$.
+
+::: {#exm-normal}
+## Underfilled boxes
+
+A filling machine puts cereal in boxes. The fill weight is normal with mean 16.0 oz and standard deviation 1.0 oz. What fraction of boxes hold less than 14.5 oz?
+
+$$
+P(X < 14.5) = P\!\left(Z < \frac{14.5 - 16.0}{1.0}\right) = \Phi(-1.5) = 0.0668
+$$
+
+About 6.7% of boxes are underfilled. To reduce that, raise the mean (and give away cereal) or reduce $\sigma$ (and improve the process). Quality engineering is mostly about the second choice.
+:::
+
+## Two theorems about averages
+
+Why does the normal distribution appear so often, and why can you trust an average? Two theorems answer these questions. Their proofs belong to a later course [@ross2019], but you should know exactly what they say.
+
+::: {#thm-lln}
+## Law of large numbers
+
+Let $X_1, X_2, \ldots$ be independent random variables with the same distribution and mean $\mu$. Then the sample average $\bar{X}_n = (X_1 + \cdots + X_n)/n$ converges to $\mu$ as $n$ grows. For any tolerance $\varepsilon > 0$, $P(|\bar{X}_n - \mu| > \varepsilon) \to 0$.
+:::
+
+::: {#thm-clt}
+## Central limit theorem
+
+Let $X_1, X_2, \ldots$ be independent random variables with the same distribution, mean $\mu$, and finite variance $\sigma^2$. For large $n$, the average $\bar{X}_n$ is approximately normal with mean $\mu$ and standard deviation $\sigma/\sqrt{n}$, **whatever the distribution of the individual $X_i$**. Precisely, for every $z$,
+
+$$
+P\!\left(\frac{\bar{X}_n - \mu}{\sigma/\sqrt{n}} \le z\right) \to \Phi(z) \quad \text{as } n \to \infty .
+$$
+:::
+
+The law of large numbers is why simulation works (@sec-core-or). Run a model many times and the average result approaches the true expected value. The central limit theorem is why control charts and confidence intervals work (@sec-core-statistics). You can use the normal distribution for an average even when single measurements aren't normal.
+
+![The central limit theorem at work. Single service times are far from normal, but averages of 30 of them are close to normal and much less spread out.](../images/core/clt-sample-means.png){#fig-core-clt fig-alt="Three histograms from a simulation of exponential service times with a mean of 75 seconds. For single service times the histogram is highly skewed with a long right tail. For averages of 5 service times it is less skewed. For averages of 30 it is close to a bell curve centered on 75 seconds, with a normal curve drawn over it, and its spread is much narrower."}
+
+In @fig-core-clt the service times are exponential, which is a very skewed distribution. Averages of 30 of them are already close to a bell curve, with standard deviation $75/\sqrt{30} = 13.7$ seconds as @eq-sqrt-n predicts.
+
+{{< colab core_probability.ipynb title="Probability by simulation: Bayes, distributions, and the central limit theorem" >}}
+
+::: {.callout-tip title="Play: Build for Uptime and Pay for Info?" icon="false"}
+Two of the book's [learning games](../games.qmd) practice this chapter. **Build for Uptime** uses the series and parallel formulas of @thm-reliability. **Pay for Info?** uses expected value and Bayes' theorem to decide what a forecast is worth.
+:::
+
+::: {.activity title="The base rate test (10 minutes, pairs)"}
+A wearable sensor warns a warehouse worker when a lift looks unsafe. It catches 90% of unsafe lifts. It also warns on 10% of safe lifts. In this warehouse, 5% of lifts are unsafe.
+
+1. Before calculating, **guess**: if the sensor warns, what is the chance the lift was unsafe?
+2. Build a table of counts for 1,000 lifts, like @tbl-core-bayes.
+3. Compute the answer and compare it with your guess.
+4. Workers start to ignore the warnings. Using your table, explain why, and propose one change to the system.
+:::
+
+## Key takeaways
+
+- Probability rests on **three axioms**. The complement rule, the addition rule, and everything else are proved from them.
+- **Conditional probability** updates a probability with new information. **Independence** is an assumption you must justify.
+- **Bayes' theorem** reverses a conditional probability. Always account for the **base rate**.
+- A **series** system multiplies reliabilities. A **parallel** system multiplies failure probabilities.
+- The **expected value** is a long-run average and the **variance** measures spread. Means always add. Variances add for independent variables.
+- The standard deviation of an average of $n$ independent measurements is $\sigma/\sqrt{n}$.
+- **Binomial** counts defectives, **Poisson** counts arrivals, **exponential** times the gap between arrivals, and **normal** describes measurements and averages.
+- The **central limit theorem** says averages are approximately normal whatever the underlying distribution.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **Four components in series each have reliability 0.98. What is the system reliability? What does it become if one component gets an identical parallel backup?**
+   *$0.98^4 = 0.922$. The backed-up stage has reliability $1 - 0.02^2 = 0.9996$, so the system has $0.98^3 \times 0.9996 = 0.941$.*
+
+2. **One percent of welds are defective. An ultrasonic test detects 90% of defective welds and gives a false alarm on 5% of good welds. A weld fails the test. What is the probability that it is defective?**
+   *$\dfrac{0.90 \times 0.01}{0.90 \times 0.01 + 0.05 \times 0.99} = \dfrac{0.0090}{0.0585} = 0.154$. About 15%.*
+
+3. **A repair costs \$0 with probability 0.7, \$200 with probability 0.2, and \$1,000 with probability 0.1. Find the expected cost and its standard deviation.**
+   *$E[X] = 0 + 40 + 100 = \$140$. $E[X^2] = 0.2(200^2) + 0.1(1{,}000^2) = 108{,}000$, so $\operatorname{Var}(X) = 108{,}000 - 140^2 = 88{,}400$ and $\sigma = \$297$.*
+
+4. **A lot is 5% defective. In a sample of 10 parts, what is the probability of exactly one defective? Of two or more?**
+   *$P(X = 1) = 10(0.05)(0.95)^9 = 0.315$. $P(X = 0) = 0.95^{10} = 0.599$, so $P(X \ge 2) = 1 - 0.599 - 0.315 = 0.086$.*
+
+5. **Trucks arrive at a dock at an average rate of 2 per hour, following the Poisson model. What is the probability of no trucks in an hour? Of three or more?**
+   *$P(0) = e^{-2} = 0.135$. $P(X \ge 3) = 1 - e^{-2}(1 + 2 + 2) = 0.323$.*
+
+6. **A shaft diameter is normal with mean 25.00 mm and standard deviation 0.02 mm. The specification is $25.00 \pm 0.05$ mm. What fraction of shafts are out of specification?**
+   *The limits are $z = \pm 2.5$. $P(|Z| > 2.5) = 2(1 - \Phi(2.5)) = 2(0.0062) = 0.0124$, about 1.2%.*
+
+7. **In question 6, what is the standard deviation of the average diameter of 16 shafts?**
+   *$\sigma/\sqrt{n} = 0.02/4 = 0.005$ mm.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **A first textbook.** OpenStax *Introductory Statistics* is free and covers probability rules, discrete distributions, and the normal distribution in its chapters 3 to 7 [@illowsky2023].
+- **Probability for engineers.** Montgomery and Runger's *Applied Statistics and Probability for Engineers* is the standard next step, with engineering examples throughout [@montgomery2018].
+- **The full theory.** Ross's *A First Course in Probability* proves the law of large numbers and the central limit theorem [@ross2019]. Kolmogorov's short book is where the axioms were first set out [@kolmogorov1956].
+- **Reliability.** Rausand, Barros, and Høyland treat series, parallel, and far more complex systems [@rausand2021].
+- **Bayes.** The original essay is hard reading, but it is the source [@bayes1763].
+- **Probability and engineering judgment.** Feynman's appendix to the Challenger report is short and worth reading in full [@feynman1986].

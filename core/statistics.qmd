@@ -1,0 +1,420 @@
+---
+description: "Statistics for IMSE: describing data, the standard error, confidence intervals, hypothesis tests, the logic behind control limits and process capability, and fitting a line by least squares."
+---
+
+# Statistics: Learning from Data {#sec-core-statistics}
+
+::: chapter-meta
+[Quantitative Core]{.pill} [Draft v1]{.pill .pill-draft} [≈ 40 min read]{.pill}
+:::
+
+::: {.callout-important title="Learning objectives" icon="false"}
+By the end of this chapter you should be able to:
+
+1. Tell a population from a sample and a parameter from a statistic.
+2. Compute a sample mean, median, variance, and standard deviation, and explain the standard error of a mean.
+3. Build and interpret a confidence interval, and find the sample size a study needs.
+4. Carry out a hypothesis test and say what a p-value does and doesn't mean.
+5. Derive the limits of an $\bar{X}$ control chart and compute the capability indices $C_p$ and $C_{pk}$.
+6. Fit a straight line by least squares and interpret its slope, intercept, and $R^2$.
+:::
+
+::: {.story title="The brewer who signed his papers 'Student'" source="https://www.scientificamerican.com/article/how-the-guinness-brewery-invented-the-most-important-statistical-method-in/" source-title="Scientific American"}
+William Sealy Gosset was head experimental brewer at Guinness in the early 20th century. The brewers measured their ingredients, such as hop flowers, on random samples, and they kept running into the same problem. The samples were small, and someone had to decide what such small samples really showed [@murtagh2024guinness].
+
+Gosset, a self-taught statistician, worked out how much extra uncertainty a small sample carries. He published the result in 1908 under the pseudonym "Student", because Guinness didn't want to tip off competitors to its research [@murtagh2024guinness; @student1908]. His method is now called Student's t-test, and it is used across science and engineering.
+
+**Why it matters:** Engineers rarely get all the data they want. A time study has ten observations, and a test run makes five parts. Statistics tells you how much you can conclude from what you have, and how much more data you would need to be sure.
+:::
+
+## Populations, samples, and the central problem
+
+::: {#def-population-sample}
+## Population, sample, parameter, statistic
+
+A [population]{.term} is the complete set of items or measurements you want to know about. A [sample]{.term} is the part of the population you actually observe. A **parameter** is a number that describes the population, such as its mean $\mu$ or standard deviation $\sigma$. A [statistic]{.term} is a number computed from the sample, such as the sample mean $\bar{x}$.
+:::
+
+Parameters are fixed but unknown. Statistics are known but vary from sample to sample. All of statistical inference is about one question. *What does the statistic you can see tell you about the parameter you can't?*
+
+The answer depends on how the sample was taken. The methods in this chapter assume a **random sample**, in which every item has the same chance of being chosen and the observations are independent. A sample of the ten parts on top of the bin, or of the customers who chose to fill in a survey, breaks that assumption, and no formula can repair it.
+
+## Describing a sample
+
+Suppose you time an assembly task ten times. The times in minutes are
+
+$$
+4.2,\; 3.9,\; 4.5,\; 4.1,\; 4.4,\; 3.8,\; 4.6,\; 4.0,\; 4.3,\; 4.2 .
+$$
+
+::: {#def-sample-stats}
+## Sample mean, variance, and standard deviation
+
+For observations $x_1, \ldots, x_n$,
+
+$$
+\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i, \qquad
+s^2 = \frac{1}{n-1}\sum_{i=1}^{n} (x_i - \bar{x})^2, \qquad
+s = \sqrt{s^2} .
+$$
+:::
+
+For the ten times, the sum is 42.0, so $\bar{x} = 4.20$ minutes. The squared deviations from the mean add to 0.60, so $s^2 = 0.60/9 = 0.0667$ and $s = 0.258$ minutes.
+
+The **median** is the middle value of the sorted data, or the average of the two middle values. Here it is 4.2 minutes. Unlike the mean, the median hardly moves when one value is extreme, so report both when a data set has an [outlier]{.term}. The [interquartile range]{.term} is the distance between the first and third quartiles. Here $Q_1 = 4.0$ and $Q_3 = 4.4$, so the middle half of the times spans 0.4 minutes.
+
+Always plot the data before you summarize it. A histogram or a run chart shows shifts, outliers, and skew that no summary number reveals [@tukey1977].
+
+::: {.callout-note title="Going deeper: why divide by n − 1?" collapse="true"}
+The sample variance is meant to estimate the population variance $\sigma^2$. Deviations are measured from $\bar{x}$, not from the unknown $\mu$, and $\bar{x}$ is by construction the point closest to the data. So the squared deviations from $\bar{x}$ are a little too small on average.
+
+How much too small? Start from the identity
+$\sum (x_i - \mu)^2 = \sum (x_i - \bar{x})^2 + n(\bar{x} - \mu)^2$,
+which you can check by expanding $(x_i - \bar{x} + \bar{x} - \mu)^2$ and using $\sum (x_i - \bar{x}) = 0$. Take expected values. The left side has expected value $n\sigma^2$. By @eq-sqrt-n, $E[(\bar{X} - \mu)^2] = \sigma^2/n$, so the last term has expected value $\sigma^2$. Therefore
+
+$$
+E\Big[\sum (X_i - \bar{X})^2\Big] = n\sigma^2 - \sigma^2 = (n-1)\sigma^2 .
+$$
+
+Dividing by $n - 1$ makes $E[S^2] = \sigma^2$ exactly. An estimator whose expected value equals the parameter is called **unbiased**. The number $n - 1$ is called the **degrees of freedom**. Once you know the mean, only $n - 1$ of the deviations are free to vary, because they must sum to zero.
+:::
+
+## The standard error: how far off is the sample mean?
+
+If you repeated the time study, you would get a different $\bar{x}$. The spread of those possible values is the key to everything that follows.
+
+::: {#thm-standard-error}
+## Sampling distribution of the mean
+
+Let $X_1, \ldots, X_n$ be a random sample from a population with mean $\mu$ and standard deviation $\sigma$. Then the sample mean $\bar{X}$ has mean $\mu$ and standard deviation
+
+$$
+\sigma_{\bar{X}} = \frac{\sigma}{\sqrt{n}},
+$$
+
+called the [standard error]{.term} of the mean. If the population is normal, $\bar{X}$ is exactly normal. If it isn't, $\bar{X}$ is approximately normal for large $n$.
+:::
+
+::: {.proof}
+The mean and standard deviation of $\bar{X}$ were derived in @eq-sqrt-n from the rules for means and variances. A sum of independent normal variables is normal, which gives the exact case. The approximate case is the central limit theorem, @thm-clt.
+:::
+
+Since $\sigma$ is usually unknown, you estimate the standard error with $s/\sqrt{n}$. For the time study it is $0.258/\sqrt{10} = 0.082$ minutes. Single times vary by about a quarter of a minute. The *average* of ten is pinned down about three times more tightly.
+
+## Confidence intervals
+
+A single number like $\bar{x} = 4.20$ hides its own uncertainty. A [confidence interval]{.term} reports a range.
+
+::: {#thm-confidence-interval}
+## Confidence interval for a mean
+
+Let $\bar{x}$ and $s$ come from a random sample of size $n$ from a normal population. A $100(1-\alpha)\%$ confidence interval for the mean $\mu$ is
+
+$$
+\bar{x} \pm t_{\alpha/2,\,n-1}\,\frac{s}{\sqrt{n}},
+$$
+
+where $t_{\alpha/2,\,n-1}$ is the value that a Student's $t$ variable with $n-1$ degrees of freedom exceeds with probability $\alpha/2$. If $\sigma$ is known, use $\bar{x} \pm z_{\alpha/2}\,\sigma/\sqrt{n}$, with $z_{0.025} = 1.960$ for 95% confidence.
+:::
+
+::: {.proof}
+Take the known-$\sigma$ case. By @thm-standard-error, $Z = (\bar{X} - \mu)/(\sigma/\sqrt{n})$ is standard normal, so $P(-z_{\alpha/2} \le Z \le z_{\alpha/2}) = 1 - \alpha$. Multiply the inequality through by $\sigma/\sqrt{n}$ and rearrange it to isolate $\mu$.
+
+$$
+P\!\left(\bar{X} - z_{\alpha/2}\frac{\sigma}{\sqrt{n}} \;\le\; \mu \;\le\; \bar{X} + z_{\alpha/2}\frac{\sigma}{\sqrt{n}}\right) = 1 - \alpha
+$$
+
+When $s$ replaces $\sigma$, the ratio $(\bar{X} - \mu)/(S/\sqrt{n})$ is no longer normal, because $S$ is itself random. Gosset showed that it follows the $t$ distribution with $n - 1$ degrees of freedom [@student1908]. The same rearrangement then gives the interval with $t$ in place of $z$.
+:::
+
+The $t$ distribution looks like the standard normal with heavier tails. The tails get lighter as $n$ grows, so $t_{0.025,\,n-1}$ falls toward 1.960.
+
+| Sample size $n$ | 3 | 5 | 10 | 20 | 30 | 100 | $\infty$ |
+|:--|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
+| $t_{0.025,\,n-1}$ | 4.303 | 2.776 | 2.262 | 2.093 | 2.045 | 1.984 | 1.960 |
+
+: The price of a small sample. Multiplier for a 95% confidence interval {#tbl-core-t .striped}
+
+::: {#exm-ci}
+## How long does the task really take?
+
+For the time study, $n = 10$, $\bar{x} = 4.20$, and $s = 0.258$. From @tbl-core-t, $t_{0.025,\,9} = 2.262$.
+
+$$
+4.20 \pm 2.262 \times \frac{0.258}{\sqrt{10}} = 4.20 \pm 0.18 \;\Rightarrow\; (4.02,\; 4.38) \text{ minutes}
+$$
+
+You can be 95% confident that the long-run mean time is between 4.02 and 4.38 minutes.
+:::
+
+Be careful with the word "confident". The mean $\mu$ is a fixed number. It is the *interval* that is random. "95% confident" means that the procedure captures $\mu$ in 95% of the samples you could draw. It doesn't mean that 95% of task times fall in the interval. Most single times fall outside $(4.02, 4.38)$.
+
+### How many observations do you need?
+
+Turn the formula around. Suppose you want the half-width of the interval to be at most $E$.
+
+$$
+z_{\alpha/2}\,\frac{\sigma}{\sqrt{n}} \le E \quad\Longleftrightarrow\quad n \ge \left(\frac{z_{\alpha/2}\,\sigma}{E}\right)^2
+$$ {#eq-sample-size}
+
+::: {#exm-sample-size}
+## Planning a time study
+
+You want the mean task time to within $\pm 0.1$ minute with 95% confidence. Use the pilot value $s = 0.258$ in place of $\sigma$.
+
+$$
+n \ge \left(\frac{1.960 \times 0.258}{0.1}\right)^2 = 25.6
+$$
+
+Round up to 26 observations. Because of the square, halving the error to $\pm 0.05$ would take four times as many. This is how work measurement decides the number of cycles to time [@freivalds2013].
+:::
+
+## Hypothesis tests
+
+A [hypothesis test]{.term} answers a yes-or-no question. Has the process changed, or is this just normal variation?
+
+1. State a **null hypothesis** $H_0$, the "nothing has changed" claim, and an **alternative** $H_1$.
+2. Choose a **significance level** $\alpha$, the chance of a false alarm you will accept. A common choice is 0.05.
+3. Compute a **test statistic** that measures how far the data are from what $H_0$ predicts.
+4. Compute the [p-value]{.term}, the probability, *if $H_0$ is true*, of a result at least as extreme as the one you got.
+5. If the p-value is below $\alpha$, reject $H_0$.
+
+Two mistakes are possible. A [Type I error]{.term} rejects a true $H_0$. It is a false alarm, and its probability is $\alpha$. A [Type II error]{.term} fails to reject a false $H_0$. It is a missed signal, and its probability is written $\beta$. For a fixed sample size, lowering one raises the other.
+
+::: {#exm-z-test}
+## Has the filler drifted?
+
+A filler is set to a mean of $\mu_0 = 16.0$ oz, and the standard deviation of single boxes is known to be $\sigma = 1.0$ oz. You weigh $n = 9$ boxes and get $\bar{x} = 16.8$ oz. Test $H_0\colon \mu = 16.0$ against $H_1\colon \mu \ne 16.0$ at $\alpha = 0.05$.
+
+$$
+z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{n}} = \frac{16.8 - 16.0}{1.0/\sqrt{9}} = 2.40
+$$
+
+The p-value is the chance that a standard normal variable is at least 2.40 away from 0 in either direction, $2\,(1 - \Phi(2.40)) = 0.016$. Since $0.016 < 0.05$, reject $H_0$. The data are evidence that the mean has moved.
+:::
+
+A p-value is *not* the probability that $H_0$ is true. It is the probability of data this extreme computed as if $H_0$ were true. A small p-value also doesn't mean the effect is large or that it matters. With enough data, a shift of a hundredth of an ounce becomes "statistically significant". Report the size of the effect and its confidence interval along with the p-value.
+
+## Control charts: a hypothesis test that repeats
+
+A [control chart]{.term} applies the same logic again and again as a process runs. Walter Shewhart developed it in the 1920s, and his 1931 book set out the method [@shewhart1931].
+
+At regular intervals you take a small sample of $n$ parts and plot its mean. If the process is stable with mean $\mu$ and standard deviation $\sigma$, @thm-standard-error says the sample means vary around $\mu$ with standard deviation $\sigma/\sqrt{n}$. Shewhart drew the [control limits]{.term key="control-limits"} three standard errors from the center.
+
+$$
+\begin{gathered}
+\text{UCL} = \mu + 3\frac{\sigma}{\sqrt{n}}, \\[6pt]
+\text{CL} = \mu, \\[6pt]
+\text{LCL} = \mu - 3\frac{\sigma}{\sqrt{n}}
+\end{gathered}
+$$ {#eq-control-limits}
+
+A point outside the limits is a signal to look for a cause. Each point is a test of $H_0$: "the process mean is still $\mu$".
+
+![An $\bar{X}$ control chart for samples of 9 cereal boxes. The process targets 16 oz with a standard deviation of 1 oz, so the limits are at 15 and 17 oz. The data are made up for teaching.](../images/figures/control-chart-xbar.png){#fig-core-control-chart fig-alt="A line chart of 12 sample means. A center line is at 16 ounces, with dashed control limits at 15 and 17 ounces. Eleven points lie between the limits. The ninth point, at 17.3 ounces, lies above the upper control limit and is marked as out of control."}
+
+::: {#exm-control-limits}
+## Limits, false alarms, and detection
+
+For the cereal filler, $\mu = 16$ oz, $\sigma = 1$ oz, and $n = 9$. From @eq-control-limits the limits are $16 \pm 3(1/\sqrt{9}) = 16 \pm 1$, that is, 15 and 17 oz (@fig-core-control-chart).
+
+**Why three?** If the process hasn't changed, the chance that a sample mean falls outside the limits is $P(|Z| > 3) = 0.0027$. That is the Type I error for each point. The number of points until an event of probability $p$ first happens has mean $1/p$, so a stable process gives a false alarm once every $1/0.0027 = 370$ samples on average. This is its in-control [average run length]{.term}. With limits at two standard errors the false alarm rate would be 4.6%, one in every 22 samples, and operators would soon stop believing the chart.
+
+**How fast does it catch a real shift?** Suppose the mean jumps to 17 oz. The sample means are now centered on the upper limit, so each point falls above it with probability 0.50. The average run length is $1/0.50 = 2$ samples. A smaller shift, to 16.5 oz, is harder to see. $P(\bar{X} > 17) = P(Z > 1.5) = 0.067$, and the chart needs about 15 samples on average.
+:::
+
+Look again at @exm-z-test. A sample mean of 16.8 oz was significant at $\alpha = 0.05$, yet it lies *inside* the control limits. There is no contradiction. A control chart tests the process hundreds of times, so it uses a much stricter $\alpha$ for each point.
+
+### When $\mu$ and $\sigma$ are unknown
+
+In practice you estimate both from 20 to 25 samples taken while the process is running normally. Let $\bar{\bar{x}}$ be the average of the sample means. Let $\bar{R}$ be the average of the sample ranges, where a range is the largest value in a sample minus the smallest. For normal data the expected range of a sample of size $n$ is $d_2\sigma$, where $d_2$ is a tabulated constant, so $\hat{\sigma} = \bar{R}/d_2$. Put this into @eq-control-limits.
+
+$$
+\bar{\bar{x}} \pm 3\,\frac{\bar{R}/d_2}{\sqrt{n}} = \bar{\bar{x}} \pm A_2\bar{R}, \qquad\text{where}\quad A_2 = \frac{3}{d_2\sqrt{n}}
+$$
+
+So the constant $A_2$ in every quality textbook is just the three-sigma rule again. For $n = 5$, $d_2 = 2.326$ and $A_2 = 3/(2.326\sqrt{5}) = 0.577$. The range has its own chart, with limits $D_3\bar{R}$ and $D_4\bar{R}$ [@montgomery2019].
+
+| $n$ | $d_2$ | $A_2$ | $D_3$ | $D_4$ |
+|:--:|:--:|:--:|:--:|:--:|
+| 2 | 1.128 | 1.880 | 0 | 3.267 |
+| 3 | 1.693 | 1.023 | 0 | 2.574 |
+| 4 | 2.059 | 0.729 | 0 | 2.282 |
+| 5 | 2.326 | 0.577 | 0 | 2.114 |
+
+: Control chart constants for small samples [@montgomery2019] {#tbl-core-spc-constants .striped}
+
+::: {#exm-xbar-r}
+## Limits from data
+
+Twenty samples of $n = 5$ shafts give $\bar{\bar{x}} = 25.002$ mm and $\bar{R} = 0.046$ mm.
+
+- $\bar{X}$ chart: $25.002 \pm 0.577(0.046)$, so $\text{LCL} = 24.975$ mm and $\text{UCL} = 25.029$ mm.
+- $R$ chart: $\text{LCL} = 0$ and $\text{UCL} = 2.114(0.046) = 0.097$ mm.
+- Estimated process standard deviation: $\hat{\sigma} = 0.046/2.326 = 0.0198$ mm.
+:::
+
+### Control is not capability
+
+Control limits come from the process. **Specification limits** come from the customer. A process can be perfectly stable and still make parts that don't fit. [Process capability]{.term} indices compare the two.
+
+::: {#def-capability}
+## Process capability indices
+
+For a stable process with mean $\mu$ and standard deviation $\sigma$, and specification limits LSL and USL,
+
+$$
+C_p = \frac{\text{USL} - \text{LSL}}{6\sigma}, \qquad
+C_{pk} = \min\!\left(\frac{\text{USL} - \mu}{3\sigma},\; \frac{\mu - \text{LSL}}{3\sigma}\right) .
+$$
+:::
+
+$C_p$ compares the width the customer allows with the width the process uses, $6\sigma$. It ignores where the process is centered. $C_{pk}$ measures the distance from the mean to the *nearer* specification limit in units of $3\sigma$. Always $C_{pk} \le C_p$, and they are equal when the process is centered.
+
+::: {#exm-capability}
+## Stable but not capable
+
+The shafts of @exm-xbar-r have the specification $25.00 \pm 0.05$ mm, with $\mu \approx 25.002$ and $\sigma \approx 0.0198$.
+
+$$
+\begin{gathered}
+C_p = \frac{0.10}{6(0.0198)} = 0.84, \\[6pt]
+C_{pk} = \min\!\left(\frac{25.05 - 25.002}{3(0.0198)},\; \frac{25.002 - 24.95}{3(0.0198)}\right) \\[6pt]
+= \min(0.81,\; 0.88) = 0.81
+\end{gathered}
+$$
+
+Both are below 1, so the natural spread of the process is wider than the specification. With a normal model, about 1.2% of shafts fall outside the limits. Centering the process wouldn't fix this. The variation itself has to come down. Many companies ask for $C_{pk} \ge 1.33$ [@montgomery2019].
+:::
+
+## Relationships between variables
+
+Often you want to know how one variable changes with another. How does run time grow with order size?
+
+For $n$ pairs $(x_i, y_i)$ define
+
+$$
+\begin{gathered}
+S_{xx} = \sum (x_i - \bar{x})^2, \\[6pt]
+S_{yy} = \sum (y_i - \bar{y})^2, \\[6pt]
+S_{xy} = \sum (x_i - \bar{x})(y_i - \bar{y}) .
+\end{gathered}
+$$
+
+The [correlation coefficient]{.term} is $r = S_{xy}/\sqrt{S_{xx}S_{yy}}$. It lies between $-1$ and $1$ and measures how closely the points follow a straight line.
+
+To predict $y$ from $x$, fit the line $\hat{y} = b_0 + b_1 x$. The method of [least squares]{.term} chooses the line that makes the sum of squared vertical errors as small as possible.
+
+::: {#thm-least-squares}
+## Least squares line
+
+The values of $b_0$ and $b_1$ that minimize $\displaystyle\text{SSE} = \sum_{i=1}^{n} (y_i - b_0 - b_1 x_i)^2$ are
+
+$$
+b_1 = \frac{S_{xy}}{S_{xx}}, \qquad b_0 = \bar{y} - b_1\bar{x} .
+$$
+
+The fraction of the variation in $y$ that the line explains is $R^2 = 1 - \text{SSE}/S_{yy}$, and for a straight-line fit $R^2 = r^2$.
+:::
+
+::: {.callout-note title="Going deeper: proof by calculus" collapse="true"}
+SSE is a function of two variables, $b_0$ and $b_1$. At its minimum the derivative with respect to each one, holding the other fixed, is zero.
+
+$$
+\frac{\partial\,\text{SSE}}{\partial b_0} = -2\sum (y_i - b_0 - b_1 x_i) = 0, \qquad
+\frac{\partial\,\text{SSE}}{\partial b_1} = -2\sum x_i\,(y_i - b_0 - b_1 x_i) = 0
+$$
+
+The first equation gives $\sum y_i = n b_0 + b_1 \sum x_i$. Divide by $n$ to get $b_0 = \bar{y} - b_1\bar{x}$, which says the line passes through the point $(\bar{x}, \bar{y})$. Substitute this into the second equation. The residual becomes $(y_i - \bar{y}) - b_1(x_i - \bar{x})$, and since $\sum \bar{x}\,[(y_i - \bar{y}) - b_1(x_i - \bar{x})] = 0$, you can replace $x_i$ by $(x_i - \bar{x})$ in front. That gives $S_{xy} - b_1 S_{xx} = 0$. SSE is a sum of squares, so it curves upward in every direction and this point is the minimum. These two equations are called the **normal equations**. You'll solve them a different way, by gradient descent, in @sec-core-ml.
+:::
+
+::: {#exm-regression}
+## Setup time and run time
+
+A machining cell logs the total hours for five orders of different sizes.
+
+| Order size $x$ (units) | 10 | 20 | 30 | 40 | 50 |
+|:--|:--:|:--:|:--:|:--:|:--:|
+| Total time $y$ (hours) | 3.4 | 4.6 | 7.5 | 8.4 | 11.1 |
+
+: Order size and total time {#tbl-core-regression .striped}
+
+Here $\bar{x} = 30$, $\bar{y} = 7.0$, $S_{xx} = 1{,}000$, $S_{xy} = 192$, and $S_{yy} = 37.74$.
+
+$$
+\begin{gathered}
+b_1 = \frac{192}{1{,}000} = 0.192 \text{ hours per unit}, \\[6pt]
+b_0 = 7.0 - 0.192(30) = 1.24 \text{ hours}
+\end{gathered}
+$$
+
+The fitted line is $\hat{y} = 1.24 + 0.192x$ (@fig-core-regression). The slope says each extra unit adds about 0.192 hours, or 11.5 minutes, of run time. The intercept estimates the setup time, about an hour and a quarter, that every order needs whatever its size. The correlation is $r = 192/\sqrt{1{,}000 \times 37.74} = 0.988$, and $R^2 = 0.977$, so the line explains about 98% of the variation in total time. An order of 35 units is predicted to take $1.24 + 0.192(35) = 7.96$ hours.
+:::
+
+![The least squares line for the five orders. The line is the one that makes the sum of the squared vertical gaps as small as possible.](../images/core/least-squares-line.png){#fig-core-regression fig-alt="A scatter plot of total time in hours against order size in units, with five points at 10, 20, 30, 40, and 50 units. A straight line, y equals 1.24 plus 0.192 x, passes close to all five points. Short vertical segments connect each point to the line and are labeled residuals. The intercept at 1.24 hours is labeled setup time. A cross marks the point of means, 30 units and 7.0 hours, which lies on the line."}
+
+Three cautions go with every fitted line.
+
+- **Correlation isn't causation.** Two variables can move together because a third one drives both.
+- **Don't extrapolate.** The line was fitted for orders of 10 to 50 units. It says nothing reliable about an order of 500.
+- **Look at the plot.** Very different data sets can share the same $r$ and the same line [@anscombe1973]. The Data Sense game lets you test your eye.
+
+{{< colab core_statistics.ipynb title="Statistics in Python: confidence intervals, control limits, and least squares" >}}
+
+::: {.callout-tip title="Play: Spot the Shift and Data Sense" icon="false"}
+Two of the book's [learning games](../games.qmd) practice this chapter. In **Spot the Shift** you watch a live control chart and decide when the process has changed, then compare your false alarms and late calls with the three-sigma rule. In **Data Sense** you estimate $r$ from a scatter plot and see how one outlier moves it.
+:::
+
+::: {.activity title="How many is enough? (15 minutes, groups of three)"}
+Each person times how long it takes to write their full name, five times.
+
+1. Compute your own $\bar{x}$ and $s$.
+2. Build a 95% confidence interval for your mean time. Use $t_{0.025,\,4} = 2.776$.
+3. Use @eq-sample-size to find how many trials you would need to know your mean to within $\pm 0.2$ seconds.
+4. Compare intervals across the group. Do they overlap? What would you need to do to show that one person is really faster?
+:::
+
+## Key takeaways
+
+- A **statistic** from a sample estimates a **parameter** of a population. The methods assume a random sample.
+- The **standard error** $\sigma/\sqrt{n}$ measures how much a sample mean varies. Four times the data halves it.
+- A **confidence interval** is $\bar{x} \pm t\,s/\sqrt{n}$. The confidence level describes the procedure, not any one interval.
+- A **p-value** is the probability of data at least this extreme if the null hypothesis is true. It isn't the probability that the hypothesis is true.
+- **Control limits** are the mean $\pm$ three standard errors. They give a false alarm about once in 370 samples. The constant $A_2$ equals $3/(d_2\sqrt{n})$.
+- **$C_p$ and $C_{pk}$** compare what the customer allows with what the process does. Stable doesn't mean capable.
+- **Least squares** fits the line with slope $S_{xy}/S_{xx}$ through the point $(\bar{x}, \bar{y})$.
+
+::: {.callout-tip title="Check your understanding" collapse="true"}
+1. **Find the mean and sample standard deviation of 12, 15, 11, 14, 18.**
+   *$\bar{x} = 14$. The squared deviations are 4, 1, 9, 0, and 16, which sum to 30, so $s^2 = 30/4 = 7.5$ and $s = 2.74$.*
+
+2. **A sample of 25 parts from a process with $\sigma = 4$ has mean 50. Give the standard error and a 95% confidence interval for the mean.**
+   *Standard error $= 4/\sqrt{25} = 0.8$. Interval: $50 \pm 1.960(0.8) = (48.43,\; 51.57)$.*
+
+3. **Task times have a standard deviation of about 0.5 minutes. How many observations give the mean to within $\pm 0.1$ minute with 95% confidence?**
+   *$n \ge (1.960 \times 0.5/0.1)^2 = 96.04$, so 97 observations.*
+
+4. **A process has $\mu = 50$ and $\sigma = 2$, and samples of $n = 4$ are plotted. Find the control limits. If the mean shifts to 52, what is the chance that the next point signals, and what is the average run length?**
+   *Limits: $50 \pm 3(2/\sqrt{4}) = 47$ and $53$. After the shift, $P(\bar{X} > 53) = P(Z > 1) = 0.159$, and the chance of falling below 47 is negligible. Average run length $= 1/0.159 = 6.3$ samples.*
+
+5. **Specifications are 9.4 to 10.6. The process has $\mu = 10.1$ and $\sigma = 0.15$. Find $C_p$ and $C_{pk}$.**
+   *$C_p = 1.2/0.9 = 1.33$. $C_{pk} = \min(0.5/0.45,\; 0.7/0.45) = 1.11$. The process is capable but off center.*
+
+6. **Using the line of @exm-regression, predict the time for an order of 25 units. Why shouldn't you use the line for an order of 200 units?**
+   *$1.24 + 0.192(25) = 6.04$ hours. An order of 200 is far outside the data (10 to 50 units), and the relationship may not stay linear there.*
+
+7. **A test gives a p-value of 0.03. A classmate says, "So there is a 3% chance the null hypothesis is true." What is wrong?**
+   *The p-value is computed assuming the null hypothesis is true. It is the probability of data this extreme under that assumption, not the probability of the hypothesis.*
+:::
+
+::: keyterms
+:::
+
+## Further reading
+
+- **A first textbook.** OpenStax *Introductory Statistics* is free and covers confidence intervals, hypothesis tests, and regression [@illowsky2023].
+- **Statistics for engineers.** Montgomery and Runger give the engineering treatment, including the $t$ distribution and regression [@montgomery2018].
+- **Control charts and capability.** Montgomery's *Introduction to Statistical Quality Control* is the standard reference and the source of the chart constants [@montgomery2019]. Shewhart's book is where control charts began [@shewhart1931].
+- **A free reference.** The NIST/SEMATECH *e-Handbook of Statistical Methods* has worked examples for every method here [@nist-ehandbook].
+- **Small samples.** Gosset's paper is the origin of the $t$ distribution [@student1908], and Murtagh tells the story behind it [@murtagh2024guinness].
+- **Look at your data.** Tukey's *Exploratory Data Analysis* [@tukey1977] and Anscombe's four data sets [@anscombe1973] make the case for plotting first.
