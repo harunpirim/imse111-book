@@ -80,6 +80,7 @@ That gives the book two threads. **The profession** covers what IMEs do, where t
 - Turn on **dark mode** or **reader mode** with the toggles at the top of the sidebar.
 - Open the **Colab** notebook in each chapter *before* class and run it alongside the reading.
 - Try the [Learning Games](games.qmd): short browser games that let you practice a decision and compare your choice with the best answer.
+- Review with the [Visual Study Guide](visual-guide.qmd): the key figures and tables of the course in one place, each with a note on what to notice.
 - Read [How to Use This Book](how-to-use.qmd) for a one-page tour of every feature.
 
 ## Acknowledgments {.unnumbered}

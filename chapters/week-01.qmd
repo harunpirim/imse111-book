@@ -36,6 +36,10 @@ The Institute of Industrial and Systems Engineers (IISE) gives the field's class
 
 > Industrial and systems engineering is concerned with the design, improvement and installation of integrated systems of people, materials, information, equipment and energy. [@iise-definition]
 
+@fig-ie-system-model draws that definition as a picture. Inputs go in, a process adds value, and products or services come out. The feedback arrow is the engineer's job.
+
+{{< include /visuals/_fig-ie-system-model.qmd >}}
+
 The key word is [system]{.term}. A hospital emergency department, an Amazon fulfillment center, and a combine assembly line are all systems. Each one transforms inputs into outputs through a series of steps, and each can be made safer, faster, cheaper, or more humane. An industrial engineer practices [systems thinking]{.term}, which means asking how a change in one place ripples through the whole system.
 
 [Manufacturing engineering]{.term} is the closely related discipline that focuses on the *processes and equipment* that physically make products: machining, molding, welding, [additive manufacturing]{.term}, and [automation]{.term}. At NDSU, the two fields share a department because modern production needs both. Someone has to design the process, and someone has to design the system it runs in.

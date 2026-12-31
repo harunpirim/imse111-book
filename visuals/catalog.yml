@@ -1,0 +1,760 @@
+# IMSE 111 visual library: every teaching figure and table, in one place.
+#
+# `python visuals/build.py` reads this file and writes
+#   images/figures/<id>.svg and .png     figures, drawn by visuals/figures/*.py
+#   visuals/_fig-<id>.qmd, _tbl-<id>.qmd one-line includes for chapters
+#   visual-guide.qmd                     the student-facing Visual Study Guide
+#   visuals/INDEX.md                     a list of every visual for authors
+#
+# Fields
+#   id       file name and cross-reference label (fig-<id> or tbl-<id>)
+#   kind     fig or tbl (a table's body is visuals/tables/<id>.md)
+#   title    short heading used in the study guide
+#   caption  shown under the visual; say what to see, then cite the source
+#   alt      figures only; describes the picture for screen readers
+#   attrs    optional extra Quarto attributes, for example tbl-colwidths for a wide table
+#   notice   one or two sentences for students on what to take away
+#   fits     where it belongs in the book (for authors, not shown to students)
+
+topics:
+  - name: The profession
+    visuals:
+      - id: ie-system-model
+        kind: fig
+        title: A system turns inputs into value
+        caption: >-
+          Industrial engineers design and improve integrated systems of people, materials,
+          information, equipment, and energy [@iise-definition]. Feedback closes the loop.
+        alt: >-
+          Five input boxes (people, materials, information, equipment, energy) point to a central box
+          labeled a process that adds value. Arrows leave it toward products and services. A dashed
+          feedback arrow labeled measure, model, improve returns from the outputs to the process.
+        notice: >-
+          The five inputs come straight from the definition of the field. The dashed feedback arrow
+          is where an industrial engineer spends most of the day.
+        fits: What Is IMSE chapter, after the IISE definition
+
+      - id: ie-history-timeline
+        kind: fig
+        title: Two and a half centuries of making work better
+        caption: >-
+          Milestones in the history of industrial engineering, evenly spaced rather than drawn to
+          scale [@turner1993; @taylor1911; @hounshell1984; @montgomery2019; @hillier2021; @ohno1988;
+          @kagermann2013].
+        alt: >-
+          A timeline with nine milestones. 1776 Adam Smith explains the division of labor. 1832
+          Charles Babbage studies how factories work. 1911 Taylor publishes scientific management.
+          1913 Ford starts the moving assembly line. 1924 Shewhart draws the first control chart.
+          1947 Dantzig invents the simplex method. 1950s Toyota builds its production system. 1980s
+          Motorola launches Six Sigma. 2011 Industry 4.0 gets its name.
+        notice: >-
+          Each milestone answered a problem that industry had at the time. You will meet every one of
+          these ideas again later in the course.
+        fits: History chapter, opening
+
+      - id: ie-areas-map
+        kind: tbl
+        title: The areas of IMSE and the questions they answer
+        caption: >-
+          The main areas of industrial and manufacturing systems engineering. Each one exists to answer a
+          practical question.
+        notice: >-
+          Read the middle column as a list of questions you will learn to answer. If one of them
+          sounds interesting, that area may be your specialty.
+        fits: What Is IMSE or Careers chapter, as a map of the course
+
+  - name: Manufacturing and design
+    visuals:
+      - id: manufacturing-process-families
+        kind: fig
+        title: Families of manufacturing processes
+        caption: >-
+          A simplified family tree of manufacturing processes. The four shaping families, in gold,
+          differ in how they give a part its shape [@groover2019].
+        alt: >-
+          A tree diagram. Manufacturing processes split into processing operations and assembly
+          operations. Processing operations split into shaping, property enhancing, and surface
+          processing. Shaping splits into solidification (casting, injection molding), deformation
+          (forging, rolling, bending), material removal (turning, milling, drilling), and additive
+          (3D printing). Assembly operations split into permanent joining (welding, brazing, adhesive
+          bonding) and mechanical fastening (bolts, screws, rivets, snap fits).
+        notice: >-
+          Pick any object near you and trace it through the tree. Most products need several
+          branches, for example a molded case, machined screws, and a painted surface.
+        fits: Manufacturing Processes chapter, opening
+
+      - id: process-families
+        kind: tbl
+        title: Comparing the process families
+        caption: >-
+          How the main process families make a shape, with one trade-off to remember for each
+          [@groover2019].
+        notice: >-
+          No process is best. The last column is why engineers must choose, and why the choice
+          depends on how many parts you need.
+        fits: Manufacturing Processes chapter, after the process family tree
+
+      - id: product-process-matrix
+        kind: fig
+        title: Matching the production system to the product
+        caption: >-
+          The product-process matrix. Production systems that work well sit on the diagonal, where
+          the flexibility of the process matches the variety and volume of the product
+          [@hayes1979].
+        alt: >-
+          A chart with production volume on the horizontal axis and product variety on the vertical
+          axis. Four boxes run diagonally from the upper left to the lower right. They are job shop
+          (custom parts, prototypes), batch (bakery items, clothing), assembly line (cars, phones,
+          appliances), and continuous flow (gasoline, paper, sugar). A note in the upper right says
+          too flexible for the volume. A note in the lower left says too rigid for the variety.
+        notice: >-
+          Moving down the diagonal, cost per unit falls and flexibility is lost. A company off the
+          diagonal pays for flexibility it does not use, or cannot make what its customers want.
+        fits: Manufacturing Processes chapter, production systems
+
+      - id: design-change-cost
+        kind: fig
+        title: Why design decisions come first
+        caption: >-
+          A conceptual sketch, not measured data. Early in a project, changes are cheap and easy. By
+          the time production starts, the same change is costly [@boothroyd2011].
+        alt: >-
+          Two curves over four project stages (concept, detailed design, prototype and tooling,
+          production). The curve for freedom to change the design starts high and falls. The curve
+          for the cost of making a change starts low and rises steeply. The first stage is shaded
+          with the note that design for manufacturing pays off most here.
+        notice: >-
+          The two curves cross. After that point every change is expensive, which is why
+          manufacturing engineers should join the team at the concept stage.
+        fits: Manufacturing Processes chapter, design for manufacturing
+
+      - id: dfm-dfa-guidelines
+        kind: tbl
+        title: Design for manufacturing and assembly
+        caption: >-
+          Eight guidelines for designing a product that is easy to make and to assemble
+          [@boothroyd2011].
+        notice: >-
+          Most of these guidelines remove something, such as a part, a fastener, or a decision the
+          assembler has to make.
+        fits: Manufacturing Processes chapter, design for manufacturing
+
+  - name: Work design and human factors
+    visuals:
+      - id: time-study-worksheet
+        kind: tbl
+        title: A time study worksheet
+        caption: >-
+          A time study of packing one box, in minutes. Normal time is the average observed time
+          multiplied by the performance rating. Adding 15% for allowances gives a standard time of
+          $1.00 \times 1.15 = 1.15$ minutes per box [@freivalds2013].
+        attrs: 'tbl-colwidths="[24,9,9,9,9,9,10,9,12]"'
+        notice: >-
+          A rating above 100% means the worker was faster than normal, so the normal time is longer
+          than the observed time. The worksheet times the job, not the person.
+        fits: Work Design chapter, time study worked example
+
+      - id: standard-time-buildup
+        kind: fig
+        title: From stopwatch time to standard time
+        caption: >-
+          How a standard time is built from the worksheet in the table above. The observed time is
+          adjusted by the rating and then increased by allowances [@freivalds2013].
+        alt: >-
+          Three horizontal bars. Observed time is 0.93 minutes. Normal time is 1.00 minute, the
+          observed time plus a small segment for the performance rating. Standard time is 1.15
+          minutes, the normal time plus a gold segment for allowances of 15 percent.
+        notice: >-
+          The gold segment is time the worker is not producing, and it still belongs in the
+          standard. At 1.15 minutes per box, one person packs about 52 boxes an hour.
+        fits: Work Design chapter, after the time study worksheet
+
+      - id: motion-economy
+        kind: tbl
+        title: Principles of motion economy
+        caption: >-
+          The principles of motion economy in four groups [@freivalds2013].
+        notice: >-
+          Watch someone make a sandwich or a coffee and look for each row. Most workstations break at
+          least one of these principles.
+        fits: Work Design chapter, motion study
+
+      - id: anthropometry-percentiles
+        kind: fig
+        title: Designing for a range of people
+        caption: >-
+          Body dimensions vary from person to person. Designers pick a percentile on purpose. A
+          range from the 5th to the 95th percentile fits 90% of users [@freivalds2013].
+        alt: >-
+          A bell curve of a body dimension. Dashed lines mark the 5th and 95th percentiles, and the
+          area between them is labeled 90 percent of people, the range that adjustable designs cover.
+          The left tail is labeled reach, design for the smallest users so everyone can reach. The
+          right tail is labeled clearance, design for the largest users so everyone can fit.
+        notice: >-
+          Designing for the average person leaves about half of the users reaching or squeezing. Ask
+          whether the problem is about reach or about clearance, then pick the tail.
+        fits: Work Design chapter, anthropometry
+
+      - id: anthropometric-design
+        kind: tbl
+        title: Four design strategies
+        caption: >-
+          Four ways to use body-size data in a design [@freivalds2013].
+        notice: >-
+          Reach and clearance use opposite ends of the population. Mixing them up is the most
+          common mistake in homework.
+        fits: Work Design chapter, after the percentile figure
+
+  - name: Facilities and material handling
+    visuals:
+      - id: layout-types
+        kind: fig
+        title: Four basic layouts
+        caption: >-
+          The four basic facility layouts. Follow the arrows to see how work moves through each one
+          [@tompkins2010].
+        alt: >-
+          Four panels. Product layout shows four stations in a straight line. Process layout shows
+          four departments (lathes, mills, drills, paint) with two jobs taking different crossing
+          routes. Cellular layout shows two cells, each a small U-shaped line of machines. Fixed
+          position layout shows a product in the center with workers, tools, materials, and equipment
+          brought to it.
+        notice: >-
+          In the process layout the two jobs cross. Those crossing paths are travel and waiting that
+          the other layouts try to remove.
+        fits: Supply Chains and Facilities chapter, facility layout
+
+      - id: layout-comparison
+        kind: tbl
+        title: Choosing a layout
+        caption: >-
+          When each layout works best, and what it costs you [@tompkins2010].
+        notice: >-
+          The choice follows from volume and variety. Compare this table with the product-process
+          matrix in the manufacturing section.
+        fits: Supply Chains and Facilities chapter, after the layout figure
+
+      - id: material-handling-equipment
+        kind: tbl
+        title: Material handling equipment
+        caption: >-
+          Five families of equipment for moving material inside a facility
+          [@groover2019automation].
+        notice: >-
+          The Path column is the trade-off. A fixed path is efficient for steady flow, and a free
+          path is flexible when routes change.
+        fits: Supply Chains and Facilities chapter, material handling
+
+  - name: Supply chains and inventory
+    visuals:
+      - id: supply-chain-flows
+        kind: fig
+        title: Three flows in a supply chain
+        caption: >-
+          A supply chain carries three flows. Materials move toward the customer, orders and money
+          move back, and information should move both ways [@chopra2019].
+        alt: >-
+          Five boxes in a row labeled supplier, manufacturer, distributor, retailer, and customer.
+          A green arrow above them points right, labeled materials and products flow downstream. A
+          gold arrow below points left, labeled orders and money flow upstream. A dashed blue arrow
+          with two heads is labeled information flows both ways.
+        notice: >-
+          The customer is the only stage that puts money into the chain. Every other stage passes it
+          along.
+        fits: Supply Chains and Facilities chapter, anatomy of a supply chain
+
+      - id: inventory-types
+        kind: tbl
+        title: Four kinds of inventory
+        caption: >-
+          The four kinds of inventory, and the reason a company holds each one [@hopp2008].
+        notice: >-
+          Every kind of inventory is there to cover a mismatch in timing. Fix the mismatch and you
+          need less inventory.
+        fits: Supply Chains and Facilities chapter, why companies hold inventory
+
+      - id: inventory-sawtooth
+        kind: fig
+        title: The inventory cycle
+        caption: >-
+          Inventory over one year when demand is steady at 100 units a month and each order is
+          $Q = 400$ units. Stock falls at the rate of demand and jumps when an order arrives
+          [@hopp2008].
+        alt: >-
+          A sawtooth line chart of units in stock over 12 months. Stock starts at 400, falls in a
+          straight line to zero at month 4, jumps back to 400, and repeats three times. A dashed line
+          marks the average inventory of 200 units. A dotted line marks the reorder point of 100
+          units, where an order is placed one month before stock runs out.
+        notice: >-
+          Average inventory is half the order size. Ordering less each time cuts the average, and it
+          means ordering more often.
+        fits: Supply Chains and Facilities chapter, inventory and lead time
+
+      - id: eoq-cost-curves
+        kind: fig
+        title: The economic order quantity
+        caption: >-
+          Yearly cost against order size for demand $D = 1{,}200$ units a year, ordering cost
+          $S = \$5$ an order, and holding cost $H = \$1.20$ a unit per year. Total cost is lowest at
+          $\text{EOQ} = \sqrt{2DS/H} = 100$ units [@harris1913; @hopp2008].
+        alt: >-
+          A chart of cost per year against order size. Holding cost rises in a straight line.
+          Ordering cost falls along a curve. Their sum, total cost, is U-shaped with its lowest
+          point, 120 dollars a year, at an order size of 100 units. At that point ordering cost and
+          holding cost are both 60 dollars.
+        notice: >-
+          The total cost curve is flat near the bottom. Ordering 80 or 120 units instead of 100 costs
+          at most \$3 more a year, so the EOQ does not need to be exact.
+        fits: Supply Chains and Facilities chapter, inventory worked example
+
+  - name: Quality
+    visuals:
+      - id: seven-quality-tools
+        kind: tbl
+        title: Seven basic quality tools
+        caption: >-
+          The seven basic tools of quality improvement, and the question each one answers
+          [@montgomery2019].
+        notice: >-
+          None of these tools needs more than counting and plotting. Start with the question in the
+          last column and then pick the tool.
+        fits: Quality chapter, tools of quality
+
+      - id: control-chart-xbar
+        kind: fig
+        title: Reading a control chart
+        caption: >-
+          A control chart for the mean weight of samples of 9 cereal boxes. The process targets 16 oz
+          with a standard deviation of 1 oz, so the control limits are
+          $16 \pm 3(1/\sqrt{9}) = 16 \pm 1$ oz. Sample 9 is above the upper limit
+          [@montgomery2019].
+        alt: >-
+          A line chart of 12 sample means. A center line is at 16 ounces, with dashed control limits
+          at 15 and 17 ounces. Eleven points lie between the limits. The ninth point, at 17.3 ounces,
+          lies above the upper control limit and is marked in red as out of control.
+        notice: >-
+          Points inside the limits go up and down, and that is normal. Only the red point is a
+          signal. Reacting to every wiggle makes a process worse.
+        fits: Quality chapter, statistical process control
+
+      - id: pareto-chart
+        kind: fig
+        title: Finding the vital few
+        caption: >-
+          A Pareto chart of 100 customer complaints at a campus coffee cart. The numbers are made up
+          for illustration. Bars are sorted from most to least frequent, and the line adds them up
+          [@montgomery2019].
+        alt: >-
+          A bar chart with six bars sorted from tallest to shortest. Long wait has 42 complaints,
+          wrong order 27, drink not hot 12, out of stock 9, payment problem 6, and other 4. A
+          cumulative line rises from 42 percent to 69, 81, 90, 96, and 100 percent. The first two
+          bars are highlighted as the vital few, 69 percent of complaints.
+        notice: >-
+          Fixing the two gold bars removes more than two thirds of the complaints. Start there, then
+          redraw the chart.
+        fits: Quality chapter, tools of quality
+
+      - id: cost-of-quality
+        kind: tbl
+        title: The cost of quality
+        caption: >-
+          The four categories of quality cost. The first two are the cost of controlling quality, and
+          the last two are the cost of failing to control it [@montgomery2019].
+        notice: >-
+          Read down the table as a defect travelling through the plant. The farther it gets before
+          someone catches it, the more people it affects.
+        fits: Quality chapter, why quality matters
+
+  - name: Lean
+    visuals:
+      - id: eight-wastes
+        kind: tbl
+        title: The eight wastes
+        caption: >-
+          The eight wastes, remembered with the word DOWNTIME. Ohno listed seven, and the waste of
+          unused talent was added later [@ohno1988; @liker2021].
+        notice: >-
+          Waste is anything the customer would not pay for. Find one example of each from your own
+          week before you look for them in a factory.
+        fits: Lean chapter, waste
+
+      - id: five-s
+        kind: tbl
+        title: The five S steps
+        caption: >-
+          The five steps of [5S]{.term key="five-s"} workplace organization [@liker2021].
+        notice: >-
+          The first three steps can be done in an afternoon. The last two are the hard part, because
+          they never end.
+        fits: Lean chapter, workplace organization
+
+      - id: push-vs-pull
+        kind: fig
+        title: Push and pull
+        caption: >-
+          Push and pull production. In a push system a schedule tells every station what to make. In
+          a pull system each station makes more only when the next station asks for it
+          [@hopp2008; @ohno1988].
+        alt: >-
+          Two rows of three stations and a customer. In the push row, a forecast and schedule box
+          sends dashed instructions to every station, and stacks of inventory triangles sit between
+          stations. In the pull row, dashed signals run backward from the customer through each
+          station, and only one inventory triangle sits between stations.
+        notice: >-
+          Material moves left to right in both rows. What differs is the direction of the
+          information, and that changes how much inventory builds up.
+        fits: Lean chapter, just-in-time and kanban
+
+      - id: inventory-hides-problems
+        kind: fig
+        title: Why lean lowers the water
+        caption: >-
+          The river and rocks picture used in lean. Inventory is the water. Lowering it shows the
+          problems that were there all along [@ohno1988; @liker2021].
+        alt: >-
+          Two side-by-side scenes of a sailboat on water above four rocks labeled scrap, late
+          suppliers, long setups, and breakdowns. On the left the water is high and the boat sails
+          over all the rocks. On the right the water is lower, two rocks stick out and are colored
+          red, and the boat is stuck against one of them.
+        notice: >-
+          The rocks are the same in both pictures. Lean does not lower inventory to save storage
+          space. It lowers inventory to find out what to fix next.
+        fits: Lean chapter, inventory as waste
+
+      - id: tps-house
+        kind: fig
+        title: The house of the Toyota Production System
+        caption: >-
+          The Toyota Production System drawn as a house. The roof is the goal, the two pillars are
+          just-in-time and jidoka, and people are at the center [@liker2021].
+        alt: >-
+          A diagram shaped like a house. The roof reads the goal, best quality, lowest cost, shortest
+          lead time. Two pillars are labeled just-in-time and jidoka. Between them is a box labeled
+          people and teamwork, continuous improvement. The foundation reads leveled production,
+          standardized work, visual management, and below it, stability.
+        notice: >-
+          A house needs every part. Companies that copy only one pillar, such as kanban cards, find
+          that it does not stand up.
+        fits: Lean chapter, Toyota Production System
+
+  - name: Operations research and simulation
+    visuals:
+      - id: modeling-cycle
+        kind: fig
+        title: The modeling cycle
+        caption: >-
+          The steps of an operations research study. A model that does not match the real system goes
+          back to be revised [@hillier2021].
+        alt: >-
+          Six boxes arranged in a loop around a central box labeled the real system. The steps are
+          define the problem, collect data, build a model, solve it or run experiments, check against
+          the real system, and put the answer to work. A dashed arrow from the check step back to the
+          build step reads does not match, revise the model.
+        notice: >-
+          A model is a simplified copy of the real system. It earns trust only at step 5, when its
+          answers are compared with what really happens.
+        fits: Modeling and Simulation chapter, what is operations research (also fits the Problem Solving chapter)
+
+      - id: model-types
+        kind: tbl
+        title: Which tool for which problem
+        caption: >-
+          Five families of operations research tools and when to use each one [@hillier2021].
+        notice: >-
+          The first question is always whether chance matters. If the numbers are known, optimize.
+          If they are random, think about queues and simulation.
+        fits: Modeling and Simulation chapter, overview of methods
+
+      - id: lp-feasible-region
+        kind: fig
+        title: Solving a linear program with a graph
+        caption: >-
+          A small shop makes chairs and tables with limited cutting, assembly, and finishing hours.
+          Every plan in the shaded region is possible. The best plan is at a corner
+          [@hillier2021].
+        alt: >-
+          A graph of chairs per week against tables per week. Three constraint lines (2x plus y at
+          most 20, x plus y at most 12, x plus 2y at most 20) bound a shaded feasible region with
+          corners at (0,0), (10,0), (8,4), (4,8), and (0,10). A dashed line for profit of 440
+          dollars touches the region at the corner (4,8), marked with a star as the best plan. A
+          small table lists the profit at each corner, 0, 300, 400, 440, and 400 dollars.
+        notice: >-
+          Slide the dashed profit line outward and the last point it touches is a corner. That is
+          why you only need to check the corners. Play Corner Hunter to try it.
+        fits: Modeling and Simulation chapter, linear programming (same numbers as the Corner Hunter game)
+
+      - id: queue-utilization-curve
+        kind: fig
+        title: Why busy systems have long lines
+        caption: >-
+          Average wait in line for one server with random arrivals and random service times. The wait
+          equals $\rho / (1 - \rho)$ service times, where $\rho$ is the utilization
+          [@hillier2021; @hopp2008].
+        alt: >-
+          A curve of average wait against utilization. The wait is 1 service time at 50 percent
+          utilization, 4 at 80 percent, 9 at 90 percent, and 19 at 95 percent. The curve shoots
+          upward as utilization approaches 100 percent. The region above 85 percent is shaded and
+          labeled a little more load, a lot more waiting.
+        notice: >-
+          Going from 80% to 90% busy more than doubles the wait. A system with random arrivals needs
+          some idle time to work well.
+        fits: Modeling and Simulation chapter, queueing (pairs with the Open Counters game)
+
+      - id: monte-carlo-mapping
+        kind: fig
+        title: Turning random numbers into demand
+        caption: >-
+          The first step of a Monte Carlo simulation. Each demand value gets a share of the numbers
+          00 to 99 equal to its probability, so a random two-digit number picks a demand
+          [@hillier2021].
+        alt: >-
+          Top, a bar chart of the probability of daily demand from 0 to 5 units, 0.10, 0.16, 0.19,
+          0.30, 0.20, and 0.05. Bottom, a strip of random numbers from 00 to 99 divided into the
+          ranges 00 to 09, 10 to 25, 26 to 44, 45 to 74, 75 to 94, and 95 to 99, one for each demand
+          value. The random number 34 falls in the range 26 to 44, so demand is 2.
+        notice: >-
+          The width of each range equals the height of its bar. Draw many random numbers and the
+          demands you get will follow the bar chart.
+        fits: Modeling and Simulation chapter, simulation
+
+  - name: Engineering economics
+    visuals:
+      - id: compound-interest
+        kind: fig
+        title: The time value of money
+        caption: >-
+          \$1,000 invested at 10% a year. With compound interest, each year's interest also earns
+          interest, so the balance after $n$ years is $F = P(1+i)^n$ [@newnan2020].
+        alt: >-
+          A line chart of balance against years from 0 to 10. The simple interest line rises
+          steadily from 1,000 to 2,000 dollars. The compound interest line curves upward from 1,000
+          to 2,594 dollars, passing 1,331 dollars in year 3. The gap between the lines is shaded and
+          labeled interest earned on interest.
+        notice: >-
+          The two lines are almost the same for three years. The gap opens later, which is why time
+          matters as much as the interest rate.
+        fits: Engineering Economics chapter, time value of money
+
+      - id: cash-flow-diagram
+        kind: fig
+        title: Drawing a cash flow diagram
+        caption: >-
+          A cash flow diagram for a machine that costs \$10,000, saves \$3,000 a year for 5 years, and
+          is then sold for \$2,000. At 10% interest its net present value is
+          $-10{,}000 + 3{,}000(3.7908) + 2{,}000(0.6209) \approx \$2{,}614$ [@newnan2020].
+        alt: >-
+          A horizontal time line marked with years 0 to 5. A long red arrow points down at year 0,
+          labeled 10,000 dollars, pay for the machine today. Green arrows point up at years 1 to 5,
+          labeled 3,000 dollars saved at the end of every year. A gold arrow on top of the year 5
+          arrow is labeled plus 2,000 dollars resale value.
+        notice: >-
+          The savings add up to \$15,000, and they still cannot be compared with \$10,000 today until
+          each one is moved back to year 0. That is what the factors in the next table do.
+        fits: Engineering Economics chapter, cash flows and present worth
+
+      - id: interest-factors
+        kind: tbl
+        title: Six interest factors
+        caption: >-
+          The six basic interest factors. $P$ is a present amount, $F$ is a future amount, and $A$
+          is an equal payment at the end of each period. The Value column uses $i = 10\%$ and
+          $n = 5$. In the spreadsheet formulas, `i` is a decimal such as 0.10 [@newnan2020].
+        attrs: 'tbl-colwidths="[15,15,14,22,10,24]"'
+        notice: >-
+          Read the factor $(F/P, i, n)$ as "find $F$ given $P$". The rows come in pairs, and each
+          pair multiplies to 1.
+        fits: Engineering Economics chapter, after the cash flow diagram
+
+      - id: break-even-chart
+        kind: fig
+        title: Break-even analysis
+        caption: >-
+          Break-even analysis for a product with \$20,000 of fixed cost, \$15 of variable cost per
+          unit, and a price of \$25. Break-even volume is
+          $20{,}000 / (25 - 15) = 2{,}000$ units [@newnan2020].
+        alt: >-
+          A chart of dollars against units made and sold. A flat dashed line shows fixed cost of
+          20,000 dollars. The total cost line starts at 20,000 dollars and rises by 15 dollars a
+          unit. The revenue line starts at zero and rises by 25 dollars a unit. They cross at the
+          break-even point, 2,000 units and 50,000 dollars. The region to the left is labeled loss
+          and the region to the right is labeled profit.
+        notice: >-
+          Each unit sold adds \$10 toward the fixed cost. A lower fixed cost or a bigger margin per
+          unit moves the break-even point to the left.
+        fits: Engineering Economics chapter, break-even analysis
+
+  - name: Automation
+    visuals:
+      - id: automation-types
+        kind: fig
+        title: Three types of automation
+        caption: >-
+          Three types of automation, placed by how many different products they make and how many
+          units of each [@groover2019automation].
+        alt: >-
+          A chart with production quantity on the horizontal axis and product variety on the
+          vertical axis. Three ovals run diagonally. Programmable automation is at high variety and
+          low quantity. Flexible automation is in the middle. Fixed automation is at low variety and
+          high quantity. A dashed box near the origin is labeled manual work, very small quantities.
+        notice: >-
+          This is the same diagonal as the product-process matrix. Automation follows the production
+          system, not the other way around.
+        fits: Automation chapter, types of automation
+
+      - id: automation-comparison
+        kind: tbl
+        title: Comparing the types of automation
+        caption: >-
+          How fixed, programmable, and flexible automation compare [@groover2019automation].
+        notice: >-
+          The key column is what happens when the product changes. Flexibility is paid for with a
+          higher cost per unit.
+        fits: Automation chapter, after the automation types figure
+
+      - id: feedback-control-loop
+        kind: fig
+        title: Open-loop and closed-loop control
+        caption: >-
+          Open-loop and closed-loop control. A closed-loop system measures its own output and
+          corrects itself [@groover2019automation].
+        alt: >-
+          Two block diagrams. The open-loop diagram shows a desired value passing through a
+          controller, an actuator, and a process to produce an output, with nothing returning. The
+          closed-loop diagram adds a sensor that measures the output and feeds it back to a comparison
+          point, where the difference from the desired value, the error, goes to the controller.
+        notice: >-
+          The sensor is the only new block. Find the sensor, the controller, and the actuator in a
+          home thermostat or in a car's cruise control.
+        fits: Automation chapter, control systems
+
+      - id: automation-pyramid
+        kind: fig
+        title: Five levels of automation
+        caption: >-
+          Five levels of automation in a manufacturing company, from a single sensor up to the whole
+          enterprise [@groover2019automation].
+        alt: >-
+          A pyramid with five layers. From the bottom, level 1 device (sensors and actuators), level
+          2 machine (one machine and its controller), level 3 cell or system (a group of machines
+          working together), level 4 plant (the whole factory), and level 5 enterprise (the whole
+          company).
+        notice: >-
+          Data moves up the pyramid and decisions move down. Decisions near the bottom take
+          milliseconds, and decisions near the top take months.
+        fits: Automation chapter, levels of automation
+
+  - name: Systems engineering
+    visuals:
+      - id: vee-model
+        kind: fig
+        title: The Vee model
+        caption: >-
+          The Vee model of systems engineering. The left side defines the system from the top down,
+          the right side tests it from the bottom up, and each test checks the work at the same
+          level on the left [@incose2023handbook].
+        alt: >-
+          A V-shaped diagram. Down the left side are customer needs, system requirements, system
+          design, and detailed design. At the bottom is build the parts. Up the right side are unit
+          tests, integration tests, system tests, and try it with users. Dashed arrows connect each
+          right-hand box to the left-hand box at the same height, with the questions does each part
+          work, do the parts work together, does it meet the requirements, and did we build the right
+          system.
+        notice: >-
+          Each test on the right is planned when the matching box on the left is written. If you
+          cannot say how you will test a requirement, it is not finished.
+        fits: Systems Engineering chapter, life cycle models
+
+      - id: system-life-cycle
+        kind: tbl
+        title: The life of a system
+        caption: >-
+          The six life cycle stages of a system, with a campus bike-share as the example
+          [@incose2023handbook; @iso15288].
+        notice: >-
+          A system spends most of its life in the last three rows. Good systems engineers plan for
+          them from the start.
+        fits: Systems Engineering chapter, life cycle
+
+      - id: requirements-good-vs-vague
+        kind: tbl
+        title: Writing requirements you can test
+        caption: >-
+          Turning vague wishes into requirements that can be checked. The numbers are examples
+          [@incose2023handbook].
+        notice: >-
+          Every good requirement has a number and a way to check it. Try rewriting "the classroom
+          should be comfortable".
+        fits: Systems Engineering chapter, requirements
+
+  - name: Data, projects, and sustainability
+    visuals:
+      - id: chart-chooser
+        kind: tbl
+        title: Choosing a chart
+        caption: >-
+          Start from what you want to show, then choose the chart [@knaflic2015].
+        notice: >-
+          Decide on the message before you open the spreadsheet. If you cannot say it in one
+          sentence, no chart will say it for you.
+        fits: Visualizing Data chapter, choosing a chart
+
+      - id: project-activities
+        kind: tbl
+        title: A small project
+        caption: >-
+          Activities for setting up a 3D printing workstation. Slack is how long an activity can
+          slip without delaying the project. Activities with zero slack, in bold, form the critical
+          path [@pmi2021].
+        notice: >-
+          Earliest start is the largest earliest finish among the activities that must come first.
+          Check activity E, which has to wait for both B and C.
+        fits: Project Management chapter, scheduling worked example
+
+      - id: critical-path-network
+        kind: fig
+        title: Finding the critical path
+        caption: >-
+          The network diagram for the project in the table above. The longest path through the
+          network, in gold, sets the project length [@pmi2021].
+        alt: >-
+          A network of seven activity boxes. Start leads to A (2 weeks). A leads to B (3 weeks), C (4
+          weeks), and D (2 weeks). B and C lead to E (2 weeks). D and E lead to F (1 week). F leads
+          to G (1 week). The path A, C, E, F, G is highlighted, and a line reads critical path equals
+          2 plus 4 plus 2 plus 1 plus 1 equals 10 weeks.
+        notice: >-
+          The critical path is the longest path, not the shortest. A one-week delay on any gold box
+          delays the whole project by one week.
+        fits: Project Management chapter, critical path
+
+      - id: gantt-chart
+        kind: fig
+        title: Reading a Gantt chart
+        caption: >-
+          A Gantt chart of the same project. Dark bars are critical activities. Light bars have
+          slack, shown by the dashed boxes [@pmi2021].
+        alt: >-
+          A bar chart with one row for each of seven activities across 10 weeks. Activities A, C, E,
+          F, and G are dark bars that follow one another without gaps and end at week 10. Activity B
+          runs from week 2 to 5 with one week of slack. Activity D runs from week 2 to 4 with four
+          weeks of slack.
+        notice: >-
+          The network shows the logic and the Gantt chart shows the calendar. Managers usually want
+          the Gantt chart, and engineers need both.
+        fits: Project Management chapter, Gantt charts
+
+      - id: triple-bottom-line
+        kind: fig
+        title: The triple bottom line
+        caption: >-
+          The triple bottom line. A sustainable decision works for people, for the planet, and for
+          profit at the same time [@elkington1997].
+        alt: >-
+          Three overlapping circles labeled people (safe, fair jobs), planet (less waste and energy),
+          and profit (lower cost, loyal customers). The center where all three overlap is labeled
+          sustainable. Beside each circle is a short list of industrial engineering tools,
+          ergonomics, safety, and training for people, lean, energy studies, and recycling for
+          planet, and productivity, quality, and engineering economics for profit.
+        notice: >-
+          The tools in this course already serve all three circles. Less scrap is lower cost, less
+          waste, and a better job in one move.
+        fits: Ethics and Sustainability chapter, sustainability
