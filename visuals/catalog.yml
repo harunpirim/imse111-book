@@ -32,7 +32,7 @@ topics:
         notice: >-
           The five inputs come straight from the definition of the field. The dashed feedback arrow
           is where an industrial engineer spends most of the day.
-        fits: What Is IME chapter, after the IISE definition
+        fits: What Is IMSE chapter, after the IISE definition
 
       - id: ie-history-timeline
         kind: fig
@@ -54,14 +54,14 @@ topics:
 
       - id: ie-areas-map
         kind: tbl
-        title: The areas of IME and the questions they answer
+        title: The areas of IMSE and the questions they answer
         caption: >-
           The main areas of industrial and manufacturing engineering. Each one exists to answer a
           practical question.
         notice: >-
           Read the middle column as a list of questions you will learn to answer. If one of them
           sounds interesting, that area may be your specialty.
-        fits: What Is IME or Careers chapter, as a map of the course
+        fits: What Is IMSE or Careers chapter, as a map of the course
 
   - name: Manufacturing and design
     visuals:

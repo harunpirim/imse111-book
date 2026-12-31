@@ -8,9 +8,9 @@ Paste an include line into a chapter to place the visual there. Cross-reference 
 
 | Visual | Kind | Fits | Include line |
 |:--|:--|:--|:--|
-| A system turns inputs into value | Figure | What Is IME chapter, after the IISE definition | `{{< include /visuals/_fig-ie-system-model.qmd >}}` |
+| A system turns inputs into value | Figure | What Is IMSE chapter, after the IISE definition | `{{< include /visuals/_fig-ie-system-model.qmd >}}` |
 | Two and a half centuries of making work better | Figure | History chapter, opening | `{{< include /visuals/_fig-ie-history-timeline.qmd >}}` |
-| The areas of IME and the questions they answer | Table | What Is IME or Careers chapter, as a map of the course | `{{< include /visuals/_tbl-ie-areas-map.qmd >}}` |
+| The areas of IMSE and the questions they answer | Table | What Is IMSE or Careers chapter, as a map of the course | `{{< include /visuals/_tbl-ie-areas-map.qmd >}}` |
 
 ## Manufacturing and design
 

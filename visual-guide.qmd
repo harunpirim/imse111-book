@@ -28,7 +28,7 @@ This appendix collects the course's key ideas as 30 figures and 20 tables, group
 
 **What to notice.** Each milestone answered a problem that industry had at the time. You will meet every one of these ideas again later in the course.
 
-### The areas of IME and the questions they answer {.unnumbered .unlisted}
+### The areas of IMSE and the questions they answer {.unnumbered .unlisted}
 
 | Area | The question it answers | Everyday example |
 |:--|:--|:--|
